@@ -4,7 +4,7 @@
 
 신규 비정형 문서 RAG에서 벡터 저장소를 고르는 가이드입니다. 비교 대상은 Azure AI Search, Azure Database for PostgreSQL Flexible Server(PG Flexible), Azure HorizonDB입니다. 이 가이드로 정할 수 있는 것은 세 가지입니다. 고객에게 꼭 필요한 기능으로 어떤 서비스가 남는지, 남은 서비스가 어떤 조건을 지켜야 하는지, 그리고 고객 데이터로 무엇을 먼저 시험할지입니다. 판정은 공식 문서를 기준으로 하고, 문서에 설명이 없거나 문서끼리 다른 칸은 Korea Central에서 합성 데이터로 측정해 정했습니다. 칸마다 확인 방법을 표시했습니다.
 
-[사이트로 보기](https://babytt2.github.io/vector-storage-2026/)
+[사이트로 보기](https://babytt2.github.io/azure-vector-storage-2026/)
 
 ## 결정 순서
 
@@ -57,7 +57,7 @@ flowchart LR
 4. [도입 전 확인할 항목](docs/before-adoption.md) — 고객 데이터 PoC와 제품팀 확인
 5. [읽는 법](docs/reading.md)과 [근거 출처](docs/sources.md)
 
-요건 49개의 판정을 한 표로 보려면 [요건 × 서비스 표](docs/matrix.md)를, 서비스별로 보려면 [AI Search](docs/services/ai-search.md), [PG Flexible](docs/services/postgresql-flexible.md), [HorizonDB](docs/services/horizondb.md) 페이지를 봅니다. 비교 범위와 별도 역할은 [비교 범위](docs/scope.md)에 있습니다. 같은 내용을 표와 그림으로 보는 사이트는 [https://babytt2.github.io/vector-storage-2026/](https://babytt2.github.io/vector-storage-2026/)입니다.
+요건 49개의 판정을 한 표로 보려면 [요건 × 서비스 표](docs/matrix.md)를, 서비스별로 보려면 [AI Search](docs/services/ai-search.md), [PG Flexible](docs/services/postgresql-flexible.md), [HorizonDB](docs/services/horizondb.md) 페이지를 봅니다. 비교 범위와 별도 역할은 [비교 범위](docs/scope.md)에 있습니다. 같은 내용을 표와 그림으로 보는 사이트는 [https://babytt2.github.io/azure-vector-storage-2026/](https://babytt2.github.io/azure-vector-storage-2026/)입니다.
 
 ## 공개 전제
 

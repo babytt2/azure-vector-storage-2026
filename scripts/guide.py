@@ -16,6 +16,8 @@ SOURCES = "docs/sources.md"
 MATRIX = "docs/matrix.md"
 SCOPE = "docs/scope.md"
 COUNT_WORD = {1: "한", 2: "두", 3: "세", 4: "네"}
+# 공개판 사이트 주소(GitHub Pages). 저장소 이름이 바뀌면 이 한 줄만 고칩니다.
+SITE_URL = "https://babytt2.github.io/azure-vector-storage-2026/"
 
 
 class Guide:
@@ -119,7 +121,7 @@ class Guide:
         L += ["신규 비정형 문서 RAG에서 벡터 저장소를 고르는 가이드입니다. 비교 대상은 Azure AI Search, Azure Database for PostgreSQL Flexible Server(PG Flexible), Azure HorizonDB입니다. "
               "이 가이드로 정할 수 있는 것은 세 가지입니다. 고객에게 꼭 필요한 기능으로 어떤 서비스가 남는지, 남은 서비스가 어떤 조건을 지켜야 하는지, 그리고 고객 데이터로 무엇을 먼저 시험할지입니다. "
                 "판정은 공식 문서를 기준으로 하고, 문서에 설명이 없거나 문서끼리 다른 칸은 Korea Central에서 합성 데이터로 측정해 정했습니다. 칸마다 확인 방법을 표시했습니다.", "",
-                "[사이트로 보기](https://babytt2.github.io/vector-storage-2026/)", ""]
+                f"[사이트로 보기]({SITE_URL})", ""]
         L += ["## 결정 순서", "", "```mermaid", "flowchart LR",
               '    A["1단계<br/>범위 확인"] --> B["2단계<br/>필수 기능"] --> C["남은 후보"] --> D["3단계<br/>규모·비용"] --> E["고객 데이터<br/>PoC"]', "```", "",
               f"1. **범위 확인** — 기존 SQL Server, MongoDB 호환 DB, Cosmos DB의 API를 그대로 유지해야 하면 비교 범위 밖 경로로 나눕니다([1단계]({TREE}#step1)).",
@@ -141,7 +143,7 @@ class Guide:
               f"4. [도입 전 확인할 항목]({BEFORE}) — 고객 데이터 PoC와 제품팀 확인", f"5. [읽는 법]({READING})과 [근거 출처]({SOURCES})", "",
               f"요건 {len(d.requirements)}개의 판정을 한 표로 보려면 [요건 × 서비스 표]({MATRIX})를, 서비스별로 보려면 "
               + ", ".join(f"[{s['short']}](docs/services/{s['id']}.md)" for s in self.core) + f" 페이지를 봅니다. 비교 범위와 별도 역할은 [비교 범위]({SCOPE})에 있습니다. "
-                "같은 내용을 표와 그림으로 보는 사이트는 [https://babytt2.github.io/vector-storage-2026/](https://babytt2.github.io/vector-storage-2026/)입니다.", ""]
+                f"같은 내용을 표와 그림으로 보는 사이트는 [{SITE_URL}]({SITE_URL})입니다.", ""]
         L += ["## 공개 전제", "", "- 판정은 공식 문서를 기준으로 하고, 문서에 설명이 없거나 문서끼리 다른 칸은 측정으로 정했습니다. 고객 데이터의 검색 품질, 성능, 가격을 보증하지 않습니다.",
               f"- 측정은 {self.measure_period()}에 Korea Central에서 합성 데이터로 했습니다. 공통 조건은 [읽는 법]({READING}#premises)에 있습니다.",
               "- 외부 평가 데이터셋의 원본은 포함하지 않으며 재배포하지 않습니다.", "",
