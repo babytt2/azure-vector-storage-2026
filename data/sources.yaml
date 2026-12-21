@@ -499,6 +499,30 @@ sources:
   publisher: microsoft-learn
   date: '2026-10-19'
   date_kind: updated
+- id: AZ-STOR-REST
+  title: Azure Storage REST API versioning
+  url: https://learn.microsoft.com/rest/api/storageservices/versioning-for-the-azure-storage-services
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: AZ-STOR-BLOG
+  title: Azure Storage innovations built to evolve for AI, cloud-native and mission-critical applications
+  url: https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/
+  publisher: microsoft-blog
+  date: '2026-12-09'
+  date_kind: published
+- id: AZ-ELASTIC
+  title: Elastic on Azure (partner solution)
+  url: https://learn.microsoft.com/azure/partner-solutions/elastic/overview
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: AZ-OS-AKS
+  title: Getting started with OpenSearch on AKS
+  url: https://techcommunity.microsoft.com/blog/appsonazureblog/getting-started-with-opensearch-on-aks-with-aks-avm-and-helm/4520392
+  publisher: microsoft-techcommunity
+  date: 2026-05
+  date_kind: published
 - id: PRICE
   title: Azure Retail Prices API (Korea Central, USD 정가, 예약·절약 플랜 미반영)
   url: https://prices.azure.com/api/retail/prices
@@ -519,6 +543,144 @@ sources:
   publisher: microsoft-techcommunity
   date: '2024-11-19'
   date_kind: published
+- id: W1
+  title: Amazon S3 Vectors generally available
+  url: https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/
+  publisher: aws-announcement
+  date: '2025-12-02'
+  date_kind: published
+- id: W2
+  title: Amazon S3 Vectors — Limitations and restrictions
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W3
+  title: Amazon S3 Vectors hybrid search
+  url: https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/
+  publisher: aws-announcement
+  date: '2026-11-16'
+  date_kind: published
+- id: W4
+  title: Amazon S3 pricing
+  url: https://aws.amazon.com/s3/pricing/
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W6
+  title: Aurora PostgreSQL extension versions
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W7
+  title: Aurora quotas and limits
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W8
+  title: Bedrock Knowledge Bases setup
+  url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-S3V-META
+  title: S3 Vectors — Metadata filtering
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-S3V-FTS
+  title: S3 Vectors — Full-text search analyzers
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-S3V-BKB
+  title: S3 Vectors with Bedrock Knowledge Bases
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-BKB-TEST
+  title: Bedrock Knowledge Bases — test configuration
+  url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-OS-PKG
+  title: Amazon OpenSearch Service — Importing and managing packages
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-NORI-BLOG
+  title: AWS 기술 블로그 — Amazon OpenSearch Service, 한국어 분석을 위한 노리(Nori) 플러그인 활용
+  url: https://aws.amazon.com/ko/blogs/tech/amazon-opensearch-service-korean-nori-plugin-for-analysis/
+  publisher: aws-blog
+  date: '2023-11-23'
+  date_kind: published
+- id: W-OS-PLUG
+  title: Amazon OpenSearch Service — supported plugins
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-plugins.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-OS-HYB
+  title: Hybrid search with Amazon OpenSearch Service
+  url: https://aws.amazon.com/blogs/big-data/hybrid-search-with-amazon-opensearch-service/
+  publisher: aws-blog
+  date: '2024-03-19'
+  date_kind: published
+- id: W-OS-219
+  title: Amazon OpenSearch Service — OpenSearch 2.19
+  url: https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-opensearch-service-opensearch-version-2-19/
+  publisher: aws-announcement
+  date: 2025-04
+  date_kind: published
+- id: W-OS-SL
+  title: OpenSearch Serverless — neural search configuration
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W5
+  title: Introducing the next generation of Amazon OpenSearch Serverless
+  url: https://aws.amazon.com/blogs/aws/introducing-the-next-generation-of-amazon-opensearch-serverless-for-building-your-agentic-ai-applications/
+  publisher: aws-blog
+  date: '2026-05-28'
+  date_kind: published
+- id: W-AUR-STOR
+  title: Aurora storage and reliability
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AUR-READER
+  title: Aurora reader endpoint
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AUR-PAUSE
+  title: Aurora Serverless v2 auto-pause
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: E-PLUG
+  title: Elastic — analysis plugins
+  url: https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-plugins
+  publisher: vendor-docs
+  date: '2026-12-17'
+  date_kind: accessed
+- id: E-UPLOAD
+  title: Elastic — plugins and custom configuration files
+  url: https://www.elastic.co/docs/deploy-manage/plugins-and-custom-configuration-files
+  publisher: vendor-docs
+  date: '2026-12-17'
+  date_kind: accessed
 - id: Q-NORI
   title: Microsoft Q&A — Nori 대체 분석기 질문
   url: https://learn.microsoft.com/en-sg/answers/questions/2338173/can-i-use-a-custom-analyzer-like-elasticsearch-s-n
@@ -761,6 +923,12 @@ sources:
   publisher: microsoft-learn
   date: '2026-11-09'
   date_kind: updated
+- id: N-IN-07
+  title: Compute Options - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-compute-storage
+  publisher: microsoft-learn
+  date: '2026-12-09'
+  date_kind: updated
 - id: A-DIPRIV
   title: Document Intelligence — Data, privacy, and security
   url: https://learn.microsoft.com/azure/foundry/responsible-ai/document-intelligence/data-privacy-security
@@ -778,6 +946,18 @@ sources:
   url: https://learn.microsoft.com/azure/search/search-security-network-security-perimeter
   publisher: microsoft-learn
   date: '2026-11-09'
+  date_kind: updated
+- id: A-SLCOST
+  title: Azure AI Search — Serverless cost optimization
+  url: https://learn.microsoft.com/azure/search/serverless-cost-optimization
+  publisher: microsoft-learn
+  date: '2026-12-03'
+  date_kind: updated
+- id: A-FAQ
+  title: Azure AI Search — FAQ
+  url: https://learn.microsoft.com/azure/search/search-faq-frequently-asked-questions
+  publisher: microsoft-learn
+  date: '2026-03-25'
   date_kind: updated
 - id: PG-TOAST
   title: PostgreSQL 17 — TOAST
@@ -811,6 +991,12 @@ sources:
   publisher: microsoft-learn
   date: '2026-11-11'
   date_kind: updated
+- id: H-SCALE
+  title: Azure HorizonDB — Scale compute
+  url: https://learn.microsoft.com/azure/horizondb/configure-maintain/how-to-scale-compute
+  publisher: microsoft-learn
+  date: '2026-11-08'
+  date_kind: updated
 - id: H-WAF
   title: Azure Well-Architected Framework — Azure HorizonDB service guide
   url: https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-horizondb
@@ -835,9 +1021,231 @@ sources:
   publisher: microsoft-learn
   date: '2026-11-06'
   date_kind: updated
+- id: W-S3V-REG
+  title: Amazon S3 Vectors — Regions and quotas
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-S3V-OV
+  title: Amazon S3 Vectors — Overview
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-S3V-MODE
+  title: Amazon S3 Vectors — Vector index mode
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-mode.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-PRICE
+  title: Amazon OpenSearch Service pricing
+  url: https://aws.amazon.com/opensearch-service/pricing/
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOSS-VEC
+  title: OpenSearch Serverless — Working with vector search collections
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOSS-GEN
+  title: OpenSearch Serverless — Supported operations and plugins
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-genref.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-EP
+  title: Amazon OpenSearch Service endpoints and quotas
+  url: https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOSS-DAP
+  title: OpenSearch Serverless — Data access control
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOSS-NG
+  title: The next generation of Amazon OpenSearch Serverless is now generally available
+  url: https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-opensearch-serverless-next-generation-generally-available/
+  publisher: aws-announcement
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-VEC
+  title: Amazon OpenSearch Service — Vector search
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-KNN
+  title: Amazon OpenSearch Service — k-NN search
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-FGAC
+  title: Amazon OpenSearch Service — Fine-grained access control
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-BP
+  title: Amazon OpenSearch Service — Operational best practices
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/bp.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-GPU
+  title: Amazon OpenSearch Service — GPU-acceleration for vector indexing
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-S3VE
+  title: Amazon OpenSearch Service — S3 vector engine
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AOS-RN
+  title: Amazon OpenSearch Service — Document history
+  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/release-notes.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: O-KNN-ENG
+  title: OpenSearch documentation — Methods and engines
+  url: https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/
+  publisher: upstream
+  date: '2026-12-21'
+  date_kind: accessed
+- id: O-KNN-FILT
+  title: OpenSearch documentation — Efficient k-NN filtering
+  url: https://docs.opensearch.org/latest/vector-search/filter-search-knn/efficient-knn-filtering/
+  publisher: upstream
+  date: '2026-12-21'
+  date_kind: accessed
+- id: O-NORM
+  title: OpenSearch documentation — Normalization processor
+  url: https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/
+  publisher: upstream
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-RDS-EXT
+  title: Amazon RDS for PostgreSQL — Supported extensions
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-extensions.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-RDS-EP
+  title: Amazon RDS endpoints and quotas
+  url: https://docs.aws.amazon.com/general/latest/gr/rds-service.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AUR-HOW
+  title: Aurora serverless — How it works
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AUR-OR
+  title: Aurora PostgreSQL — Optimized Reads
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.optimized.reads.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AUR-ML
+  title: Aurora PostgreSQL — Machine learning with aws_ml
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/postgresql-ml.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-AUR-VDB
+  title: Aurora PostgreSQL as a knowledge base for Amazon Bedrock
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-BKBM-WN
+  title: Amazon Bedrock Managed Knowledge Base is now generally available
+  url: https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-managed-knowledge-base/
+  publisher: aws-announcement
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-BKBM-REG
+  title: Managed Bedrock knowledge bases — Supported Regions
+  url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-regions.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-BKBM-BUILD
+  title: Build a managed knowledge base
+  url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-KENDRA
+  title: Amazon Kendra availability change
+  url: https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-BKB-STOR
+  title: Bedrock API — StorageConfiguration
+  url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StorageConfiguration.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-DOCDB-VEC
+  title: Amazon DocumentDB — Vector search
+  url: https://docs.aws.amazon.com/documentdb/latest/developerguide/vector-search.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-MDB-VEC
+  title: Amazon MemoryDB — Vector search limits
+  url: https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search-limits.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-EC-VEC
+  title: Amazon ElastiCache — Search features and limits
+  url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-NEP-VEC
+  title: Amazon Neptune Analytics — Vector index
+  url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: A-PGEXTV
+  title: Azure Database for PostgreSQL — Extension versions
+  url: https://learn.microsoft.com/en-us/azure/postgresql/extensions/concepts-extensions-versions
+  publisher: microsoft-learn
+  date: '2026-12-20'
+  date_kind: accessed
 - id: P-IGN26
   title: 'More power, more resilience, better value: Azure Database for PostgreSQL at Ignite 2026'
   url: https://techcommunity.microsoft.com/blog/adforpostgresql/more-power-more-resilience-better-value-azure-database-for-postgresql-at-ignite-/4573613
   publisher: microsoft-techcommunity
   date: '2026-11-17'
   date_kind: published
+- id: W-BKBM-TEST
+  title: Managed Bedrock knowledge bases — Query configurations
+  url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-test-config.html
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed
+- id: W-BKB-PRICE
+  title: Amazon Bedrock pricing
+  url: https://aws.amazon.com/bedrock/pricing/
+  publisher: aws-docs
+  date: '2026-12-21'
+  date_kind: accessed

@@ -1,0 +1,15 @@
+id: aws-aurora-postgresql
+name: Amazon Aurora PostgreSQL / RDS for PostgreSQL
+short: Aurora/RDS PG
+vendor: aws
+role: aws-reference
+order: 103
+kind: 관계형 DB(PostgreSQL)
+summary: pgvector SQL, 공유 스토리지 읽기 확장(Aurora), Serverless v2 ACU 조정·자동 일시중지. 비교 기준으로만 사용합니다.
+facts:
+- text: Aurora pgvector는 AWS 문서 기준 0.8.2(업스트림 최신 1.0.0, 2026-12-08).
+  sources:
+  - W6
+- text: 리더 엔드포인트는 개별 질의가 아니라 연결을 분산합니다.
+  sources:
+  - W-AUR-READER

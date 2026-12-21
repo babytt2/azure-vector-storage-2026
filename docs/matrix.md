@@ -2,7 +2,7 @@
 
 # 요건 × 서비스 표
 
-요건 49개의 서비스별 판정과 확인 방법입니다. 요건 ID를 누르면 상세로 갑니다. 기호와 확인 방법은 [읽는 법](reading.md)에 있습니다.
+요건 53개의 서비스별 판정과 확인 방법입니다. 요건 ID를 누르면 상세로 갑니다. 기호와 확인 방법은 [읽는 법](reading.md)에 있습니다.
 
 ## [한국어 검색](categories/01-korean-search.md)
 
@@ -113,21 +113,30 @@
 | [DB-03](categories/12-existing-db-path.md#db-03) | 기존 SQL Server(T-SQL) 앱 유지 | E1 | ❌<sup>†</sup> · 문서 | ❌<sup>†</sup> · 문서 | ❌<sup>†</sup> · 문서 |
 | [DB-04](categories/12-existing-db-path.md#db-04) | 기존 PostgreSQL + pgvector SQL 유지 | G1 | ❌<sup>†</sup> · 문서 | ✅ · [문서+실측](results.md#r-setup) | ✅ · [문서+실측](results.md#r-setup) |
 
+## [AWS에서 이전](categories/13-aws-migration.md)
+
+| ID | 요건 | 결정 단계 | AI Search | PG Flexible | HorizonDB |
+|---|---|---|---|---|---|
+| [AWS-01](categories/13-aws-migration.md#aws-01) | OpenSearch 쿼리 DSL·플러그인을 수정 없이 그대로 사용 | E3 | ❌<sup>†</sup> · 문서 | ❌<sup>†</sup> · 문서 | ❌<sup>†</sup> · 문서 |
+| [AWS-02](categories/13-aws-migration.md#aws-02) | S3 Vectors 벡터 버킷 API와 요청별 과금을 그대로 유지 | E3 | ❌ · 문서 | ❌<sup>†</sup> · 문서 | ❌<sup>†</sup> · 문서 |
+| [AWS-03](categories/13-aws-migration.md#aws-03) | Aurora와 같은 공유 스토리지 읽기 노드 구성 유지 | G11 | ❌<sup>†</sup> · 문서 | ◐ · 문서 | ✅ · 문서 |
+| [AWS-04](categories/13-aws-migration.md#aws-04) | Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지 | G1 | ◐ · [실측](results.md#r-operations) | ❌ · 문서 | ❌ · [실측](results.md#r-operations) |
+
 ## 서비스별 판정 수
 
 | 서비스 | ✅ 지원 | ◐ 부분 지원 | 🔧 대체 구성 | ❌ 미지원 | ❓ 미확인 | ⏳ 추가 확인 필요 |
 |---|---|---|---|---|---|---|
-| AI Search | 21 | 12 | 7 | 9 | 0 | 0 |
-| PG Flexible | 25 | 6 | 13 | 5 | 0 | 0 |
-| HorizonDB | 19 | 10 | 12 | 7 | 0 | 1 |
+| AI Search | 21 | 13 | 7 | 12 | 0 | 0 |
+| PG Flexible | 25 | 7 | 13 | 8 | 0 | 0 |
+| HorizonDB | 20 | 10 | 12 | 10 | 0 | 1 |
 
 ## 서비스별 확인 방법 수
 
 | 서비스 | 문서 | 문서+실측 | 실측 |
 |---|---|---|---|
-| AI Search | 29 | 19 | 1 |
-| PG Flexible | 22 | 21 | 6 |
-| HorizonDB | 21 | 20 | 8 |
+| AI Search | 32 | 19 | 2 |
+| PG Flexible | 26 | 21 | 6 |
+| HorizonDB | 24 | 20 | 9 |
 
 ---
 

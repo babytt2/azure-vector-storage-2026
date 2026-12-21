@@ -257,6 +257,36 @@
               "$ref": "#/$defs/evidence"
             },
             "description": "note 문장의 근거(공식 문서 인용)"
+          },
+          "same_purpose": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "mappings",
+              "requirements"
+            ],
+            "description": "동일성 조건이 아니라 같은 목적만 필요할 때 볼 대응과 기능 요건",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "mappings": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^AM-\\d+$"
+                },
+                "uniqueItems": true
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
           }
         }
       }

@@ -13,6 +13,12 @@
    "checked_at": "2026-12-18T13:30:47Z",
    "quote": "For clusters in paired regions, you can configure geo-redundant backups to recover to a new cluster in any region where Azure HorizonDB is available after a region-wide failure."
   },
+  "00bed744891d9c9a": {
+   "source": "N-IN-03",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+   "checked_at": "2026-12-18T02:50:02Z",
+   "quote": "Foundry IQ (Azure AI Search) is a fully managed, cloud-hosted service that connects your data to AI."
+  },
   "00c5afd639975b53": {
    "source": "Q-DUP",
    "url": "https://learn.microsoft.com/en-ie/answers/questions/2259924/azure-ai-search-vector-index-showing-search-answers-are-in-triplicate",
@@ -67,6 +73,12 @@
    "checked_at": "2026-12-18T02:43:41Z",
    "quote": "IVFFlat No Yes Yes No No No"
   },
+  "030ee7d21640853d": {
+   "source": "W-NEP-VEC",
+   "url": "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Neptune Analytics lets you create only one vector index for a graph, with a fixed dimension between 1 and 65,535 inclusive."
+  },
   "03471a60aba3b1dc": {
    "source": "H7",
    "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
@@ -90,6 +102,18 @@
    "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/full-text-search",
    "checked_at": "2026-12-18T02:43:43Z",
    "quote": "Multi-language support is in early preview and may not be available in all Azure Regions."
+  },
+  "07492f0ec4f0d771": {
+   "source": "O-NORM",
+   "url": "https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/",
+   "checked_at": "2026-12-21T04:18:27Z",
+   "quote": "min_max l2 z_score"
+  },
+  "0761792057b08a01": {
+   "source": "W-OS-219",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-opensearch-service-opensearch-version-2-19/",
+   "checked_at": "2026-12-21T04:18:21Z",
+   "quote": "reciprocal rank fusion to improve result ranking"
   },
   "07bccf8fd538ca05": {
    "source": "U-PGV-UNDER2",
@@ -217,6 +241,12 @@
    "checked_at": "2026-12-18T02:43:42Z",
    "quote": "Vector searches with a flat index are brute-force searches and produce 100% accuracy or recall."
   },
+  "10428c6369f5197b": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Results per page in a QueryVectors response: Up to 100"
+  },
   "1067890e969b4226": {
    "source": "H5",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
@@ -228,6 +258,12 @@
    "url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
    "checked_at": "2026-12-18T02:50:30Z",
    "quote": "Azure Database for PostgreSQL allows you to stop and start the server on demand to lower your TCO."
+  },
+  "1226b3c13c863c57": {
+   "source": "A-SLCOST",
+   "url": "https://learn.microsoft.com/azure/search/serverless-cost-optimization",
+   "checked_at": "2026-12-20T03:46:06Z",
+   "quote": "Storage is billed separately based on index size on disk and continues whether or not an index is in use."
   },
   "12cb29308d9c3bd8": {
    "source": "PG-TSCTL",
@@ -271,6 +307,12 @@
    "checked_at": "2026-12-18T02:42:40Z",
    "quote": "Semantic ranker takes a query and results, then sends them to language understanding models hosted by Microsoft."
   },
+  "14f54e6d205992d2": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "The Serverless pricing model is a consumption-based offering that automatically scales compute and storage based on your workload."
+  },
   "14f7f2094fd96d0e": {
    "source": "A7",
    "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
@@ -295,11 +337,29 @@
    "checked_at": "2026-12-18T02:42:43Z",
    "quote": "You can use the Azure portal, REST APIs, or the Azure SDKs to formulate a vector query."
   },
+  "15edc38496952329": {
+   "source": "H-SCALE",
+   "url": "https://learn.microsoft.com/azure/horizondb/configure-maintain/how-to-scale-compute",
+   "checked_at": "2026-12-20T03:46:06Z",
+   "quote": "Select the number of vCores you want under Compute."
+  },
+  "166fdaa5a86da47d": {
+   "source": "W-DOCDB-VEC",
+   "url": "https://docs.aws.amazon.com/documentdb/latest/developerguide/vector-search.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Amazon DocumentDB can index vectors of up to 2,000 dimensions. However, up to 16,000 dimensions can be stored without an index."
+  },
   "16c8abe5e7d83131": {
    "source": "A11",
    "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
    "checked_at": "2026-12-18T02:42:43Z",
    "quote": "Foundry IQ (Azure AI Search) uses HNSW for its ANN algorithm."
+  },
+  "175fc48d1ee83df7": {
+   "source": "W-S3V-FTS",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "Full-text search is supported only on ENHANCED indexes."
   },
   "1779fa387f914c63": {
    "source": "B-COMP",
@@ -331,6 +391,12 @@
    "checked_at": "2026-12-18T02:42:40Z",
    "quote": "For each document in the search result, the summarization model accepts up to 2,000 tokens, where a token is approximately 10 characters."
   },
+  "18f4e072a37ccadb": {
+   "source": "W-AOS-BP",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/bp.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "The default refresh interval is one second, which means that OpenSearch performs a refresh every second while an index is being written to."
+  },
   "199c4b13865dc7b6": {
    "source": "A-SEC",
    "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
@@ -342,6 +408,12 @@
    "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options",
    "checked_at": "2026-12-18T02:42:46Z",
    "quote": "Rescoring of binary quantized vectors can use either the original full-precision vectors, or the dot product of the binary embedding"
+  },
+  "1bee872ce94ae1e3": {
+   "source": "W-AUR-STOR",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "A cluster volume consists of copies of the data across three Availability Zones in a single AWS Region."
   },
   "1c1e893ce60a23f3": {
    "source": "A-ADLS",
@@ -355,6 +427,18 @@
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "tables can have row security policies that restrict, on a per-user basis, which rows can be returned by normal queries or inserted, updated, or deleted by data modification commands."
   },
+  "1c52ed6fc9d7911b": {
+   "source": "W-S3V-META",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "Metadata filters shape query results; they don't authorize requests"
+  },
+  "1c8322ab59f9ebbd": {
+   "source": "W-S3V-REG",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Asia Pacific (Seoul) ap-northeast-2 s3vectors.ap-northeast-2.api.aws"
+  },
   "1d8cdfb1ece31ce6": {
    "source": "A2",
    "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-quantization",
@@ -366,6 +450,18 @@
    "url": "https://www.microsoft.com/en/customers/story/22488-beth-israel-lahey-health-azure-open-ai-service",
    "checked_at": "2026-12-18T02:44:46Z",
    "quote": "Using Azure OpenAI Service, Azure AI Search, and Azure AI Document Intelligence, BILH's Innovation Lab team built an app so staff could request immediate document guidance in natural language."
+  },
+  "1f07ef3ba40532d5": {
+   "source": "W-S3V-MODE",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-mode.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "A vector index whose index mode is ENHANCED applies your metadata filter before the vector search"
+  },
+  "1f974fc5075b0e4b": {
+   "source": "W-BKBM-WN",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-managed-knowledge-base/",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "Europe (Dublin, Frankfurt, London), and AWS GovCloud (US-West) Regions."
   },
   "1f9b41e2ed66b8a6": {
    "source": "P2",
@@ -409,6 +505,12 @@
    "checked_at": "2026-12-18T02:42:40Z",
    "quote": "RRF works by taking the search results from multiple methods, assigning a reciprocal rank score to each document in the results, and then combining the scores to create a new ranking."
   },
+  "22f2a67047548168": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Vector search collections don't support the Apache Lucene ANN engine."
+  },
   "231d45c85ef4725a": {
    "source": "A-DEL",
    "url": "https://learn.microsoft.com/azure/search/search-how-to-delete-documents",
@@ -433,6 +535,12 @@
    "checked_at": "2026-12-18T02:43:11Z",
    "quote": "Use the az postgres flexible-server stop command to stop the compute of a started server."
   },
+  "23b0e479bf1c5dbc": {
+   "source": "W-AUR-VDB",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "RDS Data API enabled on the DB cluster."
+  },
   "23e9658d9d13868e": {
    "source": "U-PGV-UNDER1",
    "url": "https://hasanyahsi.com/notes/pgvector-hnsw-filtered-query-underreturn/",
@@ -451,17 +559,47 @@
    "checked_at": "2026-12-18T02:42:49Z",
    "quote": "By using the Document Layout skill, you can chunk content based on document structure, capturing headings and chunking the content body based on semantic coherence, such as paragraphs and sentences."
   },
+  "2516cbaea95d83ec": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Amazon OpenSearch Serverless Classic collections support Faiss 16-bit scalar quantization"
+  },
   "252f44cb4d14fce7": {
    "source": "A7",
    "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
    "checked_at": "2026-12-18T02:42:41Z",
    "quote": "ADLS user and group ACLs are indexed snapshots: ACL-only changes use default-enabled, roughly daily automatic refresh on eligible normal runs, or an explicit permissions resync."
   },
+  "256020ea66b85bc9": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "and can accommodate 16,000 dimensions."
+  },
+  "25ae5ab557ea1fdc": {
+   "source": "W-AOS-FGAC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "Document-level security lets you restrict which documents in an index a user can see."
+  },
   "25ec4ca7e9f19daa": {
    "source": "H1",
    "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "A cluster can have one writer node and up to 15 reader nodes in total, across all its pools."
+  },
+  "27bba5c372e06406": {
+   "source": "W6",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html",
+   "checked_at": "2026-12-21T04:18:17Z",
+   "quote": "pg_bigm 1.2_20250903 1.2_20250903 1.2_20250903"
+  },
+  "28163c3ca3e114f1": {
+   "source": "W-BKB-STOR",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StorageConfiguration.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "OPENSEARCH_MANAGED_CLUSTER"
   },
   "28188615b89628bc": {
    "source": "H3",
@@ -481,6 +619,12 @@
    "checked_at": "2026-12-18T02:43:01Z",
    "quote": "Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography and might be processed between regions within that geography for operational purposes."
   },
+  "290256437e8ed91f": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "You configure compute at the pool level"
+  },
   "293662de1c4430a2": {
    "source": "A13",
    "url": "https://learn.microsoft.com/azure/search/search-normalizers",
@@ -498,6 +642,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/security/security-overview",
    "checked_at": "2026-12-18T02:49:51Z",
    "quote": "Define PostgreSQL row-level security policies when authorization depends on row ownership, tenant boundaries, or classified data access."
+  },
+  "29e57576fe6ef2b8": {
+   "source": "W-KENDRA",
+   "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "Amazon Kendra is no longer open to new customers."
   },
   "2a279f1312fc7309": {
    "source": "A-SECBUILTIN",
@@ -613,6 +763,18 @@
    "checked_at": "2026-12-18T02:44:37Z",
    "quote": "ko.lucene은 온누리상품권(붙여쓴 복합명사) 쿼리에서 띄어쓴 문서(id 4)를 놓친다"
   },
+  "309b79cc745802cc": {
+   "source": "W-KENDRA",
+   "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "Default (fixed-size at approximately 300 tokens)"
+  },
+  "30fe69d1dd9a61b0": {
+   "source": "W-BKBM-TEST",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-test-config.html",
+   "checked_at": "2026-12-21T04:18:31Z",
+   "quote": "You can apply filters to document fields/attributes to help you further improve the relevancy of responses."
+  },
   "3138b7775bb8d367": {
    "source": "S1",
    "url": "https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type",
@@ -697,6 +859,12 @@
    "checked_at": "2026-12-18T13:30:48Z",
    "quote": "If the source content no longer exists (for example, if text is shortened to have fewer chunks), the corresponding child document in the search index is deleted."
   },
+  "33f9aea5dd90c545": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Vectors per vector index: Up to 2 billion"
+  },
   "342af4d9cadd559e": {
    "source": "P9-SRC",
    "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/src/hnsw.c",
@@ -714,6 +882,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
    "checked_at": "2026-12-18T13:30:50Z",
    "quote": "During preview, doc_id is a batch-local row number, not the source table's primary key, and it can repeat across incremental runs."
+  },
+  "355dd1532b74a607": {
+   "source": "W-DOCDB-VEC",
+   "url": "https://docs.aws.amazon.com/documentdb/latest/developerguide/vector-search.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Vector search is available on Amazon DocumentDB 5.0 instance-based clusters."
   },
   "3590c55e0f208645": {
    "source": "N-IN-05",
@@ -745,17 +919,35 @@
    "checked_at": "2026-12-18T02:44:15Z",
    "quote": "Table 1: Summary Metrics across benchmarks. Beir and Miracl use NDCG@10, Internal use NDCG@3."
   },
+  "37891093f1084b2a": {
+   "source": "W-RDS-EP",
+   "url": "https://docs.aws.amazon.com/general/latest/gr/rds-service.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "Asia Pacific (Seoul) ap-northeast-2 rds.ap-northeast-2.amazonaws.com"
+  },
   "38ea2cdfa27d7b08": {
    "source": "H1",
    "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL."
   },
+  "3917151c79034ad6": {
+   "source": "W-AUR-HOW",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "With the minimum capacity of 0 ACUs, the cluster will scale to 0 when there is no workload running."
+  },
   "397270e1bfbb908e": {
    "source": "A-ATTACH",
    "url": "https://learn.microsoft.com/azure/search/cognitive-search-attach-cognitive-services",
    "checked_at": "2026-12-20T03:45:58Z",
    "quote": "For skills whose enrichment operations run on Foundry IQ's internally provisioned resources, keyless and key-based connections to the attached Foundry resource handle billing, not enrichment processing."
+  },
+  "3a645ba16cbd1216": {
+   "source": "W-S3V-FTS",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "Amazon S3 Vectors then indexes the data in that field for BM25 (Best Matching 25) scoring, using a built-in text analyzer."
   },
   "3b18e9dd702df599": {
    "source": "A18",
@@ -769,6 +961,18 @@
    "checked_at": "2026-12-18T13:30:50Z",
    "quote": "Pipeline-only step."
   },
+  "3c694106f071a4dc": {
+   "source": "W-S3V-BKB",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "Semantic search only: S3 Vectors supports semantic search but not hybrid search capabilities."
+  },
+  "3cea4dc9ce65346e": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Open-source vector similarity search for Postgres"
+  },
   "3f3a8fe11e41ebbe": {
    "source": "N-HZ-02",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
@@ -780,6 +984,12 @@
    "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-textsplit",
    "checked_at": "2026-12-18T02:42:59Z",
    "quote": "unit (preview) Only applies if textSplitMode is set to pages. Specifies whether to chunk by characters (default) or azureOpenAITokens."
+  },
+  "3fb6848c656b010f": {
+   "source": "W3",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Amazon S3 Vectors now supports hybrid search that combines vector similarity search with full-text search within a single query."
   },
   "414eb40bc050c851": {
    "source": "A-BLOBDEL",
@@ -798,6 +1008,12 @@
    "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-optimize-performance-pgvector",
    "checked_at": "2026-12-18T02:43:10Z",
    "quote": "l_value_ib: The size of the search list during index build (Defaults to 50)"
+  },
+  "42717ca8a40188b6": {
+   "source": "W-AOS-EP",
+   "url": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "Asia Pacific (Seoul) ap-northeast-2 es.ap-northeast-2.amazonaws.com"
   },
   "433d47f90c3c452a": {
    "source": "PRICE",
@@ -877,6 +1093,12 @@
    "checked_at": "2026-12-18T02:43:41Z",
    "quote": "DiskANN Spherical Quantization (SQ) versus HNSW at one and ten million vectors"
   },
+  "489948c888018a6e": {
+   "source": "W-EC-VEC",
+   "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Search is currently available on all ElastiCache instance types other than nodes with data tiering."
+  },
   "48d40d4cedcc9f9f": {
    "source": "PG-TSCTL",
    "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
@@ -895,6 +1117,12 @@
    "checked_at": "2026-12-18T02:43:01Z",
    "quote": "Data Zone types: The service processes data only within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC))."
   },
+  "49c1fda81dfb56a4": {
+   "source": "W-AUR-OR",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.optimized.reads.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "An Aurora PostgreSQL DB instance that uses Aurora Optimized Reads delivers up to 8x improved query latency and up to 30% cost savings for applications with large datasets, that exceed the memory capacity of a DB instance."
+  },
   "4a0e6b618ea3c2a2": {
    "source": "H5",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
@@ -907,11 +1135,23 @@
    "checked_at": "2026-12-18T02:44:15Z",
    "quote": "The reported metric is the average across ar, bn, de, en, es, fa, fi, fr, hi, id, ja, ko, ru, sw, te, th, yo, zh languages."
   },
+  "4aefa3636110c083": {
+   "source": "W-BKBM-BUILD",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "7 native connectors (S3, SharePoint, Confluence, Web Crawler, Google Drive, OneDrive, Custom)"
+  },
   "4b203d271919b3ef": {
    "source": "A-ADLS",
    "url": "https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access",
    "checked_at": "2026-12-18T02:42:47Z",
    "quote": "Foundry IQ (Azure AI Search) ingests supported ACL entries and container RBAC scopes alongside document content."
+  },
+  "4b449b831f553798": {
+   "source": "W-AUR-HOW",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "0-256 3.08.0 and higher 13.15 and higher, 14.12 and higher, 15.7 and higher, 16.3 and higher, 17.4 and higher, 18.3 and higher"
   },
   "4bcf4b04e4b5d9ba": {
    "source": "N-IN-05",
@@ -924,6 +1164,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
    "checked_at": "2026-12-18T02:43:16Z",
    "quote": "vector is a vector data type and ivfflat and hnsw access methods."
+  },
+  "4ebe08f1db84cc6e": {
+   "source": "W4",
+   "url": "https://aws.amazon.com/s3/pricing/",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Metadata you enable for full-text search is included in this logical size."
   },
   "4f2d2f23917269d3": {
    "source": "CS-LICNAV",
@@ -972,6 +1218,12 @@
    "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
    "checked_at": "2026-12-18T02:44:07Z",
    "quote": "\"meterName\":\"Standard S1 Unit\",\"productId\":\"DZH318Z0BQKZ\",\"skuId\":\"DZH318Z0BQKZ/003B\",\"productName\":\"Azure AI Search\",\"skuName\":\"Standard S1\",\"serviceName\":\"Azure Cognitive Search\""
+  },
+  "52f8348aec5948bf": {
+   "source": "W-AOS-GPU",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "Asia Pacific (Sydney) Asia Pacific (Tokyo) Asia Pacific (Mumbai)"
   },
   "539fa64bcd8a1802": {
    "source": "PRICE",
@@ -1051,6 +1303,12 @@
    "checked_at": "2026-12-18T13:30:49Z",
    "quote": "The pg_diskann extension adds support for using DiskANN for efficient vector indexing and searching."
   },
+  "5845d7117ccfa6c0": {
+   "source": "W-AOS-RN",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/release-notes.html",
+   "checked_at": "2026-12-21T04:18:26Z",
+   "quote": "Amazon OpenSearch Service supports OpenSearch version 3.8 and 3.9."
+  },
   "590f60a9f64cc0e0": {
    "source": "N-HZ-01",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
@@ -1068,6 +1326,12 @@
    "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/src/hnsw.c",
    "checked_at": "2026-12-18T02:43:10Z",
    "quote": "NULL, &hnsw_iterative_scan, HNSW_ITERATIVE_SCAN_OFF, hnsw_iterative_scan_options, PGC_USERSET, 0, NULL, NULL, NULL);"
+  },
+  "5a1d9e48aef6e505": {
+   "source": "O-KNN-ENG",
+   "url": "https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/",
+   "checked_at": "2026-12-21T04:18:26Z",
+   "quote": "NMSLIB (Non-Metric Space Library): A legacy implementation of HNSW (now deprecated)"
   },
   "5a6e9717dc2762b0": {
    "source": "C2",
@@ -1104,6 +1368,12 @@
    "url": "https://learn.microsoft.com/azure/search/query-simple-syntax",
    "checked_at": "2026-12-18T02:48:51Z",
    "quote": "its implementation in Foundry IQ excludes fuzzy search. If you need fuzzy search, consider the alternative full Lucene query syntax instead."
+  },
+  "5cd6885f924ed659": {
+   "source": "W-OS-PKG",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html",
+   "checked_at": "2026-12-21T04:18:19Z",
+   "quote": "but user_dictionary is exclusive to the kuromoji plugin."
   },
   "5d660ed3d06e98b1": {
    "source": "H5",
@@ -1153,6 +1423,12 @@
    "checked_at": "2026-12-18T02:42:49Z",
    "quote": "All new features are introduced in preview APIs before transitioning to a stable version."
   },
+  "5f03f209e9d6ff68": {
+   "source": "W-S3V-OV",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Writes to S3 Vectors are strongly consistent, which means that you can immediately access the most recently added data."
+  },
   "5f50f91194291c86": {
    "source": "N-HZ-05",
    "url": "https://learn.microsoft.com/azure/horizondb/security/security-overview",
@@ -1177,6 +1453,12 @@
    "checked_at": "2026-12-18T02:43:01Z",
    "quote": "Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography"
   },
+  "61ce382bc2ab0ff2": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Vectors per PutVectors API call: Up to 500"
+  },
   "61fcf42ac95e2f98": {
    "source": "N-HZ-01",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
@@ -1189,17 +1471,35 @@
    "checked_at": "2026-12-19T07:30:50Z",
    "quote": "text inside quote marks will be converted to terms separated by <-> operators, as if processed by phraseto_tsquery."
   },
+  "62beebf90d8ef8e5": {
+   "source": "W-AOSS-NG",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-opensearch-serverless-next-generation-generally-available/",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "The next generation of OpenSearch Serverless is available today in all commercial AWS regions where Amazon OpenSearch Serverless is currently available."
+  },
   "63c7a688ee655245": {
    "source": "PG-RLS",
    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "When row security is enabled on a table (with ALTER TABLE ... ENABLE ROW LEVEL SECURITY), all normal access to the table for selecting rows or modifying rows must be allowed by a row security policy."
   },
+  "63cdd7b692bd0be4": {
+   "source": "W-BKB-STOR",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StorageConfiguration.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Valid Values: OPENSEARCH_SERVERLESS PINECONE REDIS_ENTERPRISE_CLOUD RDS MONGO_DB_ATLAS NEPTUNE_ANALYTICS OPENSEARCH_MANAGED_CLUSTER S3_VECTORS"
+  },
   "63f9773fe9a201f2": {
    "source": "H7",
    "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
    "checked_at": "2026-12-18T02:43:16Z",
    "quote": "17 1.5.1 18 (Preview) 1.5.1"
+  },
+  "644258ff4a15fd72": {
+   "source": "W-S3V-BKB",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "you can attach up to 1KB of custom metadata and 35 metadata keys per vector."
   },
   "64759f0619274e01": {
    "source": "B-RANK",
@@ -1212,6 +1512,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
    "checked_at": "2026-12-18T13:30:50Z",
    "quote": "To extract from long documents at chunk granularity instead"
+  },
+  "647ea14be5cfd4e0": {
+   "source": "O-NORM",
+   "url": "https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/",
+   "checked_at": "2026-12-21T04:18:27Z",
+   "quote": "Use the following table to compare the three techniques."
   },
   "64dd8a1f59d7cb6f": {
    "source": "N-IN-06",
@@ -1273,6 +1579,12 @@
    "checked_at": "2026-12-18T13:30:49Z",
    "quote": "Predicate is evaluated inside the index walk. The index keeps fetching matching candidates until LIMIT is satisfied."
   },
+  "685e3740898f2989": {
+   "source": "W-AUR-HOW",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "0-384 3.14.0 and higher, 8.4.10 and higher 14.23 and higher, 15.18 and higher, 16.14 and higher, 17.10 and higher, 18.4 and higher"
+  },
   "69745d98346d8ef1": {
    "source": "A-SECBUILTIN",
    "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
@@ -1291,6 +1603,12 @@
    "checked_at": "2026-12-18T02:48:54Z",
    "quote": "You can configure customer-managed keys (CMK) to manage your own encryption keys."
   },
+  "6a68f2340e00d81c": {
+   "source": "W4",
+   "url": "https://aws.amazon.com/s3/pricing/",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "PUT pricing is based on logical GB of the vectors you upload, where each vector is the sum of its logical vector data, metadata, and key."
+  },
   "6a6e97be2ab9b7d9": {
    "source": "A17",
    "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
@@ -1308,6 +1626,12 @@
    "url": "https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-by-engine",
    "checked_at": "2026-12-18T02:43:01Z",
    "quote": "dict_xsyn provides a text search dictionary template for extended synonym processing."
+  },
+  "6b31bbef7a1350cf": {
+   "source": "W-AUR-STOR",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "The Aurora shared storage architecture makes your data independent from the DB instances"
   },
   "6c88a40600d571cf": {
    "source": "A10",
@@ -1339,6 +1663,12 @@
    "checked_at": "2026-12-18T13:30:49Z",
    "quote": "Predicates must reference columns of the same table as the indexed vector."
   },
+  "6d3e644a53988081": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "Streaming replication by using replication slots is the default operation mode."
+  },
   "6d8364c40adcbefa": {
    "source": "A-BLOBRBAC",
    "url": "https://learn.microsoft.com/azure/search/search-blob-indexer-role-based-access",
@@ -1363,6 +1693,18 @@
    "checked_at": "2026-12-20T03:45:58Z",
    "quote": "A common starting point is 512-2,000 characters."
   },
+  "6db71664425e1718": {
+   "source": "W-AUR-PAUSE",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "Aurora serverless DB instances can automatically pause after a period with no user connections, and"
+  },
+  "6e3827eb9db8cc05": {
+   "source": "W-AOS-PRICE",
+   "url": "https://aws.amazon.com/opensearch-service/pricing/",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "For Managed Clusters, you are charged for instance hours, storage, and data transfer."
+  },
   "6e9cda15a0f4d8b1": {
    "source": "M-PARTNERS",
    "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners",
@@ -1374,6 +1716,12 @@
    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "tables can have row security policies that restrict, on a per-user basis, which rows can be returned by normal queries"
+  },
+  "6f60cb2830d33835": {
+   "source": "N-IN-02",
+   "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+   "checked_at": "2026-12-18T02:50:01Z",
+   "quote": "The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation."
   },
   "6f95714ea51bd791": {
    "source": "A9",
@@ -1422,6 +1770,12 @@
    "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
    "checked_at": "2026-12-18T13:30:50Z",
    "quote": "Maximum source-file size, MB 2 4 16 16 128 256 256 N/A 256 256 256"
+  },
+  "71c14a053d1c3cc3": {
+   "source": "W-AOSS-NG",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-opensearch-serverless-next-generation-generally-available/",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "Today, AWS announced the general availability of the next generation of Amazon OpenSearch Serverless, a fully managed search and vector engine designed for customers building agents."
   },
   "720f4d0c7a6a863e": {
    "source": "A-SP",
@@ -1488,6 +1842,12 @@
    "url": "https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access",
    "checked_at": "2026-12-18T02:42:47Z",
    "quote": "Use supported named users and named groups allowlists instead, without implicit blocklists."
+  },
+  "7719708f986ba6d7": {
+   "source": "W-OS-SL",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html",
+   "checked_at": "2026-12-21T04:18:21Z",
+   "quote": "Supported normalization techniques min_max l2"
   },
   "77285ac3e094f95a": {
    "source": "P2",
@@ -1561,6 +1921,12 @@
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "while retaining full PostgreSQL compatibility so existing applications can easily migrate to Azure HorizonDB."
   },
+  "7ddaff1f9cd2e96d": {
+   "source": "W-AOS-GPU",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "GPU-acceleration is supported on OpenSearch domains running OpenSearch version 3.1 or later, and OpenSearch Serverless collections."
+  },
   "7e22decad6b6e61e": {
    "source": "A7",
    "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
@@ -1585,6 +1951,18 @@
    "checked_at": "2026-12-18T02:50:27Z",
    "quote": "If your server has geo-redundant backups enabled, you can configure the key used for encryption of geo-redundant backups, and the identity used to access that key."
   },
+  "810b18180106814c": {
+   "source": "W-S3V-MODE",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-mode.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Changing an index to ENHANCED takes effect in place, with no re-ingestion, no changes to your queries or your application, and no additional charge."
+  },
+  "814a0b35bdebcb1d": {
+   "source": "H-WAF",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-horizondb",
+   "checked_at": "2026-12-20T09:59:34Z",
+   "quote": "For unpredictable load, keep enough headroom on the writer node and the reader nodes to absorb a spike, and alert on CPU and connection thresholds so you can add capacity before users notice."
+  },
   "81c013b79dc19528": {
    "source": "H1",
    "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
@@ -1602,6 +1980,18 @@
    "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
    "checked_at": "2026-12-18T02:43:41Z",
    "quote": "Native DiskANN vector indexing is in preview."
+  },
+  "8289a434bdf7d5a0": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "All indexes are created with advanced 32x compression technique by default."
+  },
+  "82dd14ee70dffc1f": {
+   "source": "W-AOS-PRICE",
+   "url": "https://aws.amazon.com/opensearch-service/pricing/",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "You will be billed at least for a minimum of 2 OCUs"
   },
   "8397f0542a8d5175": {
    "source": "A6",
@@ -1675,6 +2065,12 @@
    "checked_at": "2026-12-18T02:43:42Z",
    "quote": "flat Stores vectors on the same index as other indexed properties. 505 quantizedFlat Quantizes (compresses) vectors before storing on the index. This can improve latency and throughput at the cost of a small amount of accuracy. 4096 diskANN Creates an index based on DiskANN for fast and efficient approximate search. 4096"
   },
+  "89f78ee5f80edd44": {
+   "source": "O-KNN-ENG",
+   "url": "https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/",
+   "checked_at": "2026-12-21T04:18:26Z",
+   "quote": "Lucene: The native search library, offering an HNSW implementation with efficient filtering capabilities"
+  },
   "8a192371bf0ba70f": {
    "source": "H3",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
@@ -1693,6 +2089,12 @@
    "checked_at": "2026-12-18T02:42:41Z",
    "quote": "An indexer in Foundry IQ (Azure AI Search) is a crawler that extracts textual data from cloud data sources and populates a search index using field-to-field mappings between source data and a search index."
   },
+  "8b2e77c6e447e7d6": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Combined PutVectors and DeleteVectors requests per second per vector index: Up to 1,000"
+  },
   "8b417ce9e62aac62": {
    "source": "N-PG-02",
    "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
@@ -1705,11 +2107,23 @@
    "checked_at": "2026-12-18T02:44:10Z",
    "quote": "Configurations with rescoring use oversampling=10. The dataset used is mteb/msmarco with 8.8M vectors."
   },
+  "8bf5efabebd8f8e5": {
+   "source": "W-S3V-META",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "Vector buckets created on or after September 30, 2026 create ENHANCED indexes."
+  },
   "8c05ba6c1d68d72c": {
    "source": "C-RR",
    "url": "https://devblogs.microsoft.com/cosmosdb/improve-search-relevance-with-semantic-reranking-and-bm25-score-projection-in-azure-cosmos-db/",
    "checked_at": "2026-12-18T02:43:44Z",
    "quote": "Score projection exposes ranking scores in the query output so applications can inspect and use relevance directly, instead of only receiving pre-sorted results."
+  },
+  "8c26f6f0f5f14fab": {
+   "source": "W-BKB-STOR",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StorageConfiguration.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Valid Values: OPENSEARCH_SERVERLESS"
   },
   "8c3bfe22025484b0": {
    "source": "H-POOLSTOP",
@@ -1735,17 +2149,65 @@
    "checked_at": "2026-12-18T02:43:00Z",
    "quote": "Invokes the Azure OpenAI API to create embeddings using the provided deployment over the given input."
   },
+  "8d1548f2446f856e": {
+   "source": "W-AOSS-NG",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-opensearch-serverless-next-generation-generally-available/",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "At GA, search and vector are the two available collection types."
+  },
+  "8dd4b6e7df7cd547": {
+   "source": "W-AUR-STOR",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "Instead, the DB instance connects to the shared volume that"
+  },
+  "8e1d42d25b1f2c0a": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "halfvec - up to 4,000 dimensions"
+  },
+  "8e416968d767c5f6": {
+   "source": "W-AUR-PAUSE",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "Aurora doesn't automatically resume a paused instance for engine-specific scheduled jobs, such as those in the PostgreSQL pg_cron extension"
+  },
+  "8e72599bb504e105": {
+   "source": "W-MDB-VEC",
+   "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search-limits.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Vector search for MemoryDB is currently limited to a single shard and horizontal scaling is not supported."
+  },
   "8f453246eb94b3c8": {
    "source": "A-ERRWARN",
    "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings",
    "checked_at": "2026-12-18T13:30:44Z",
    "quote": "Text that was truncated won't be indexed."
   },
+  "8f5da767ff9e3af4": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "allowing you to pay only for the resources you use."
+  },
+  "8f5f7c92f57af880": {
+   "source": "W-AUR-ML",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/postgresql-ml.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "You use this function in your SQL code to invoke Bedrock Models that return output embeddings within a JSON response."
+  },
   "8ff7b6f1c9a3062a": {
    "source": "P9-SQL",
    "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/sql/vector.sql",
    "checked_at": "2026-12-20T03:46:07Z",
    "quote": "STORAGE = external"
+  },
+  "9075fb44bd0caf83": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "After you create a service, the billing rate becomes both a fixed cost of running the service around the clock, and an incremental cost if you choose to add more capacity."
   },
   "90c0b6769bd55f74": {
    "source": "A-LAYOUT",
@@ -1764,6 +2226,12 @@
    "url": "https://www.postgresql.org/docs/17/storage-toast.html",
    "checked_at": "2026-12-20T03:45:57Z",
    "quote": "During an UPDATE operation, values of unchanged fields are normally preserved as-is; so an UPDATE of a row with out-of-line values incurs no TOAST costs if none of the out-of-line values change."
+  },
+  "915316e965d0cde4": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Filterable metadata per vector: Up to 40 KB on ENHANCED indexes, 2 KB on CLASSIC indexes"
   },
   "92200b2f58375043": {
    "source": "P11",
@@ -1794,6 +2262,24 @@
    "url": "https://devblogs.microsoft.com/azure-sql/diskann-vector-index-search-are-now-generally-available-in-azure-sql/",
    "checked_at": "2026-12-18T02:43:46Z",
    "quote": "A DiskANN vector index provides an approximate nearest-neighbor search path designed to identify relevant candidates efficiently as the dataset grows."
+  },
+  "942a37d1cd6293fe": {
+   "source": "W-KENDRA",
+   "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "The service always performs hybrid search (keyword plus semantic) and does not offer semantic-only search mode."
+  },
+  "951a7cee90920cb4": {
+   "source": "W-KENDRA",
+   "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "we have made the decision to put Amazon Kendra into Maintenance Mode, effective June 30, 2026."
+  },
+  "954c22d6b09dfc49": {
+   "source": "W-BKBM-REG",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-regions.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "ap-northeast-1 Asia Pacific (Tokyo) ap-south-1 Asia Pacific (Mumbai) ap-southeast-1 Asia Pacific (Singapore)"
   },
   "967d31650906edc8": {
    "source": "A3",
@@ -1831,6 +2317,12 @@
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "If no policy exists for the table, a default-deny policy is used, meaning that no rows are visible or can be modified."
   },
+  "99dfef33d0e8f024": {
+   "source": "W-KENDRA",
+   "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "semantic chunking is not supported for managed knowledge bases."
+  },
   "9a21d37785dbb1a5": {
    "source": "P-IGN26",
    "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/more-power-more-resilience-better-value-azure-database-for-postgresql-at-ignite-/4573613",
@@ -1848,6 +2340,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
    "checked_at": "2026-12-18T02:49:48Z",
    "quote": "Use the same model and dimensions for stored embeddings and queries."
+  },
+  "9aa3994c60b21edd": {
+   "source": "W-KENDRA",
+   "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "all fixed at 1024 dimensions with float32 vectors."
   },
   "9b398554aaedb088": {
    "source": "M1",
@@ -1873,6 +2371,12 @@
    "checked_at": "2026-12-18T13:30:48Z",
    "quote": "You can deploy multiple Foundry IQ services in different regions to improve resilience to region-wide failures."
   },
+  "9d9fcdf9bfa7fecc": {
+   "source": "W6",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html",
+   "checked_at": "2026-12-21T04:18:17Z",
+   "quote": "pgvector 0.8.2 0.8.2 0.8.1"
+  },
   "9daade8195d08c82": {
    "source": "M1",
    "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
@@ -1897,6 +2401,18 @@
    "checked_at": "2026-12-18T13:30:49Z",
    "quote": "Don't treat an outer search filter as a replacement for database access controls."
   },
+  "9f27078bcaae6c67": {
+   "source": "N-IN-04",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+   "checked_at": "2026-12-18T02:50:02Z",
+   "quote": "The compute tier billing stops immediately when you stop the server."
+  },
+  "9fc77b17f594c04d": {
+   "source": "W-RDS-EXT",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-extensions.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "pgvector 0.8.2 0.8.2 0.8.2"
+  },
   "a01f7b55a75cd611": {
    "source": "P11",
    "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
@@ -1908,6 +2424,12 @@
    "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
    "checked_at": "2026-12-18T02:50:27Z",
    "quote": "Confidential Computing is only available in the following regions: UAE North region, and West Europe."
+  },
+  "a1db19324e6fe212": {
+   "source": "W-AUR-HOW",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "Aurora serverless offers capacity from 0 ACUs to 384 ACUs."
   },
   "a206073af709b87b": {
    "source": "P11",
@@ -1927,11 +2449,23 @@
    "checked_at": "2026-12-18T02:44:43Z",
    "quote": "Each remaining piece was optimized for Azure AI Search-based consumption-headers were updated, tables restructured, and metadata tagged to enhance searchability."
   },
+  "a3fb0a732c2ade9b": {
+   "source": "W-BKBM-BUILD",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "Managed completely by Bedrock."
+  },
   "a4304b517af31d3e": {
    "source": "A7",
    "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
    "checked_at": "2026-12-18T02:42:41Z",
    "quote": "SharePoint supports userIds and groupIds. Blob supports rbacScope. ADLS Gen2 supports userIds, groupIds, and rbacScope."
+  },
+  "a594a8751a1d8137": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "The refresh interval for indexes on vector search collections is 60 seconds."
   },
   "a5e21636031790f2": {
    "source": "A11",
@@ -1951,6 +2485,12 @@
    "checked_at": "2026-12-19T07:30:45Z",
    "quote": "Data stays in your geography unless you configure features that write to Azure Storage (enrichment cache, debug sessions, knowledge stores) in a different region."
   },
+  "a7947e75775dd106": {
+   "source": "W-AOS-PRICE",
+   "url": "https://aws.amazon.com/opensearch-service/pricing/",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "There is no minimum OCU requirement - Indexing and Search OCUs scale to zero after 10 minutes of inactivity."
+  },
   "a8a3d32b87de285b": {
    "source": "TC-SELFRAG",
    "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-a-self-updating-rag-system-handling-document-uploads-updates-and-deleti/4564036",
@@ -1962,6 +2502,12 @@
    "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
    "checked_at": "2026-12-19T07:34:09Z",
    "quote": "An IVFFlat index divides vectors into lists, and then searches a subset of those lists that are closest to the query vector."
+  },
+  "a9a1c0a2eedb7261": {
+   "source": "W-AOSS-DAP",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "You can't explicitly deny access within a policy."
   },
   "aa323003a0100541": {
    "source": "P9",
@@ -1992,6 +2538,12 @@
    "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
    "checked_at": "2026-12-18T02:43:42Z",
    "quote": "Each document in your database can contain not only traditional schema-free data"
+  },
+  "ab77f11dac81903a": {
+   "source": "W-S3V-MODE",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-mode.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "vector buckets created before September 30, 2026 use CLASSIC by default"
   },
   "ac0a5642209a16bb": {
    "source": "N-AS-01",
@@ -2029,6 +2581,12 @@
    "checked_at": "2026-12-18T13:30:50Z",
    "quote": "After February 10, 2025 3 15 160 512 1,024 2,048 4,096 N/A"
   },
+  "af42bf5979ba1003": {
+   "source": "W-AUR-PAUSE",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "When you connect to a paused Aurora serverless instance, it automatically resumes and accepts the connection."
+  },
   "af4696a9859c3012": {
    "source": "C-SL",
    "url": "https://learn.microsoft.com/azure/cosmos-db/serverless",
@@ -2046,6 +2604,12 @@
    "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
    "checked_at": "2026-12-18T02:50:27Z",
    "quote": "Point-in-time restore (PITR) from nonconfidential compute versions to confidential ones isn't allowed."
+  },
+  "afe22eb396b21fd0": {
+   "source": "H-WAF",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-horizondb",
+   "checked_at": "2026-12-20T09:59:34Z",
+   "quote": "For scheduled or predictable peaks, such as month-end processing or a product launch, add reader nodes or vCores ahead of the peak and remove them afterward, and automate the change with the Azure CLI or your deployment pipeline."
   },
   "b05f65fc8e15d685": {
    "source": "H11",
@@ -2083,17 +2647,35 @@
    "checked_at": "2026-12-18T13:30:49Z",
    "quote": "SET diskann.enable_filter_hook = 'true';"
   },
+  "b1c985bcc9375a0a": {
+   "source": "A-SLCOST",
+   "url": "https://learn.microsoft.com/azure/search/serverless-cost-optimization",
+   "checked_at": "2026-12-20T03:46:06Z",
+   "quote": "The compute usage for inactive indexes scales to zero."
+  },
   "b1efcfd5820f888c": {
    "source": "H11",
    "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/hybrid-search",
    "checked_at": "2026-12-18T13:30:49Z",
    "quote": "Use explicit SQL when you need control over candidate limits, retrieval predicates, or fusion logic. The following query combines BM25, vector search, and RRF in a single statement:"
   },
+  "b234f1702807a665": {
+   "source": "W-AOS-S3VE",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "OpenSearch applies the filter as the post filter and uses oversampling mechanism based on certain heuristics to balance recall vs latency."
+  },
   "b23a5002da742615": {
    "source": "H8",
    "url": "https://azure.microsoft.com/pricing/details/horizondb/",
    "checked_at": "2026-12-18T02:43:37Z",
    "quote": "You are charged for the storage allocated for the data and logs."
+  },
+  "b24b13caed3633a2": {
+   "source": "W-BKBM-BUILD",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "Comes with built-in managed semantic reranker optimized for accuracy and performance at no extra cost"
   },
   "b2a1c6247e1ad0f2": {
    "source": "N-AS-03",
@@ -2118,6 +2700,18 @@
    "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
    "checked_at": "2026-12-18T02:43:45Z",
    "quote": "The natively integrated vector database enables you to efficiently store, index, and query high-dimensional vector data stored directly in Azure DocumentDB, along with the original data from which the vector data is created."
+  },
+  "b4821d322a0892c1": {
+   "source": "W-AUR-VDB",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "An Amazon Aurora PostgreSQL DB cluster that supports pgvector 0.5.0 or higher."
+  },
+  "b4dd2ed733eedcd8": {
+   "source": "W-AUR-PAUSE",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "You can specify that Aurora serverless DB instances scale down to zero ACUs and automatically pause"
   },
   "b57450ca97352f09": {
    "source": "N-PG-02",
@@ -2227,6 +2821,12 @@
    "checked_at": "2026-12-18T02:42:44Z",
    "quote": "To inspect tokenizer output, we recommend using the Analyze API as an investigation tool. The response consists of tokens, as generated by a specific analyzer."
   },
+  "bc06ccd3293fba0c": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "For new collections, we recommend NextGen"
+  },
   "bc838b5509bb9b4b": {
    "source": "H11",
    "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/hybrid-search",
@@ -2244,6 +2844,12 @@
    "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/diskann-on-azure-database-for-postgresql-%E2%80%93-now-generally-available/4414723",
    "checked_at": "2026-12-18T02:43:05Z",
    "quote": "In our internal testing, we use pg_diskann on Azure Postgres to build an index of 35 million 768D vectors and ran benchmarking queries on an 8-core 32GB machine."
+  },
+  "be578eb978c6478f": {
+   "source": "W-AUR-VDB",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "A user managed in AWS Secrets Manager."
   },
   "beeda8fe46c2aabd": {
    "source": "A-SEC",
@@ -2281,6 +2887,12 @@
    "checked_at": "2026-12-18T02:42:49Z",
    "quote": "Chunk and Vectorize by Document Layout (Document Layout Skill)"
   },
+  "c1ab27a3541be7cd": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "native support for vector embeddings"
+  },
   "c31749efca77e676": {
    "source": "P9",
    "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
@@ -2299,6 +2911,12 @@
    "checked_at": "2026-12-18T02:43:00Z",
    "quote": "For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment."
   },
+  "c3f20a9ba634a57e": {
+   "source": "O-KNN-FILT",
+   "url": "https://docs.opensearch.org/latest/vector-search/filter-search-knn/efficient-knn-filtering/",
+   "checked_at": "2026-12-21T04:18:27Z",
+   "quote": "the algorithm falls back to an exact search over the filtered document IDs to ensure that k results are returned."
+  },
   "c4902657e1a1715b": {
    "source": "A-SPL",
    "url": "https://learn.microsoft.com/en-us/azure/search/search-indexer-howto-access-private",
@@ -2310,6 +2928,12 @@
    "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
    "checked_at": "2026-12-18T02:42:41Z",
    "quote": "For SharePoint, incremental processing covers detected item-level changes and supported non-root folder permission changes, including unchanged descendants."
+  },
+  "c545ad3d99e43c53": {
+   "source": "W-AUR-PAUSE",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+   "checked_at": "2026-12-21T04:18:22Z",
+   "quote": "Because the typical time to resume might be approximately 15 seconds"
   },
   "c57b4c8546a48673": {
    "source": "N-IN-04",
@@ -2328,6 +2952,12 @@
    "url": "https://learn.microsoft.com/azure/search/search-normalizers",
    "checked_at": "2026-12-18T02:42:44Z",
    "quote": "A normalizer, which is invoked during indexing and query execution, adds light transformations that smooth out minor differences in text for filter, facet, and sort scenarios."
+  },
+  "c700c24f635a0ca4": {
+   "source": "A-SLCOST",
+   "url": "https://learn.microsoft.com/azure/search/serverless-cost-optimization",
+   "checked_at": "2026-12-20T03:46:06Z",
+   "quote": "An index stays active for 10 minutes after its last query or indexing request before it goes inactive."
   },
   "c742a5eb813ef463": {
    "source": "A-SPL",
@@ -2365,6 +2995,12 @@
    "checked_at": "2026-12-18T02:43:46Z",
    "quote": "September 29th, 2026"
   },
+  "c8562d100c5b17dc": {
+   "source": "W-EC-VEC",
+   "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/search-features-limits.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Number of dimensions in a vector 4096 32768 32768"
+  },
   "c85e84bf408bd290": {
    "source": "B-RANK",
    "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729",
@@ -2389,6 +3025,12 @@
    "checked_at": "2026-12-18T02:50:28Z",
    "quote": "After an in-place major version upgrade is successful, there are no automated ways to revert to the earlier version."
   },
+  "c9ae4584834f65f1": {
+   "source": "N-HZ-06",
+   "url": "https://learn.microsoft.com/azure/horizondb/configure-maintain/concepts-compute-replicas",
+   "checked_at": "2026-12-18T02:49:52Z",
+   "quote": "You can scale out by increasing the node count of the pool that contains reader nodes:"
+  },
   "ca458b6d30f72580": {
    "source": "N-HZ-02",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
@@ -2400,6 +3042,12 @@
    "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
    "checked_at": "2026-12-18T02:43:41Z",
    "quote": "An example of hybrid search for SQL Database and SQL Server is available."
+  },
+  "cbaad68747051049": {
+   "source": "W-S3V-FTS",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "S3 Vectors provides 10 built-in language analyzers, for English, French, Spanish, Portuguese, Italian, German, Dutch, Chinese, Japanese, and Korean."
   },
   "cc03c937fdb88a81": {
    "source": "CS-BILH",
@@ -2413,11 +3061,23 @@
    "checked_at": "2026-12-18T02:42:51Z",
    "quote": "207 Multi-Status: This error means that some documents succeeded, but at least one failed."
   },
+  "cc9a51b84c70ee81": {
+   "source": "W-AOS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "dense vectors with configurable dimensions (up to 16,000)"
+  },
   "cc9c7b0ae4b1fac9": {
    "source": "N-PG-01",
    "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
    "checked_at": "2026-12-18T02:50:27Z",
    "quote": "You must deploy the key store that keeps the data encryption key in the same region as your server."
+  },
+  "ccc84b38db36aa51": {
+   "source": "AZ-STOR-BLOG",
+   "url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
+   "checked_at": "2026-12-18T02:43:57Z",
+   "quote": "At Microsoft Ignite 2026, we introduced the Azure AI core"
   },
   "ccdb09f74115ec19": {
    "source": "PG-TSCTL",
@@ -2431,11 +3091,29 @@
    "checked_at": "2026-12-18T02:44:41Z",
    "quote": "I asked PostgreSQL for the ten nearest vectors in one category. Five hundred two rows were in that category, and it returned zero rows."
   },
+  "cd4dc38b927a2d04": {
+   "source": "A-FAQ",
+   "url": "https://learn.microsoft.com/azure/search/search-faq-frequently-asked-questions",
+   "checked_at": "2026-12-20T03:46:39Z",
+   "quote": "You can't pause a Foundry IQ service."
+  },
   "cdb787092ea3af06": {
    "source": "P9",
    "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
    "checked_at": "2026-12-19T07:34:09Z",
    "quote": "- <-> - L2 distance"
+  },
+  "cef177c73ff89e96": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Dimension value per vector: 1 to 4,096"
+  },
+  "cf23a507c785e265": {
+   "source": "AZ-STOR-BLOG",
+   "url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
+   "checked_at": "2026-12-18T02:43:57Z",
+   "quote": "December 9"
   },
   "cfb0e14da34547fe": {
    "source": "H3",
@@ -2454,6 +3132,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
    "checked_at": "2026-12-18T02:43:16Z",
    "quote": "default-reranker Cohere-rerank-v4.0-fast Reranking"
+  },
+  "cffe65ba50147c4c": {
+   "source": "W-BKB-PRICE",
+   "url": "https://aws.amazon.com/bedrock/pricing/",
+   "checked_at": "2026-12-21T04:18:31Z",
+   "quote": "You pay only for what you store and retrieve."
   },
   "d01ad9afc4982eb1": {
    "source": "A-ADLS",
@@ -2479,6 +3163,12 @@
    "checked_at": "2026-12-18T02:57:09Z",
    "quote": "Physical cleanup and retrieval eligibility are separate responsibilities."
   },
+  "d1a7fdb488259f5a": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Top-K results per QueryVectors request: Up to 10,000"
+  },
   "d1bc526955710ef7": {
    "source": "P7",
    "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
@@ -2496,6 +3186,18 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
    "checked_at": "2026-12-18T13:30:50Z",
    "quote": "The chunk step also doesn't retain other source columns or preexisting source metadata in the sink."
+  },
+  "d284d2914aee2530": {
+   "source": "O-KNN-ENG",
+   "url": "https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/",
+   "checked_at": "2026-12-21T04:18:26Z",
+   "quote": "Faiss (Facebook AI Similarity Search): A comprehensive library implementing both the HNSW and IVF methods, with additional vector compression options"
+  },
+  "d33fe1ee976da206": {
+   "source": "W-RDS-EXT",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-extensions.html",
+   "checked_at": "2026-12-21T04:18:28Z",
+   "quote": "pg_bigm 1.2_20250903 1.2_20250903 1.2_20250903 1.2_20250903"
   },
   "d34174a28e102f0f": {
    "source": "A10",
@@ -2521,6 +3223,12 @@
    "checked_at": "2026-12-19T07:30:45Z",
    "quote": "Microsoft manages infrastructure security, patching, and service updates."
   },
+  "d4e72ea8bf861803": {
+   "source": "W-AOS-S3VE",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "FLS isn't supported with knn_vector fields using s3vector engine."
+  },
   "d4ea83e107cd95d5": {
    "source": "A10",
    "url": "https://learn.microsoft.com/azure/search/search-region-support",
@@ -2532,6 +3240,18 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
    "checked_at": "2026-12-18T02:43:16Z",
    "quote": "default-embedding text-embedding-3-small Embedding"
+  },
+  "d5b48d604b884f21": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "NextGen vector collections have a read-after-write latency (refresh_interval) of 5 seconds."
+  },
+  "d62a0ac3688bb511": {
+   "source": "W-AOSS-GEN",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-genref.html",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "Korean (Nori) Analysis"
   },
   "d67ff6887d8efd65": {
    "source": "A9",
@@ -2635,6 +3355,12 @@
    "checked_at": "2026-12-18T02:42:42Z",
    "quote": "Medium (1 million documents, 25-GB index, 1,536 dimensions)"
   },
+  "dce88fea6e8864fd": {
+   "source": "W-OS-PLUG",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-plugins.html",
+   "checked_at": "2026-12-21T04:18:20Z",
+   "quote": "Nori Analysis 1.3 Not supported"
+  },
   "ddcbfcf47f87ef75": {
    "source": "H5",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
@@ -2652,6 +3378,12 @@
    "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
    "checked_at": "2026-12-18T02:44:07Z",
    "quote": "\"productName\":\"Azure AI Search\",\"skuName\":\"Serverless Storage\",\"serviceName\":\"Azure Cognitive Search\""
+  },
+  "df54f8e91e72b7db": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Radial search isn't supported on NextGen vector indexes that use 32x compression."
   },
   "df69e5d3590b3f81": {
    "source": "P11",
@@ -2677,6 +3409,12 @@
    "checked_at": "2026-12-18T02:43:06Z",
    "quote": "To use the .rank() function with chat completion models like gpt-4.1, deploy the desired model on Azure OpenAI, configure the azure_ai extension with the model's endpoint details, and specify the model name when invoking the function."
   },
+  "e0b815b2a1eb7c64": {
+   "source": "W-AOSS-VEC",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+   "checked_at": "2026-12-21T04:18:23Z",
+   "quote": "Vector search collections support only the HNSW algorithm with Faiss. They don't support IVF or IVFQ."
+  },
   "e0bc4333fce9cb1c": {
    "source": "H3",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
@@ -2694,6 +3432,12 @@
    "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings",
    "checked_at": "2026-12-18T13:30:44Z",
    "quote": "This limit depends on the pricing tier: 32,000 characters for Free tier, 64,000 for Basic, 4 million for Standard, 8 million for Standard S2, and 16 million for Standard S3."
+  },
+  "e249821ea3915d2e": {
+   "source": "W-S3V-FTS",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html",
+   "checked_at": "2026-12-21T04:18:18Z",
+   "quote": "By default, S3 Vectors uses a standard analyzer."
   },
   "e2bff5d73a38494d": {
    "source": "A14",
@@ -2809,6 +3553,12 @@
    "checked_at": "2026-12-18T02:50:29Z",
    "quote": "You can deploy an Azure Database for PostgreSQL flexible server into your Azure virtual network by using virtual network injection."
   },
+  "ea33d5062d0d9f09": {
+   "source": "W-OS-PLUG",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-plugins.html",
+   "checked_at": "2026-12-21T04:18:20Z",
+   "quote": "Plugin Minimum required OpenSearch version Minimum required Elasticsearch version"
+  },
   "ea6506cea2063439": {
    "source": "H7",
    "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
@@ -2851,6 +3601,12 @@
    "checked_at": "2026-12-19T07:30:47Z",
    "quote": "rules is the base name of the file containing the list of synonyms."
   },
+  "ec58cbe714ea028d": {
+   "source": "W-AOSS-DAP",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "permissions for creating, modifying, and searching data are at the index level."
+  },
   "ec72c49bcbdbcfb6": {
    "source": "N-HZ-02",
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
@@ -2887,6 +3643,12 @@
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "Virtual network injection Not available Azure Private Link is supported. Virtual network integration isn't supported."
   },
+  "ef33c892e6da26ea": {
+   "source": "W2",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+   "checked_at": "2026-12-21T04:18:16Z",
+   "quote": "Vector indexes per vector bucket: 10,000"
+  },
   "ef75465920364596": {
    "source": "P-STOP",
    "url": "https://learn.microsoft.com/azure/postgresql/configure-maintain/how-to-stop-server",
@@ -2898,6 +3660,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/backup-restore/concepts-backup-restore",
    "checked_at": "2026-12-18T02:43:38Z",
    "quote": "When you configure a cluster with geo-redundant backup, backup data and write-ahead log (WAL) records are replicated asynchronously to the paired region."
+  },
+  "efbdd4e41f9f795e": {
+   "source": "W-MDB-VEC",
+   "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search-limits.html",
+   "checked_at": "2026-12-21T04:18:30Z",
+   "quote": "Number of dimensions in a vector 32768"
   },
   "efc2334edef57b8f": {
    "source": "H3",
@@ -2911,6 +3679,12 @@
    "checked_at": "2026-12-18T02:49:48Z",
    "quote": "Ranking accepts chat models for LLM-based ranking as well as supported dedicated rerankers."
   },
+  "f1df30dfbf610372": {
+   "source": "W-BKBM-TEST",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-test-config.html",
+   "checked_at": "2026-12-21T04:18:31Z",
+   "quote": "The startsWith and stringContains metadata filters are not supported."
+  },
   "f20157a8d7ec5577": {
    "source": "PG-RLS",
    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
@@ -2922,6 +3696,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
    "checked_at": "2026-12-18T02:43:12Z",
    "quote": "Australia East, India South Central, Indonesia Central, Japan East, Korea Central"
+  },
+  "f3082e415c6e57ec": {
+   "source": "W-BKBM-WN",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-managed-knowledge-base/",
+   "checked_at": "2026-12-21T04:18:29Z",
+   "quote": "Amazon Bedrock Managed Knowledge Base, a fully managed retrieval-augmented generation (RAG) service, is now generally available."
   },
   "f37a6c9c135eb98b": {
    "source": "P9",
@@ -2959,6 +3739,12 @@
    "checked_at": "2026-12-19T07:34:09Z",
    "quote": "Specify the max number of tuples to visit (20,000 by default)"
   },
+  "f7ad0a12805ee5b8": {
+   "source": "W-AOS-KNN",
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html",
+   "checked_at": "2026-12-21T04:18:25Z",
+   "quote": "The knn_vector data type supports a single list of up to 10,000 floats, with the number of floats defined by the required dimension parameter."
+  },
   "f94799f2c2ea9f20": {
    "source": "PG-TSCTL",
    "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
@@ -2976,6 +3762,12 @@
    "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
    "checked_at": "2026-12-18T02:43:16Z",
    "quote": "AI Model Management is currently in public preview."
+  },
+  "f9b9818777abb33c": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "vector - up to 2,000 dimensions"
   },
   "f9c076aed0267561": {
    "source": "A-LAYOUT",
@@ -3031,6 +3823,12 @@
    "checked_at": "2026-12-18T02:50:29Z",
    "quote": "The PgBouncer feature currently doesn't support the Burstable server compute tier."
   },
+  "fdda72bc417b3264": {
+   "source": "N-IN-07",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-compute-storage",
+   "checked_at": "2026-12-18T02:50:06Z",
+   "quote": "The pricing tier depends on the compute, memory, and storage you provision."
+  },
   "fe0ad0d2ccf0794b": {
    "source": "A-NSP",
    "url": "https://learn.microsoft.com/azure/search/search-security-network-security-perimeter",
@@ -3078,6 +3876,12 @@
    "url": "https://www.microsoft.com/en/customers/story/27634-microsoft-azure-ai-search",
    "checked_at": "2026-12-18T02:44:43Z",
    "quote": "This process was combined with content tagging in Azure OpenAI and filtering in AI Search to better match content to questions."
+  },
+  "ffd0a246468c167f": {
+   "source": "W-AOS-EP",
+   "url": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html",
+   "checked_at": "2026-12-21T04:18:24Z",
+   "quote": "Asia Pacific (Seoul) ap-northeast-2 aoss.ap-northeast-2.amazonaws.com"
   }
  }
 }

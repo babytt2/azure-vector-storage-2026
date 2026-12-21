@@ -10,6 +10,8 @@ import re
 
 RESULTS = "docs/results.md"
 TREE = "docs/decision-tree.md"
+AWS = "docs/aws-mapping.md"
+AWS_SVC = "docs/aws-services.md"
 BEFORE = "docs/before-adoption.md"
 READING = "docs/reading.md"
 SOURCES = "docs/sources.md"
@@ -26,7 +28,8 @@ class Guide:
         self.core = d.azure
         cats = [(b.R(d).cat_page(c["id"]), c["title"]) for c in d.categories]
         self.flow = ([("README.md", "시작"), (TREE, "결정 트리"), (RESULTS, "확인 결과")] + cats
-                     + [(BEFORE, "도입 전 확인할 항목"), (READING, "읽는 법"), (SOURCES, "근거 출처")])
+                     + [(AWS_SVC, "AWS 벡터 서비스"), (AWS, "AWS에서 옮길 때"), (BEFORE, "도입 전 확인할 항목"), (READING, "읽는 법"), (SOURCES, "근거 출처")])
+
 
     # ------------------------------------------------------------ 공통
     def rel(self, page, to):
@@ -138,7 +141,7 @@ class Guide:
                 f"[사이트로 보기]({SITE_URL})", ""]
         L += ["## 결정 순서", "", "```mermaid", "flowchart LR",
               '    A["1단계<br/>범위 확인"] --> B["2단계<br/>필수 기능"] --> C["남은 후보"] --> D["3단계<br/>규모·비용"] --> E["고객 데이터<br/>PoC"]', "```", "",
-              f"1. **범위 확인** — 기존 SQL Server, MongoDB 호환 DB, Cosmos DB의 API를 그대로 유지해야 하면 비교 범위 밖 경로로 나눕니다([1단계]({TREE}#step1)).",
+              f"1. **범위 확인** — 기존 SQL Server, MongoDB 호환 DB, Cosmos DB, AWS API를 그대로 유지해야 하면 비교 범위 밖 경로로 나눕니다([1단계]({TREE}#step1)).",
               f"2. **필수 기능** — 관문 {len(t['gates'])}개에서 꼭 필요한 요건만 고릅니다. ❌ 미지원이면 탈락, ❓ 미확인과 ⏳ 추가 확인 필요는 보류, ◐ 부분 지원과 🔧 대체 구성은 조건을 받아들일 때만 남습니다([2단계]({TREE}#step2)).",
               f"3. **규모·비용** — 필수 기능을 통과한 후보끼리만 비교합니다([3단계]({TREE}#sizing)).",
               f"4. **고객 데이터 PoC** — 남은 후보를 고객 문서와 질의로 시험합니다([도입 전 확인할 항목]({BEFORE})).", ""]
@@ -154,7 +157,8 @@ class Guide:
         L += [f"1. [결정 트리]({TREE}) — 범위 확인, 필수 기능 관문, 규모·비용, 상황별 예시 경로",
               f"2. [확인 결과]({RESULTS}) — 측정한 주제별 최종 결과",
               "3. 요건 상세 — " + ", ".join(f"[{c['title']}]({self.cat_page(c['id'])})" for c in d.categories),
-              f"4. [도입 전 확인할 항목]({BEFORE}) — 고객 데이터 PoC와 제품팀 확인", f"5. [읽는 법]({READING})과 [근거 출처]({SOURCES})", "",
+              f"4. [AWS 벡터 서비스]({AWS_SVC}) — AWS 서비스별 기능과 서울 리전 제공 여부", f"5. [AWS에서 옮길 때]({AWS})",
+              f"6. [도입 전 확인할 항목]({BEFORE}) — 고객 데이터 PoC와 제품팀 확인", f"7. [읽는 법]({READING})과 [근거 출처]({SOURCES})", "",
               f"요건 {len(d.requirements)}개의 판정을 한 표로 보려면 [요건 × 서비스 표]({MATRIX})를, 서비스별로 보려면 "
               + ", ".join(f"[{s['short']}](docs/services/{s['id']}.md)" for s in self.core) + f" 페이지를 봅니다. 비교 범위와 별도 역할은 [비교 범위]({SCOPE})에 있습니다. "
                 f"같은 내용을 표와 그림으로 보는 사이트는 [{SITE_URL}]({SITE_URL})입니다.", ""]
@@ -177,7 +181,7 @@ class Guide:
         L += [b.anchor("step1"), "## 1단계 · 범위 확인", "", f"가장 먼저 물을 질문은 **{t['first_question']}**입니다. 답에 따라 DB에서 바로 검색해야 하는지, 검색 사본을 둘 수 있는지가 갈립니다.", "",
               b.anchor("entry"), en["note"], "", "| 질문 | 해당하면 | 관련 요건 |", "|---|---|---|"]
         for n in en["nodes"]:
-            see = ""
+            see = f" 기능별 대응은 [AWS에서 옮길 때]({self.rel(page, AWS)})에 있습니다." if n.get("see_also") == "aws-mapping" else ""
             L.append(f"| {b.anchor(b.slug(n['id']))}**{n['id']}** {b.cell(n['question'])} | {b.cell(n['outcome'])}{see} | " + ", ".join(self.req(page, x) for x in n["requirements"]) + " |")
         L += ["", f"{COUNT_WORD.get(len(en['nodes']), len(en['nodes']))} 질문에 모두 해당하지 않으면 2단계로 갑니다.", ""]
         L += [b.anchor("step2"), "## 2단계 · 필수 기능", "",
@@ -284,6 +288,12 @@ class Guide:
         reqs = [r for r in d.requirements if r["category"] == cat["id"]]
         L = self.header(f"{cat['title']} — 요건 상세")
         L += [f"> {cat['summary']}", ""]
+        if cat.get("show_aws_paths"):
+            L += ["## 서비스별 이전 경로", "", f"AWS에서 쓰는 기능마다 Azure에서 검토할 구성입니다. 판정의 뜻과 남는 차이, 대체를 보류할 조건은 [AWS에서 옮길 때]({self.rel(page, AWS)})에 있습니다.", "",
+                  "| AWS 서비스 | 지금 쓰는 기능 | Azure 구성 | 판정 |", "|---|---|---|---|"]
+            for m in d.aws_sorted:
+                L.append(f"| {d.services[m['aws_service']]['short']} | [{b.cell(m['current'])}]({self.rel(page, AWS)}#{b.slug(m['id'])}) | {b.cell(m['azure_path'])} | {b.VERDICT_LABEL[m['verdict']]} |")
+            L += ["", "## API, 엔진, 과금 방식을 그대로 유지해야 할 때", ""]
         L += [f"요건 {len(reqs)}개를 질문, 서비스별 판정과 확인 방법, 적용 방법과 제약, 근거 원문 순서로 정리했습니다. 기호와 확인 방법은 [읽는 법]({self.rel(page, READING)})에 있습니다.", "",
               f"| ID | 요건 | 결정 단계 | {self.svc_heads()} |", "|---|---|---|" + "---|" * len(self.core)]
         for r in reqs:
@@ -297,6 +307,10 @@ class Guide:
             if r.get("note"):
                 basis = " ".join(self.src(page, ev["source"]) for ev in r.get("note_evidence", []))
                 L += [f"> {self.link_reqs(page, r['note'])}" + (f" 근거: {basis}" if basis else ""), ""]
+            if r.get("same_purpose"):
+                sp = r["same_purpose"]
+                ams = ", ".join(f"[{d.aws_by_id[x]['current']}]({self.rel(page, AWS)}#{b.slug(x)})" for x in sp["mappings"])
+                L += [f"**같은 목적만 필요하면** {sp['text']} AWS 대응: {ams}. 기능 요건: " + ", ".join(self.req(page, x, title=True) for x in sp["requirements"]) + ".", ""]
             L += ["| 서비스 | 판정 | 확인 방법 | 적용 방법 | 제약 |", "|---|---|---|---|---|"]
             for s in self.core:
                 e = e_[s["id"]]
@@ -324,6 +338,69 @@ class Guide:
         L += self.next_step(page) + [self.footer(page)]
         return page, "\n".join(L)
 
+
+    # ------------------------------------------------------------ AWS 벡터 서비스
+    def ev_src(self, page, ev):
+        label = " (엔진 프로젝트 문서)" if ev.get("project") else ""
+        return self.src(page, ev["source"]) + label
+
+    def aws_services(self):
+        page = AWS_SVC
+        d, b = self.d, self.b
+        a = d.aws_services_doc
+        cols = a["glance_columns"]
+        L = self.header("AWS 벡터 서비스")
+        svs = a["services"]
+        L += [a["intro"], "", "## 한눈에 보기", "", "| 항목 | " + " | ".join(f"[{sv['short']}](#{sv['id']})" for sv in svs) + " |", "|---|" + "---|" * len(svs)]
+        for c in cols:
+            L.append(f"| {c['title']} | " + " | ".join(b.cell(sv["glance"][c["key"]]) for sv in svs) + " |")
+        L.append("| Azure에서 볼 요건 | " + " | ".join(", ".join(self.req(page, r) for r in sv["requirements"]) for sv in svs) + " |")
+        L += ["", "표의 값은 아래 서비스별 설명과 근거 원문에서 옮겼습니다. '문서에 설명 없음'은 이 가이드가 찾은 공식 문서에 해당 설명이 없다는 뜻입니다.", ""]
+        for sv in a["services"]:
+            L += [b.anchor(sv["id"]), f"## {sv['name']}", "", sv["summary"], "", "| 항목 | 내용 | 근거 |", "|---|---|---|"]
+            for it in sv["items"]:
+                L.append(f"| {it['topic']} | {b.cell(it['text'])} | " + ", ".join(self.ev_src(page, ev) for ev in it["evidence"]) + " |")
+            L += ["", "<details><summary>근거 원문</summary>", ""]
+            for it in sv["items"]:
+                for ev in it["evidence"]:
+                    for q in ev["quotes"]:
+                        L.append(f"- **{it['topic']}** · {self.ev_src(page, ev)}")
+                        L.append(f"  > “{q}”")
+            L += ["", "</details>", "", "Azure에서 볼 요건: " + ", ".join(self.req(page, r, title=True) for r in sv["requirements"]), ""]
+        L += [b.anchor("others"), "## 그 밖의 옵션", "", "| 서비스 | 내용 | 이 가이드와의 관계 | 근거 |", "|---|---|---|---|"]
+        for o in a["others"]:
+            L.append(f"| {o['name']} | {b.cell(o['text'])} | {b.cell(o['relation'])} | " + ", ".join(self.ev_src(page, ev) for ev in o["evidence"]) + " |")
+        L += ["", f"비교 범위와 별도 역할은 [비교 범위]({self.rel(page, SCOPE)})에 있습니다.", "", b.anchor("ask-first"), "## AWS 고객과 먼저 확인할 것", ""]
+        L += [f"- {x}" for x in a["ask_first"]]
+        L += ["", f"Azure로 옮길 때의 대응과 대체를 보류할 조건은 [AWS에서 옮길 때]({self.rel(page, AWS)})에 있습니다."]
+        L += self.next_step(page) + [self.footer(page)]
+        return page, "\n".join(L)
+
+    # ------------------------------------------------------------ ⑧ AWS
+    def aws(self):
+        page = AWS
+        d, b = self.d, self.b
+        L = self.header("AWS에서 옮길 때")
+        L += [self.b.aws_verdict_line(d), "", "같은 제품명이 아니라 **고객이 바꿀 수 없는 동작**을 기준으로 비교합니다. 판정은 지정한 API와 동작에 대한 것이며 제품 전체에 대한 판정이 아닙니다. "
+              "Azure 구성은 설계안이며, 기존 AWS 환경의 요청과 응답 기록으로 같은 결과를 확인한 것은 아닙니다.", "",
+              "판정: **기능 대응**(같은 목적의 기능이 있음) · **조합 필요**(별도 코드나 색인, 운영이 필요) · **직접 대응 곤란**(지정한 API와 동작을 그대로 제공한다는 공식 근거가 없음)", "",
+              "## 먼저 기록할 것", ""] + [f"- {q}" for q in d.aws["intake_questions"]] + [""]
+        L += ["## 대응 요약", "", "| ID | AWS | 지금 쓰는 기능과 유지할 조건 | Azure에서 검토할 구성 | 판정 |", "|---|---|---|---|---|"]
+        for m in d.aws_sorted:
+            L.append(f"| [{m['id']}](#{b.slug(m['id'])}) | {d.services[m['aws_service']]['short']} | {b.cell(m['current'])} | {b.cell(m['azure_path'])} | {b.VERDICT_LABEL[m['verdict']]} |")
+        L.append("")
+        for m in d.aws_sorted:
+            L += [b.anchor(b.slug(m["id"])), f"### {m['id']} · {m['current']}", "",
+                  f"- AWS: {d.services[m['aws_service']]['name']}", f"- Azure 구성: {m['azure_path']}", f"- 판정: **{b.VERDICT_LABEL[m['verdict']]}**",
+                  f"- 대체를 보류할 조건: {m['hold_if']}", "- 관련 요건: " + ", ".join(self.req(page, x, title=True) for x in m["requirements"]),
+                  "- 근거: " + ", ".join(self.src(page, x) for x in m["sources"]), "", "남는 차이", ""]
+            L += [f"- {x}" for x in m["differences"]] + [""]
+        L += ["## AWS 서비스 요약", ""]
+        for s in d.aws_services:
+            L += [b.anchor(b.slug(s["id"])), f"### {s['name']}", "", s["summary"], ""]
+            L += [f"- {f['text']} (" + ", ".join(self.src(page, x) for x in f["sources"]) + ")" for f in s["facts"]] + [""]
+        L += self.next_step(page) + [self.footer(page)]
+        return page, "\n".join(L)
 
     # ------------------------------------------------------------ ⑨ 도입 전 확인할 항목
     def poc_items(self):
@@ -474,7 +551,7 @@ class Guide:
         return page, "\n".join(L)
 
     def render(self):
-        pages = [self.readme(), self.tree(), self.results(), self.before(), self.reading(), self.sources(), self.matrix(), self.scope()]
+        pages = [self.readme(), self.tree(), self.results(), self.aws_services(), self.aws(), self.before(), self.reading(), self.sources(), self.matrix(), self.scope()]
         pages += [self.category(c) for c in self.d.categories]
         pages += [self.service(s) for s in self.core]
         return pages

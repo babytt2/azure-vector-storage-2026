@@ -291,6 +291,7 @@ topics:
   - OPS-05
   - OPS-06
   - OPS-07
+  - AWS-04
   - CAP-02
 - id: setup
   title: 임베딩 배포와 구축 설정

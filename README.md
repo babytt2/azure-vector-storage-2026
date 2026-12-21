@@ -13,7 +13,7 @@ flowchart LR
     A["1단계<br/>범위 확인"] --> B["2단계<br/>필수 기능"] --> C["남은 후보"] --> D["3단계<br/>규모·비용"] --> E["고객 데이터<br/>PoC"]
 ```
 
-1. **범위 확인** — 기존 SQL Server, MongoDB 호환 DB, Cosmos DB의 API를 그대로 유지해야 하면 비교 범위 밖 경로로 나눕니다([1단계](docs/decision-tree.md#step1)).
+1. **범위 확인** — 기존 SQL Server, MongoDB 호환 DB, Cosmos DB, AWS API를 그대로 유지해야 하면 비교 범위 밖 경로로 나눕니다([1단계](docs/decision-tree.md#step1)).
 2. **필수 기능** — 관문 11개에서 꼭 필요한 요건만 고릅니다. ❌ 미지원이면 탈락, ❓ 미확인과 ⏳ 추가 확인 필요는 보류, ◐ 부분 지원과 🔧 대체 구성은 조건을 받아들일 때만 남습니다([2단계](docs/decision-tree.md#step2)).
 3. **규모·비용** — 필수 기능을 통과한 후보끼리만 비교합니다([3단계](docs/decision-tree.md#sizing)).
 4. **고객 데이터 PoC** — 남은 후보를 고객 문서와 질의로 시험합니다([도입 전 확인할 항목](docs/before-adoption.md)).
@@ -53,11 +53,13 @@ flowchart LR
 
 1. [결정 트리](docs/decision-tree.md) — 범위 확인, 필수 기능 관문, 규모·비용, 상황별 예시 경로
 2. [확인 결과](docs/results.md) — 측정한 주제별 최종 결과
-3. 요건 상세 — [한국어 검색](docs/categories/01-korean-search.md), [식별자·정확 일치](docs/categories/02-identifier-exact-match.md), [권한·보안](docs/categories/03-access-control-security.md), [반영 지연·트랜잭션·동기화](docs/categories/04-freshness-sync.md), [키워드·하이브리드·재정렬](docs/categories/05-hybrid-ranking.md), [벡터 알고리즘·필터](docs/categories/06-vector-algorithms-filters.md), [차원·임베딩](docs/categories/07-dimensions-embeddings.md), [청킹·수집](docs/categories/08-chunking.md), [데이터 처리 리전](docs/categories/09-data-residency-region.md), [규모·용량](docs/categories/10-scale-capacity.md), [운영·DR](docs/categories/11-operations-dr.md), [기존 DB 활용 예외](docs/categories/12-existing-db-path.md)
-4. [도입 전 확인할 항목](docs/before-adoption.md) — 고객 데이터 PoC와 제품팀 확인
-5. [읽는 법](docs/reading.md)과 [근거 출처](docs/sources.md)
+3. 요건 상세 — [한국어 검색](docs/categories/01-korean-search.md), [식별자·정확 일치](docs/categories/02-identifier-exact-match.md), [권한·보안](docs/categories/03-access-control-security.md), [반영 지연·트랜잭션·동기화](docs/categories/04-freshness-sync.md), [키워드·하이브리드·재정렬](docs/categories/05-hybrid-ranking.md), [벡터 알고리즘·필터](docs/categories/06-vector-algorithms-filters.md), [차원·임베딩](docs/categories/07-dimensions-embeddings.md), [청킹·수집](docs/categories/08-chunking.md), [데이터 처리 리전](docs/categories/09-data-residency-region.md), [규모·용량](docs/categories/10-scale-capacity.md), [운영·DR](docs/categories/11-operations-dr.md), [기존 DB 활용 예외](docs/categories/12-existing-db-path.md), [AWS에서 이전](docs/categories/13-aws-migration.md)
+4. [AWS 벡터 서비스](docs/aws-services.md) — AWS 서비스별 기능과 서울 리전 제공 여부
+5. [AWS에서 옮길 때](docs/aws-mapping.md)
+6. [도입 전 확인할 항목](docs/before-adoption.md) — 고객 데이터 PoC와 제품팀 확인
+7. [읽는 법](docs/reading.md)과 [근거 출처](docs/sources.md)
 
-요건 49개의 판정을 한 표로 보려면 [요건 × 서비스 표](docs/matrix.md)를, 서비스별로 보려면 [AI Search](docs/services/ai-search.md), [PG Flexible](docs/services/postgresql-flexible.md), [HorizonDB](docs/services/horizondb.md) 페이지를 봅니다. 비교 범위와 별도 역할은 [비교 범위](docs/scope.md)에 있습니다. 같은 내용을 표와 그림으로 보는 사이트는 [https://babytt2.github.io/azure-vector-storage-2026/](https://babytt2.github.io/azure-vector-storage-2026/)입니다.
+요건 53개의 판정을 한 표로 보려면 [요건 × 서비스 표](docs/matrix.md)를, 서비스별로 보려면 [AI Search](docs/services/ai-search.md), [PG Flexible](docs/services/postgresql-flexible.md), [HorizonDB](docs/services/horizondb.md) 페이지를 봅니다. 비교 범위와 별도 역할은 [비교 범위](docs/scope.md)에 있습니다. 같은 내용을 표와 그림으로 보는 사이트는 [https://babytt2.github.io/azure-vector-storage-2026/](https://babytt2.github.io/azure-vector-storage-2026/)입니다.
 
 ## 공개 전제
 

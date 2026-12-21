@@ -14,7 +14,7 @@
 - 자동 리전 간 복제나 셀프서비스 복원 기능이 없습니다. 그래서 원본과 재색인 방법, 전환 경로를 갖춰야 합니다. ([A17](../sources.md#src-a17))
 - 최신 stable REST API 버전이 기능 문서에는 2026-10-01로, API 버전 목록에는 2026-04-01로 서로 다르게 적혀 있습니다. ([A-REST](../sources.md#src-a-rest))
 
-## ❌ 미지원 (9)
+## ❌ 미지원 (12)
 
 | 요건 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|
@@ -27,6 +27,9 @@
 | [DB-02 기존 MongoDB 호환 앱 유지](../categories/12-existing-db-path.md#db-02)<sup>†</sup> | 문서 | API가 다릅니다. | — |
 | [DB-03 기존 SQL Server(T-SQL) 앱 유지](../categories/12-existing-db-path.md#db-03)<sup>†</sup> | 문서 | API가 다릅니다. | — |
 | [DB-04 기존 PostgreSQL + pgvector SQL 유지](../categories/12-existing-db-path.md#db-04)<sup>†</sup> | 문서 | SQL 인터페이스가 아닙니다. | — |
+| [AWS-01 OpenSearch 쿼리 DSL·플러그인을 수정 없이 그대로 사용](../categories/13-aws-migration.md#aws-01)<sup>†</sup> | 문서 | 기존 요청을 그대로 받는 대체 엔드포인트가 아닙니다. 요청을 키워드, 벡터, 필터, 정렬로 나눠 다시 구현합니다. | — |
+| [AWS-02 S3 Vectors 벡터 버킷 API와 요청별 과금을 그대로 유지](../categories/13-aws-migration.md#aws-02) | 문서 | Blob 또는 ADLS에 둔 원본과 AI Search 청크 인덱스를 조합해 검색 기능만 대응합니다. | — |
+| [AWS-03 Aurora와 같은 공유 스토리지 읽기 노드 구성 유지](../categories/13-aws-migration.md#aws-03)<sup>†</sup> | 문서 | DB 읽기 노드를 구성하는 서비스가 아닙니다. | — |
 
 ## 🔧 대체 구성 (7)
 
@@ -40,7 +43,7 @@
 | [ALG-06 조인·RLS 권한 조건을 벡터 탐색 중에 처리](../categories/06-vector-algorithms-filters.md#alg-06)<sup>†</sup> | 문서 | 권한 정보를 검색 문서의 필터 가능(filterable) 필드에 복사해 두고 preFilter(검색 전 필터)로 적용합니다. | — |
 | [OPS-02 리전 간 DR(자동 복제 또는 셀프서비스 복원)](../categories/11-operations-dr.md#ops-02) | 문서 | 원본을 보관해 두고, 다른 리전의 검색 서비스로 재색인한 뒤 전환하는 경로를 둡니다. 실질 RTO는 전체 재색인에 걸리는 시간으로 측정합니다. | 리전 간 자동 복제나 셀프서비스 복원 기능이 없습니다. |
 
-## ◐ 부분 지원 (12)
+## ◐ 부분 지원 (13)
 
 | 요건 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|
@@ -56,6 +59,7 @@
 | [CAP-01 1,536차원 float32 100만 청크(원시 6.144 GB)를 상시 온라인 검색](../categories/10-scale-capacity.md#cap-01)<sup>†</sup> | 문서 | Dedicated 티어의 파티션당 벡터 인덱스 한도로 계산합니다. S1은 35 GB, S2는 150 GB, S3와 L2는 300 GB입니다. Serverless 단일 인덱스는 계산에서 제외합니다. | Serverless는 인덱스당 벡터 3 GB, 저장 10 GB가 한도라서 1,536차원 벡터 100만 개를 압축 없이 단일 인덱스에 담을 수 없습니다.<br>500만 개(30.72 GB)가 S1 한도 35 GB보다 작아 보여도 실제로 들어간다는 뜻은 아닙니다.<br>이 한도는 신규 서비스의 파티션당 값이며, 생성 시기와 리전에 따라 다릅니다. |
 | [OPS-03 고객 관리형 키(CMK)와 지역 중복 백업 동시 사용](../categories/11-operations-dr.md#ops-03) | 문서 | AI Search는 CMK 암호화를 공식 지원합니다. 그러나 자체 백업과 복원 기능, 리전 간 자동 복제와 장애 조치는 없습니다. 백업은 샘플 스크립트로 하고, 다중 리전은 사용자가 직접 구성해야 합니다. CMK와 리전 간 DR 백업을 함께 쓰는 구성은 문서에서 찾지 못했습니다. | CMK 암호화는 되돌릴 수 없으며, 서비스가 키에 접근할 수 없게 되면 인덱스를 사용할 수 없습니다.<br>CMK를 쓰려면 purge protection을 켜야 합니다.<br>자체 백업과 복원 기능이 없어 index-backup-restore 샘플로 사용자가 직접 백업합니다.<br>리전 간 인덱스 자동 복제와 장애 조치가 없으므로 다중 리전 구성과 동기화는 사용자가 맡습니다. |
 | [OPS-06 유휴 시간 비용 최소화(자동 정지·재개)](../categories/11-operations-dr.md#ops-06) | 문서 | Serverless를 검토합니다. Serverless는 유휴 상태에서 컴퓨트 요금이 없고, 요청을 처리하지 않는 동안에는 색인 저장량만 과금됩니다. | 저장 요금은 유휴 상태에서도 계속 발생합니다.<br>오류로 끝난 인덱서 실행도 과금됩니다. |
+| [AWS-04 Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지](../categories/13-aws-migration.md#aws-04) | [실측](../results.md#r-operations) | Serverless는 워크로드에 따라 컴퓨트와 저장소를 자동으로 조정합니다. 인덱스는 마지막 요청 10분 뒤 비활성화되어 컴퓨트 사용량이 0이 되고, 저장 요금은 계속 납니다. 12분 유휴 뒤 첫 질의는 이번 측정에서 평소 범위 안에서 응답했습니다. | 서비스 단위 일시중지와 ACU 같은 최소·최대 용량 지정은 없습니다.<br>Dedicated 티어는 서비스를 만든 뒤부터 상시 고정비가 발생합니다.<br>Serverless의 인덱스 크기 한도와 지원 기능은 테넌트별 작은 인덱스 요건에서 확인합니다.<br>유휴 뒤 첫 질의 측정은 문서 12개 규모이며, 큰 벡터 인덱스의 재활성 지연은 측정하지 않았습니다. |
 
 ## ✅ 지원 (21)
 

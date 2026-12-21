@@ -1,0 +1,18 @@
+id: aws-bedrock-knowledge-bases
+name: Amazon Bedrock Knowledge Bases
+short: Bedrock KB
+vendor: aws
+role: aws-reference
+order: 104
+kind: 관리형 RAG 서비스
+summary: 수집, 청킹, 임베딩, 검색을 묶은 RAG 서비스입니다. 저장소를 Bedrock이 관리하는 Managed Knowledge Base가 있습니다. 비교 기준으로만 사용합니다.
+facts:
+- text: Managed Knowledge Base는 2026년 6월에 GA가 되었습니다.
+  sources:
+  - W-BKBM-WN
+- text: Managed Knowledge Base는 항상 키워드와 의미 검색을 합친 하이브리드 검색을 합니다.
+  sources:
+  - W-KENDRA
+- text: Managed Knowledge Base의 지원 리전 목록에 서울은 없습니다.
+  sources:
+  - W-BKBM-REG

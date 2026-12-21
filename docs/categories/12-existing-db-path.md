@@ -156,6 +156,6 @@
 
 ---
 
-← [운영·DR](11-operations-dr.md) · **다음 단계** → [도입 전 확인할 항목](../before-adoption.md)
+← [운영·DR](11-operations-dr.md) · **다음 단계** → [AWS에서 이전](13-aws-migration.md)
 
 문서 근거 기준일 2026-12-17 · Azure 측정 2026-12-18~2026-12-20 · [읽는 법](../reading.md) · [근거 출처](../sources.md)

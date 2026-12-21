@@ -1,0 +1,312 @@
+category: aws-migration
+requirements:
+- id: AWS-01
+  title: OpenSearch 쿼리 DSL·플러그인을 수정 없이 그대로 사용
+  question: Amazon OpenSearch Service의 쿼리 DSL과 플러그인을 그대로 써야 합니다.
+  stage: gate
+  same_purpose:
+    text: OpenSearch와 같은 검색 기능이 목적이면 키워드와 벡터 하이브리드, 한국어 키워드 검색, 필터 요건으로 비교합니다.
+    mappings:
+    - AM-1
+    - AM-8
+    requirements:
+    - HYB-05
+    - KO-01
+    - ALG-05
+  tags:
+  - OpenSearch
+  - DSL
+  - 플러그인
+  - 엔진동일성
+  - AKS
+  - Elastic
+  poc:
+  - PORT
+  note: 같은 엔진이 꼭 필요하다면 이 표의 6개 서비스 밖에서 Azure의 Elastic 파트너 서비스나 AKS 위 OpenSearch 자체 운영을 기술적으로 검토할 수 있습니다. Elastic 파트너 서비스는 OpenSearch와 다른 제품입니다. 자체 운영은 버전, 패치, 샤드 복구, 백업, 장애 대응을 직접 맡아야 하며, 관리형 서비스만 허용된다면 제외됩니다.
+  services:
+    ai-search:
+      status: not-supported
+      how: 기존 요청을 그대로 받는 대체 엔드포인트가 아닙니다. 요청을 키워드, 벡터, 필터, 정렬로 나눠 다시 구현합니다.
+      evidence:
+      - source: A3
+        type: official-doc
+        claim: AI Search는 자체 쿼리 방식을 쓰고, 여러 결과를 RRF로 합칩니다.
+        quotes:
+        - Reciprocal Rank Fusion (RRF) is an algorithm that evaluates search scores from multiple previously ranked results to produce a single, unified result set.
+        - RRF is used when two or more queries execute in parallel, such as hybrid queries and multiple vector queries.
+      - type: design-interpretation
+        claim: OpenSearch DSL 호환 엔드포인트가 아닙니다.
+    postgresql-flexible:
+      status: not-supported
+      how: 인터페이스가 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: OpenSearch DSL을 받지 않습니다.
+      - source: N-IN-05
+        type: official-doc
+        claim: PostgreSQL 인터페이스는 SQL 언어 기반입니다.
+        quotes:
+        - 'It supports a large part of the SQL standard and offers many modern features:'
+      - source: P9
+        type: official-doc
+        claim: pgvector는 Postgres용 오픈소스 벡터 유사도 검색 확장입니다.
+        quotes:
+        - Open-source vector similarity search for Postgres
+    horizondb:
+      status: not-supported
+      how: 인터페이스가 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: OpenSearch DSL을 받지 않습니다.
+      - source: H1
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 기반 서비스이며 벡터 임베딩을 네이티브로 지원한다고 명시합니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL.
+        - native support for vector embeddings
+      - source: N-HZ-05
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 호환 서비스입니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, PostgreSQL-compatible database service for mission-critical workloads.
+- id: AWS-02
+  title: S3 Vectors 벡터 버킷 API와 요청별 과금을 그대로 유지
+  question: PutVectors, QueryVectors 같은 벡터 버킷 API와 과금 구조를 그대로 유지해야 합니다.
+  stage: gate
+  same_purpose:
+    text: 파일과 연계한 의미 검색과 필터가 목적이면 원본은 Blob이나 ADLS에 두고, 청크와 벡터는 AI Search나 PostgreSQL에 두는 구성으로 비교합니다.
+    mappings:
+    - AM-3
+    requirements:
+    - SYNC-03
+    - ALG-05
+    - CAP-01
+    - CAP-02
+  tags:
+  - S3-Vectors
+  - PutVectors
+  - QueryVectors
+  - 벡터버킷
+  - 과금모델
+  poc:
+  - PORT
+  - OPS
+  note: 검토한 Azure Storage 문서에서는 같은 계약을 제공하는 Blob 기능을 찾지 못했습니다. 이것이 모든 Azure 서비스에 그런 기능이 없다는 증명은 아닙니다. 앱 어댑터로 호출 형태를 감쌀 수는 있지만 운영과 과금까지 같아지지는 않습니다.
+  services:
+    ai-search:
+      status: not-supported
+      how: Blob 또는 ADLS에 둔 원본과 AI Search 청크 인덱스를 조합해 검색 기능만 대응합니다.
+      evidence:
+      - source: AZ-STOR-BLOG
+        type: vendor-claim
+        claim: December 9 Storage 기능 발표에서 벡터 버킷 계약은 찾지 못했습니다. 기능이 없다는 사실은 인용으로 증명할 수 없습니다.
+        quotes:
+        - December 9
+        - At Microsoft Ignite 2026, we introduced the Azure AI core
+    postgresql-flexible:
+      status: not-supported
+      how: 검색 기능은 PostgreSQL 저장 경로로 대응하지만 API와 과금 방식은 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: S3 Vectors API와 요청별 과금 구조가 아닙니다.
+      - source: P9
+        type: official-doc
+        claim: pgvector는 Postgres용 오픈소스 벡터 유사도 검색 확장입니다.
+        quotes:
+        - Open-source vector similarity search for Postgres
+      - source: N-IN-07
+        type: official-doc
+        claim: Flexible Server 과금 계층은 프로비저닝한 컴퓨트, 메모리, 스토리지에 따라 정해지며 요청별 과금이 아닙니다.
+        quotes:
+        - The pricing tier depends on the compute, memory, and storage you provision.
+      - source: N-IN-04
+        type: official-doc
+        claim: 서버를 중지하면 컴퓨트 계층 과금이 즉시 멈춥니다. 즉 과금은 서버 실행 상태에 따릅니다.
+        quotes:
+        - The compute tier billing stops immediately when you stop the server.
+    horizondb:
+      status: not-supported
+      how: 검색 기능은 PostgreSQL 저장 경로로 대응하지만 API와 과금 방식은 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: S3 Vectors API와 요청별 과금 구조가 아닙니다.
+      - source: H1
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 기반이며 벡터 임베딩을 네이티브로 지원한다고 명시합니다.
+        quotes:
+        - native support for vector embeddings
+      - source: N-HZ-05
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 호환 서비스입니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, PostgreSQL-compatible database service for mission-critical workloads.
+- id: AWS-03
+  title: Aurora와 같은 공유 스토리지 읽기 노드 구성 유지
+  question: Aurora처럼 공유 스토리지에 읽기 노드를 붙여 확장해야 합니다.
+  stage: gate
+  same_purpose:
+    text: HorizonDB는 공유 스토리지 위에 읽기 노드를 두는 구성으로 이 요건을 지원합니다. 읽기 확장이 목적이면 PG Flexible 읽기 복제본도 읽기 확장 요건으로 비교합니다.
+    mappings:
+    - AM-6
+    requirements:
+    - OPS-04
+  tags:
+  - Aurora
+  - 공유스토리지
+  - reader
+  - 읽기확장
+  poc:
+  - TX
+  - OPS
+  note: 기능 대응은 공유 스토리지와 읽기 확장에 한정합니다. 연결 분산, 복제 지연, 장애 시 재접속, 리전 간 구성은 별도로 판정합니다. Aurora 리더 엔드포인트는 개별 질의가 아니라 연결 단위로 분산합니다.
+  services:
+    ai-search:
+      status: not-supported
+      how: DB 읽기 노드를 구성하는 서비스가 아닙니다.
+      evidence:
+      - type: design-interpretation
+        claim: 검색 서비스라 해당하지 않습니다.
+      - source: N-IN-03
+        type: official-doc
+        claim: AI Search는 데이터를 AI에 연결하는 완전관리형 클라우드 서비스로 설명됩니다. 데이터베이스 읽기 노드 구성에 대한 설명은 없습니다.
+        quotes:
+        - Foundry IQ (Azure AI Search) is a fully managed, cloud-hosted service that connects your data to AI.
+    postgresql-flexible:
+      status: partial
+      how: 공유 스토리지가 아닌 독립 복제본을 허용한다면 읽기 복제본으로 확장합니다.
+      evidence:
+      - source: P11
+        type: official-doc
+        claim: 읽기 복제본은 주 서버 직속 5개, 계단식 복제본을 포함해 30개까지 둘 수 있습니다.
+        quotes:
+        - You can replicate from the primary server to up to five replicas.
+        - Streaming replication by using replication slots is the default operation mode.
+    horizondb:
+      status: supported
+      how: 공유 스토리지 위에 쓰기 노드와 최대 15개의 읽기 노드를 두는 구성을 사용합니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: 모든 노드가 데이터 사본 하나를 공유하며, 읽기 노드는 최대 15개입니다.
+        quotes:
+        - All nodes in the cluster share a single copy of your data.
+        - A cluster can have one writer node and up to 15 reader nodes in total, across all its pools.
+      - source: W-AUR-STOR
+        type: official-doc
+        claim: Aurora는 공유 스토리지 구조로 데이터를 DB 인스턴스와 분리합니다.
+        quotes:
+        - The Aurora shared storage architecture makes your data independent from the DB instances
+        - Instead, the DB instance connects to the shared volume that
+- id: AWS-04
+  title: Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지
+  question: Aurora Serverless처럼 워크로드에 따라 ACU가 조정되고, 사용자 연결이 없는 시간이 정해진 만큼 지나면 0 ACU로 자동 일시중지되어야 합니다.
+  stage: gate
+  same_purpose:
+    text: 쓰지 않는 시간의 비용을 줄이는 것이 목적이면 AI Search Serverless나 정지와 시작 예약을 유휴 비용과 간헐적 질의 요건으로 비교합니다.
+    mappings:
+    - AM-8
+    - AM-7
+    requirements:
+    - OPS-06
+    - CAP-02
+  tags:
+  - Aurora-Serverless
+  - ACU
+  - auto-pause
+  - 자동재개
+  poc:
+  - OPS
+  note: 0 ACU 자체가 필수라면 대체를 보류합니다. Aurora 자동 일시중지에는 최소 용량 0 ACU 설정과 연결 상태 같은 조건이 있습니다.
+  services:
+    ai-search:
+      status: partial
+      how: Serverless는 워크로드에 따라 컴퓨트와 저장소를 자동으로 조정합니다. 인덱스는 마지막 요청 10분 뒤 비활성화되어 컴퓨트 사용량이 0이 되고, 저장 요금은 계속 납니다. 12분 유휴 뒤 첫 질의는 이번 측정에서 평소 범위 안에서 응답했습니다.
+      constraints:
+      - 서비스 단위 일시중지와 ACU 같은 최소·최대 용량 지정은 없습니다.
+      - Dedicated 티어는 서비스를 만든 뒤부터 상시 고정비가 발생합니다.
+      - Serverless의 인덱스 크기 한도와 지원 기능은 테넌트별 작은 인덱스 요건에서 확인합니다.
+      - 유휴 뒤 첫 질의 측정은 문서 12개 규모이며, 큰 벡터 인덱스의 재활성 지연은 측정하지 않았습니다.
+      evidence:
+      - source: A16
+        type: official-doc
+        claim: Dedicated는 서비스를 만든 뒤부터 상시 고정비가 발생합니다.
+        quotes:
+        - After you create a service, the billing rate becomes both a fixed cost of running the service around the clock, and an incremental cost if you choose to add more capacity.
+      - source: A16
+        type: official-doc
+        claim: Serverless는 워크로드에 따라 자동으로 확장하고 사용한 자원만 과금한다고 설명합니다.
+        quotes:
+        - The Serverless pricing model is a consumption-based offering that automatically scales compute and storage based on your workload.
+        - allowing you to pay only for the resources you use.
+      - source: A-SLCOST
+        type: official-doc
+        claim: 인덱스는 마지막 질의나 색인 요청 뒤 10분 동안 활성 상태이고, 비활성 인덱스의 컴퓨트 사용량은 0이 됩니다. 저장 요금은 사용 여부와 관계없이 계속 과금됩니다.
+        quotes:
+        - An index stays active for 10 minutes after its last query or indexing request before it goes inactive.
+        - The compute usage for inactive indexes scales to zero.
+        - Storage is billed separately based on index size on disk and continues whether or not an index is in use.
+      - source: A-FAQ
+        type: official-doc
+        claim: 서비스를 일시중지할 수는 없습니다.
+        quotes:
+        - You can't pause a Foundry IQ service.
+      - type: poc-measured
+        finding: OBS-44
+        claim: Serverless 서비스에서 마지막 요청 뒤 12분을 기다린 첫 질의가 두 번 모두 200으로 237밀리초와 250밀리초였고, 연속 질의 중앙값 170밀리초와 비슷했습니다.
+    postgresql-flexible:
+      status: not-supported
+      how: 업무 시간이 고정된 개발 DB라면 명시적 정지와 시작으로 대신할 수 있는지 검토합니다. 이 방식은 유휴 시간 비용 최소화 요건에서 다룹니다.
+      constraints:
+      - 예약 정지는 워크로드에 따른 용량 조정이나 자동 재개가 아닙니다.
+      evidence:
+      - source: P-STOP
+        type: official-doc
+        claim: 서버는 명령으로 정지하며, 수동으로 시작하지 않으면 7일 후 자동으로 시작됩니다.
+        quotes:
+        - Server will be automatically started after 7 days if you do not perform a manual start operation
+        - Use the az postgres flexible-server stop command to stop the compute of a started server.
+      - source: W-AUR-PAUSE
+        type: official-doc
+        claim: Aurora 자동 일시중지의 조건입니다.
+        quotes:
+        - Aurora serverless DB instances can automatically pause after a period with no user connections, and
+        - You can specify that Aurora serverless DB instances scale down to zero ACUs and automatically pause
+    horizondb:
+      status: not-supported
+      how: vCore와 노드 수는 사용자가 정합니다. 문서는 예측 가능한 피크 전에 읽기 노드나 vCore를 늘렸다가 줄이고, 예측할 수 없는 부하에는 여유 용량과 CPU, 연결 수 경보로 대응하라고 안내합니다. 실제 서버의 작업 목록에는 풀의 정지, 시작, 재시작만 있었고 자동 확장이나 자동 일시중지 작업은 없었습니다. 유휴 비용은 풀 정지와 시작 예약으로 줄입니다.
+      constraints:
+      - 컴퓨트 설정은 풀 단위로 구성되며, 풀의 모든 노드에 같은 설정이 적용됩니다.
+      - 읽기 노드 확장은 풀의 노드 수를 늘리는 방식으로 설명됩니다.
+      - Fabric HorizonDB(Public Preview)는 자동 일시중지를 제공하지만 Azure HorizonDB와 다른 제품이므로 GA 후 재확인합니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: 컴퓨트는 풀 단위로 구성하며, 풀의 모든 노드는 같은 설정을 받는다고 설명합니다.
+        quotes:
+        - You configure compute at the pool level
+      - source: N-HZ-06
+        type: official-doc
+        claim: 읽기 확장은 사용자가 풀의 노드 수를 늘리는 방식으로 설명되며, 자동 확장 문구는 없습니다.
+        quotes:
+        - 'You can scale out by increasing the node count of the pool that contains reader nodes:'
+      - source: H-SCALE
+        type: official-doc
+        claim: 컴퓨트 확장은 사용자가 vCore 수를 선택하는 방식으로 설명됩니다.
+        quotes:
+        - Select the number of vCores you want under Compute.
+      - source: H-WAF
+        type: official-doc
+        claim: 예측 가능한 피크에는 미리 읽기 노드나 vCore를 늘렸다가 줄이고, 예측할 수 없는 부하에는 여유 용량을 두고 CPU와 연결 수 경보로 용량을 늘리라고 안내합니다.
+        quotes:
+        - For scheduled or predictable peaks, such as month-end processing or a product launch, add reader nodes or vCores ahead of the peak and remove them afterward, and automate the change with the Azure CLI or your deployment pipeline.
+        - For unpredictable load, keep enough headroom on the writer node and the reader nodes to absorb a spike, and alert on CPU and connection thresholds so you can add capacity before users notice.
+      - type: poc-measured
+        finding: OBS-43
+        claim: 공급자 작업 목록에는 풀의 start, stop, restart만 있었고 자동 확장이나 일시중지 작업은 없었습니다.
+      - source: F-HZ-COMPUTE
+        type: official-doc
+        claim: Fabric HorizonDB는 Public Preview이며, scale to zero를 켜면 유휴 시 자동 일시중지되고 같은 엔드포인트로 연결하면 재개됩니다. Azure HorizonDB와는 다른 제품입니다.
+        quotes:
+        - Fabric HorizonDB is in public preview.
+        - Where scale to zero is enabled, an idle database can pause automatically.
+        - A connection through the same endpoint resumes a paused database.

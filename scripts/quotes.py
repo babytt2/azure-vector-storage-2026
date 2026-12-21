@@ -214,6 +214,18 @@ def all_quotes():
             for i, ev in enumerate(r.get("note_evidence", [])):
                 for q in ev.get("quotes", []):
                     yield f"{r['id']}/note/{i}", ev["source"], q
+    aws = ROOT / "data" / "aws-services.yaml"
+    if aws.exists():
+        doc = yaml.safe_load(aws.read_text(encoding="utf-8"))
+        for s in doc["services"]:
+            for it in s["items"]:
+                for ev in it["evidence"]:
+                    for q in ev["quotes"]:
+                        yield f"aws-services/{s['id']}/{it['topic']}", ev["source"], q
+        for o in doc["others"]:
+            for ev in o["evidence"]:
+                for q in ev["quotes"]:
+                    yield f"aws-services/{o['name']}", ev["source"], q
 
 
 def cmd_verify() -> int:

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/aws-mapping.schema.json",
+  "type": "object",
+  "required": [
+    "intake_questions",
+    "mappings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "intake_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "aws_service",
+          "current",
+          "azure_path",
+          "verdict",
+          "differences",
+          "hold_if",
+          "requirements",
+          "poc",
+          "sources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AM-\\d+$"
+          },
+          "aws_service": {
+            "type": "string"
+          },
+          "current": {
+            "type": "string"
+          },
+          "azure_path": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "functional-match",
+              "composition-required",
+              "hard-to-replace"
+            ]
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "hold_if": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "poc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

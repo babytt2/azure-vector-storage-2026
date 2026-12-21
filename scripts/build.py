@@ -59,6 +59,11 @@ VERIFY_LABEL = {"doc": "문서", "doc+measured": "문서+실측", "measured": "�
 RECORDS = "docs/records"
 # 고객 문서(README, docs/ 중 기록 폴더 밖, site/)에 나오면 안 되는 표현: 측정 차수와 과정, 검토 이력, 운영 기록, 내부 ID
 from public_guard import CUSTOMER_BANNED  # noqa: E402
+VERDICT_LABEL = {
+    "functional-match": "기능 대응",
+    "composition-required": "조합 필요",
+    "hard-to-replace": "직접 대응 곤란",
+}
 POC_GROUP_LABEL = {"smoke": "리전·모델·버전 확인", "functional": "기능·보안·데이터 무결성", "scale": "규모·운영 비용"}
 IMPLICIT_HOW = "검증 자료에 이 서비스에 대한 근거가 없어 미확인으로 둡니다(데이터 미기재)."
 OOS_HOW = "주 검토 대상이 아닌 기존 DB 경로 서비스이며 이 칸은 조사하지 않았습니다(범위 밖)."
@@ -83,6 +88,7 @@ class Data:
         self.services = {s["id"]: s for s in sorted(svc, key=lambda s: s["order"])}
         self.azure_all = [s for s in self.services.values() if s["vendor"] == "azure"]
         self.azure = [s for s in self.azure_all if s["role"] == "core"]
+        self.aws_services = [s for s in self.services.values() if s["vendor"] == "aws"]
         self.req_files = sorted((DATA / "requirements").glob("*.yaml"))
         self.req_docs = [(p, self._load(p.relative_to(ROOT).as_posix())) for p in self.req_files]
         self.requirements = []
@@ -95,6 +101,15 @@ class Data:
         self.requirements.sort(key=lambda r: (cat_order.get(r["category"], 999), r["id"]))
         self.req_by_id = {r["id"]: r for r in self.requirements}
         self.tree = self._load("data/decision-tree.yaml")
+        self.aws = self._load("data/aws-mapping.yaml")
+        # 범주 설명의 {aws_...} 자리는 aws-mapping 판정 수와 AWS 범주 요건 수로 채웁니다.
+        vc = {k: sum(1 for m in self.aws["mappings"] if m["verdict"] == k) for k in VERDICT_LABEL}
+        self.aws_counts = {"aws_total": len(self.aws["mappings"]), "aws_requirements": sum(1 for r in self.requirements if r["category"] == "aws-migration"),
+                           **{"aws_" + k.replace("-", "_"): v for k, v in vc.items()}}
+        self.categories = [dict(c, summary=c["summary"].format(**self.aws_counts)) if "{aws_" in c["summary"] else c for c in self.categories]
+        self.cat_by_id = {c["id"]: c for c in self.categories}
+        self.aws_by_id = {m["id"]: m for m in self.aws["mappings"]}
+        self.aws_sorted = sorted(self.aws["mappings"], key=lambda m: (list(VERDICT_LABEL).index(m["verdict"]), int(m["id"].split("-")[1])))
         self.azure_runs = self._load("data/azure-runs.yaml")
         self.az_findings = self.azure_runs["findings"]
         self.az_by_id = {f["id"]: f for f in self.az_findings}
@@ -112,6 +127,7 @@ class Data:
         self.topic_by_id = {t["id"]: t for t in self.topics}
         self.adoption = self._load("data/adoption-checks.yaml")
         self.diagrams = self._load("data/diagrams.yaml")["diagrams"]
+        self.aws_services_doc = self._load("data/aws-services.yaml")
         qv = ROOT / "data" / "quote-verification.json"
         self.quote_records = json.loads(qv.read_text(encoding="utf-8"))["records"] if qv.exists() else {}
 
@@ -163,6 +179,13 @@ def verify_line(d: "Data", rid: str, sid: str, e: dict) -> str:
     note = d.doc_notes.get((rid, sid))
     first = next((ev["claim"] for ev in e.get("evidence", []) if ev["type"] != "poc-measured"), "근거 없음")
     return f"공식 문서: {first}" + (f" ({note})" if note else "")
+
+
+def aws_verdict_line(d: "Data") -> str:
+    c = d.aws_counts
+    return (f"AWS 벡터 기능 {c['aws_total']}개의 Azure 대응은 {VERDICT_LABEL['functional-match']} {c['aws_functional_match']}개, "
+            f"{VERDICT_LABEL['composition-required']} {c['aws_composition_required']}개, {VERDICT_LABEL['hard-to-replace']} {c['aws_hard_to_replace']}개입니다. "
+            f"{VERDICT_LABEL['hard-to-replace']}은 지정한 API·동작을 그대로 제공한다는 근거가 없다는 뜻이며, 이전 자체가 안 된다는 뜻이 아닙니다.")
 
 
 def ranking_view(d: "Data") -> dict:
@@ -229,6 +252,7 @@ def validate(d: Data) -> tuple[list[str], list[str]]:
     for p, doc in d.req_docs:
         schema_check("requirements.schema.json", doc, p.relative_to(ROOT).as_posix())
     schema_check("decision-tree.schema.json", d.tree, "data/decision-tree.yaml")
+    schema_check("aws-mapping.schema.json", d.aws, "data/aws-mapping.yaml")
     schema_check("poc-cases.schema.json", d.poc, "poc/cases.yaml")
     schema_check("poc-fixtures.schema.json", d.fixtures, d.poc["fixture"])
     schema_check("azure-runs.schema.json", d.azure_runs, "data/azure-runs.yaml")
@@ -236,6 +260,7 @@ def validate(d: Data) -> tuple[list[str], list[str]]:
     schema_check("results.schema.json", d.files["data/results.yaml"], "data/results.yaml")
     schema_check("adoption-checks.schema.json", d.adoption, "data/adoption-checks.yaml")
     schema_check("diagrams.schema.json", d.files["data/diagrams.yaml"], "data/diagrams.yaml")
+    schema_check("aws-services.schema.json", d.aws_services_doc, "data/aws-services.yaml")
     if errors:
         return errors, warnings
 
@@ -382,6 +407,28 @@ def validate(d: Data) -> tuple[list[str], list[str]]:
                 errors.append(f"{w}: {fid}는 대체된 관측이라 최종 결과에 쓸 수 없습니다")
         for rid in t["requirements"]:
             need_req(rid, w)
+    # AWS 벡터 서비스: 공식 문서만, 모든 인용은 원문 대조 기록이 있어야 합니다(판정은 매기지 않음).
+    aws_doc = d.aws_services_doc
+    dup([s_["id"] for s_ in aws_doc["services"]], "aws service page")
+    aws_pubs = {"aws-docs", "aws-announcement", "aws-blog"}
+    for s_ in aws_doc["services"]:
+        for rid in s_["requirements"]:
+            need_req(rid, f"data/aws-services.yaml {s_['id']}")
+        if not any(it["topic"] == "서울 리전" for it in s_["items"]):
+            errors.append(f"data/aws-services.yaml {s_['id']}: 서울 리전 항목이 없습니다")
+    for where, evs in ([(f"{s_['id']}/{it['topic']}", it["evidence"]) for s_ in aws_doc["services"] for it in s_["items"]]
+                       + [(o["name"], o["evidence"]) for o in aws_doc["others"]]):
+        for ev in evs:
+            need_src(ev["source"], f"data/aws-services.yaml {where}")
+            pub = d.sources.get(ev["source"], {}).get("publisher")
+            if ev.get("project"):
+                if pub != "upstream":
+                    errors.append(f"data/aws-services.yaml {where}: project 근거 {ev['source']}는 엔진 프로젝트 문서(upstream)여야 합니다")
+            elif pub not in aws_pubs:
+                errors.append(f"data/aws-services.yaml {where}: AWS 근거 {ev['source']}는 AWS 공식 문서여야 합니다(publisher {pub})")
+            for q in ev["quotes"]:
+                if not verified.get(quote_key(ev["source"], q)):
+                    errors.append(f"data/aws-services.yaml {where}: 원문 대조 기록이 없는 인용({ev['source']}): {q[:60]}")
     for it in d.adoption["product_team"]:
         for rid in it["requirements"]:
             need_req(rid, f"data/adoption-checks.yaml {it['id']}")
@@ -459,9 +506,29 @@ def validate(d: Data) -> tuple[list[str], list[str]]:
         for pid in sc["poc"]:
             need_poc(pid, f"scenario {sc['id']}")
 
+    am_ids = {m["id"] for m in d.aws["mappings"]}
+    for r in d.requirements:
+        sp = r.get("same_purpose")
+        if sp:
+            for x in sp["mappings"]:
+                if x not in am_ids:
+                    errors.append(f"{r['id']} same_purpose: 알 수 없는 AWS 대응 {x}")
+            for rid in sp["requirements"]:
+                need_req(rid, f"{r['id']} same_purpose")
     for c in d.categories:
         if "{" in c["summary"]:
             errors.append(f"category {c['id']}: 채우지 못한 자리 표시가 summary에 남았습니다")
+
+    for m in d.aws["mappings"]:
+        w = f"aws-mapping {m['id']}"
+        if d.services.get(m["aws_service"], {}).get("vendor") != "aws":
+            errors.append(f"{w}: aws_service {m['aws_service']} 가 AWS 서비스 정의에 없습니다")
+        for rid in m["requirements"]:
+            need_req(rid, w)
+        for pid in m["poc"]:
+            need_poc(pid, w)
+        for sid in m["sources"]:
+            need_src(sid, w)
 
     for sid in d.poc["datasets"]:
         need_src(sid, "poc/cases.yaml datasets")
@@ -613,6 +680,7 @@ class R:
             return f"[{s['short']}]({rel(page, f'docs/services/{sid}.md')})"
         if s["vendor"] == "azure":
             return f"[{s['short']}]({rel(page, 'docs/scope.md')}#{slug(sid)})"
+        return f"[{s['short']}]({rel(page, 'docs/aws-mapping.md')}#{slug(sid)})"
 
     def gate(self, page: str, gid: str) -> str:
         return f"[{gid}]({rel(page, 'docs/decision-tree.md')}#{slug(gid)})"

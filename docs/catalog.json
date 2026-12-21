@@ -186,6 +186,20 @@
         "기존DB",
         "existing-database"
       ]
+    },
+    {
+      "id": "aws-migration",
+      "title": "AWS에서 이전",
+      "title_en": "Moving from AWS",
+      "tags": [
+        "AWS",
+        "OpenSearch",
+        "S3-Vectors",
+        "Aurora",
+        "RDS",
+        "이전",
+        "migration"
+      ]
     }
   ],
   "comparison_services": [
@@ -242,6 +256,34 @@
       "vendor": "azure",
       "role": "separate-role",
       "role_note": "캐시 역할로만 구분합니다. 이 가이드는 캐시 설계와 별도 캐시 가이드를 다루지 않습니다."
+    },
+    {
+      "id": "aws-opensearch",
+      "name": "Amazon OpenSearch Service",
+      "vendor": "aws",
+      "role": "aws-reference",
+      "role_note": null
+    },
+    {
+      "id": "aws-s3-vectors",
+      "name": "Amazon S3 Vectors",
+      "vendor": "aws",
+      "role": "aws-reference",
+      "role_note": null
+    },
+    {
+      "id": "aws-aurora-postgresql",
+      "name": "Amazon Aurora PostgreSQL / RDS for PostgreSQL",
+      "vendor": "aws",
+      "role": "aws-reference",
+      "role_note": null
+    },
+    {
+      "id": "aws-bedrock-knowledge-bases",
+      "name": "Amazon Bedrock Knowledge Bases",
+      "vendor": "aws",
+      "role": "aws-reference",
+      "role_note": null
     }
   ],
   "requirements": [
@@ -310,14 +352,15 @@
       "id": "KO-02",
       "category": "korean-search",
       "title": "기존 분석기(Nori 사전·사용자 사전·품사 규칙)와 같은 토큰열",
-      "question": "기존 검색 엔진의 Nori 분석기와 사용자 사전이 만든 토큰을 그대로 재현해야 합니다. 가능한가요?",
+      "question": "기존 OpenSearch나 Elasticsearch의 Nori 분석기와 사용자 사전이 만든 토큰을 그대로 재현해야 합니다. 가능한가요?",
       "stage": "gate",
       "gate": "G1",
       "tags": [
         "nori",
         "사용자사전",
         "토큰동일성",
-        "분석기호환"
+        "분석기호환",
+        "opensearch"
       ],
       "poc": [
         "KO",
@@ -3008,6 +3051,232 @@
           "quotes": 1,
           "sources": [
             "H7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AWS-01",
+      "category": "aws-migration",
+      "title": "OpenSearch 쿼리 DSL·플러그인을 수정 없이 그대로 사용",
+      "question": "Amazon OpenSearch Service의 쿼리 DSL과 플러그인을 그대로 써야 합니다.",
+      "stage": "gate",
+      "gate": "E3",
+      "tags": [
+        "OpenSearch",
+        "DSL",
+        "플러그인",
+        "엔진동일성",
+        "AKS",
+        "Elastic"
+      ],
+      "poc": [
+        "PORT"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "A3"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "N-IN-05",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "H1",
+            "N-HZ-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AWS-02",
+      "category": "aws-migration",
+      "title": "S3 Vectors 벡터 버킷 API와 요청별 과금을 그대로 유지",
+      "question": "PutVectors, QueryVectors 같은 벡터 버킷 API와 과금 구조를 그대로 유지해야 합니다.",
+      "stage": "gate",
+      "gate": "E3",
+      "tags": [
+        "S3-Vectors",
+        "PutVectors",
+        "QueryVectors",
+        "벡터버킷",
+        "과금모델"
+      ],
+      "poc": [
+        "PORT",
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "AZ-STOR-BLOG"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "N-IN-04",
+            "N-IN-07",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "H1",
+            "N-HZ-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AWS-03",
+      "category": "aws-migration",
+      "title": "Aurora와 같은 공유 스토리지 읽기 노드 구성 유지",
+      "question": "Aurora처럼 공유 스토리지에 읽기 노드를 붙여 확장해야 합니다.",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "Aurora",
+        "공유스토리지",
+        "reader",
+        "읽기확장"
+      ],
+      "poc": [
+        "TX",
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "N-IN-03"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "P11"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "H1",
+            "W-AUR-STOR"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AWS-04",
+      "category": "aws-migration",
+      "title": "Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지",
+      "question": "Aurora Serverless처럼 워크로드에 따라 ACU가 조정되고, 사용자 연결이 없는 시간이 정해진 만큼 지나면 0 ACU로 자동 일시중지되어야 합니다.",
+      "stage": "gate",
+      "gate": "G1",
+      "tags": [
+        "Aurora-Serverless",
+        "ACU",
+        "auto-pause",
+        "자동재개"
+      ],
+      "poc": [
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 7,
+          "sources": [
+            "A-FAQ",
+            "A-SLCOST",
+            "A16"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "P-STOP",
+            "W-AUR-PAUSE"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 8,
+          "sources": [
+            "F-HZ-COMPUTE",
+            "H-SCALE",
+            "H-WAF",
+            "H1",
+            "N-HZ-06"
           ]
         }
       }

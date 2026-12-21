@@ -264,10 +264,12 @@ findings:
   requirements:
   - OPS-05
   - OPS-06
+  - AWS-04
 - id: OBS-44
   services:
   - ai-search
   requirements:
+  - AWS-04
   - OPS-07
   - CAP-02
 - id: OBS-45

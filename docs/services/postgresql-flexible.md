@@ -13,7 +13,7 @@
 - pg_diskann은 2025-05-19에 GA로 발표됐습니다. PQ는 Preview입니다. ([P2](../sources.md#src-p2), [P3](../sources.md#src-p3))
 - 주 서버에 직접 연결하는 읽기 복제본은 최대 5개입니다. PostgreSQL 14 이상에서는 계단식 복제로 총 30개까지 둘 수 있습니다. ([P11](../sources.md#src-p11))
 
-## ❌ 미지원 (5)
+## ❌ 미지원 (8)
 
 | 요건 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|
@@ -22,6 +22,9 @@
 | [DB-01 기존 Cosmos DB for NoSQL 문서·파티션 키 유지](../categories/12-existing-db-path.md#db-01)<sup>†</sup> | 문서 | API와 데이터 모델이 다릅니다. | — |
 | [DB-02 기존 MongoDB 호환 앱 유지](../categories/12-existing-db-path.md#db-02)<sup>†</sup> | 문서 | API가 다릅니다. | — |
 | [DB-03 기존 SQL Server(T-SQL) 앱 유지](../categories/12-existing-db-path.md#db-03)<sup>†</sup> | 문서 | SQL 방언이 다릅니다. | — |
+| [AWS-01 OpenSearch 쿼리 DSL·플러그인을 수정 없이 그대로 사용](../categories/13-aws-migration.md#aws-01)<sup>†</sup> | 문서 | 인터페이스가 다릅니다. | — |
+| [AWS-02 S3 Vectors 벡터 버킷 API와 요청별 과금을 그대로 유지](../categories/13-aws-migration.md#aws-02)<sup>†</sup> | 문서 | 검색 기능은 PostgreSQL 저장 경로로 대응하지만 API와 과금 방식은 다릅니다. | — |
+| [AWS-04 Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지](../categories/13-aws-migration.md#aws-04) | 문서 | 업무 시간이 고정된 개발 DB라면 명시적 정지와 시작으로 대신할 수 있는지 검토합니다. 이 방식은 유휴 시간 비용 최소화 요건에서 다룹니다. | 예약 정지는 워크로드에 따른 용량 조정이나 자동 재개가 아닙니다. |
 
 ## 🔧 대체 구성 (13)
 
@@ -41,7 +44,7 @@
 | [REG-03 문서 레이아웃 추출을 Korea Central에서 처리](../categories/09-data-residency-region.md#reg-03) | 문서 | DB에는 레이아웃 추출 기능이 없으므로 앱이 Korea Central에 만든 Document Intelligence 리소스를 호출합니다. 문서에 따르면 입력 데이터는 리소스를 만든 리전에서 처리되고, 임시 저장도 같은 리전의 스토리지에서 이뤄집니다. | 분석 입력과 결과는 분석이 끝난 뒤 24시간 동안 보관되며, 더 일찍 지우려면 삭제 API를 호출합니다.<br>Korea Central을 적은 Document Intelligence 정적 리전 표는 찾지 못했으므로 리소스 생성 가능 여부를 배포 전에 확인합니다. |
 | [OPS-06 유휴 시간 비용 최소화(자동 정지·재개)](../categories/11-operations-dr.md#ops-06) | 문서 | 업무 시간이 고정된 개발 DB라면 정지와 시작을 예약해 둡니다. | 정지는 사용자가 직접 실행하는 작업이며, 시작하지 않으면 7일 후 자동으로 시작됩니다. 요청이 들어올 때 자동으로 재개되는 방식이 아닙니다. |
 
-## ◐ 부분 지원 (6)
+## ◐ 부분 지원 (7)
 
 | 요건 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|
@@ -51,6 +54,7 @@
 | [REG-01 임베딩 생성을 Korea Central 리전 배포로 제한](../categories/09-data-residency-region.md#reg-01) | 문서 | `azure_openai.create_embeddings` 함수로 Korea Central의 Standard text-embedding-3-large 배포를 호출합니다. | 모델 배포 유형의 제약은 AI Search와 같습니다.<br>시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다. |
 | [CAP-01 1,536차원 float32 100만 청크(원시 6.144 GB)를 상시 온라인 검색](../categories/10-scale-capacity.md#cap-01) | 문서 | pgvector 0.8.7 README와 Azure pgvector 최적화 문서에서 HNSW 차원 한도와 메모리 관련 설명을 확인했습니다. 1,536차원은 HNSW 한도 안에 있지만, 100만 행 규모의 메모리와 지연은 문서만으로 확정할 수 없습니다. | HNSW 인덱스는 2,000차원 이하 열에만 만들 수 있으므로 1,536차원은 한도 안에 있습니다.<br>HNSW 그래프가 maintenance_work_mem에 들어가면 인덱스 빌드가 크게 빨라집니다.<br>인덱스가 메모리에 다 들어가야 하는 것은 아니지만, 들어가면 성능이 좋아질 가능성이 큽니다. |
 | [CAP-02 테넌트별 작은 인덱스에 간헐적 질의(서버리스)](../categories/10-scale-capacity.md#cap-02) | 문서 | Azure 개요 문서와 서버 중지 문서에서 서버를 중지하고 시작하는 기능과 과금이 멈추는 조건을 확인했습니다. 서버리스나 테넌트별 사용량 과금을 명시한 문구는 찾지 못했습니다. | 서버를 중지하면 컴퓨팅 계층 과금이 즉시 멈춥니다.<br>중지된 서버는 수동으로 시작하지 않으면 7일 후 자동으로 시작됩니다. |
+| [AWS-03 Aurora와 같은 공유 스토리지 읽기 노드 구성 유지](../categories/13-aws-migration.md#aws-03) | 문서 | 공유 스토리지가 아닌 독립 복제본을 허용한다면 읽기 복제본으로 확장합니다. | — |
 
 ## ✅ 지원 (25)
 

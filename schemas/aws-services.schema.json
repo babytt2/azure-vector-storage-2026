@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/aws-services.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intro",
+    "glance_columns",
+    "services",
+    "others",
+    "ask_first"
+  ],
+  "properties": {
+    "intro": {
+      "type": "string"
+    },
+    "glance_columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "title"
+        ],
+        "properties": {
+          "key": {
+            "enum": [
+              "form",
+              "index",
+              "dims",
+              "keyword",
+              "korean",
+              "access",
+              "freshness",
+              "idle",
+              "seoul"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "short",
+          "summary",
+          "glance",
+          "requirements",
+          "items"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^aws-[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "glance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "form",
+              "index",
+              "dims",
+              "keyword",
+              "korean",
+              "access",
+              "freshness",
+              "idle",
+              "seoul"
+            ],
+            "properties": {
+              "form": {
+                "type": "string",
+                "minLength": 1
+              },
+              "index": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dims": {
+                "type": "string",
+                "minLength": 1
+              },
+              "keyword": {
+                "type": "string",
+                "minLength": 1
+              },
+              "korean": {
+                "type": "string",
+                "minLength": 1
+              },
+              "access": {
+                "type": "string",
+                "minLength": 1
+              },
+              "freshness": {
+                "type": "string",
+                "minLength": 1
+              },
+              "idle": {
+                "type": "string",
+                "minLength": 1
+              },
+              "seoul": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]+-\\d{2}$"
+            },
+            "uniqueItems": true
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic",
+                "text",
+                "evidence"
+              ],
+              "properties": {
+                "topic": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source",
+                      "quotes"
+                    ],
+                    "properties": {
+                      "source": {
+                        "type": "string"
+                      },
+                      "project": {
+                        "type": "boolean",
+                        "description": "AWS 가이드가 엔진 프로젝트 문서로 넘기는 내용(OpenSearch, PostgreSQL, pgvector)"
+                      },
+                      "quotes": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 4
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "others": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "text",
+          "relation",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "quotes"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "boolean",
+                  "description": "AWS 가이드가 엔진 프로젝트 문서로 넘기는 내용(OpenSearch, PostgreSQL, pgvector)"
+                },
+                "quotes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 4
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ask_first": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@
 
 ## 판단 원칙
 
-- 비교 대상은 Azure AI Search, Azure Database for PostgreSQL Flexible Server, Azure HorizonDB 3개입니다. 이미 쓰는 SQL Server나 MongoDB 호환 DB, Cosmos DB의 API를 그대로 유지해야 하면 필수 기능을 고르기 전에 1단계 범위 확인에서 경로를 나눕니다.
+- 비교 대상은 Azure AI Search, Azure Database for PostgreSQL Flexible Server, Azure HorizonDB 3개입니다. 이미 쓰는 SQL Server나 MongoDB 호환 DB, Cosmos DB, AWS 서비스의 API를 그대로 유지해야 하면 필수 기능을 고르기 전에 1단계 범위 확인에서 경로를 나눕니다.
 - 필수 API, 리전, 권한, 반영 시점, 알고리즘, 차원 같은 기능 요건을 먼저 확인합니다. 필수 기능을 모두 충족한 후보만 가격을 비교합니다.
 - 필수 요건을 지원하지 않는(❌) 후보는 탈락합니다.
 - 미확인(❓)과 추가 확인 필요(⏳)는 통과가 아닙니다. PoC나 제품팀 확인으로 충족이 확인될 때까지 그 후보는 보류합니다.
@@ -26,8 +26,9 @@
 |---|---|---|
 | <a id="e1"></a>**E1** 이미 쓰는 SQL Server(T-SQL)나 MongoDB 호환 DB의 앱과 API를 그대로 유지해야 하나요? | 기존 DB 활용 예외 경로입니다. 해당 DB인 Azure SQL Database나 Azure DocumentDB의 벡터 기능을 먼저 확인합니다. 이 가이드의 비교 범위 밖입니다. | [DB-03](categories/12-existing-db-path.md#db-03), [DB-02](categories/12-existing-db-path.md#db-02) |
 | <a id="e2"></a>**E2** 기존 Cosmos DB for NoSQL의 문서 구조와 파티션 키를 그대로 유지해야 하나요? | Cosmos DB 경로입니다. 이 가이드는 Cosmos DB를 대화 이력과 상태 저장 역할로만 다루므로, Cosmos DB 자체의 벡터 기능은 이 가이드 밖에서 확인합니다. SQL Server·MongoDB 호환 DB 예외와는 다른 경로입니다. | [DB-01](categories/12-existing-db-path.md#db-01) |
+| <a id="e3"></a>**E3** OpenSearch 쿼리 DSL과 플러그인, 또는 S3 Vectors API와 과금 방식이 그대로 같아야 하나요? | 같은 API를 그대로 써야 한다면 이 가이드가 비교하는 세 서비스로는 충족할 수 없습니다. 이때는 기존 요청과 응답 기록에서 꼭 필요한 동작을 골라 2단계 기능 요건으로 비교합니다. OpenSearch 엔진까지 같아야 하면 같은 버전을 AKS에서 직접 운영하는 방안도 있지만, 버전 관리와 장애 대응은 직접 맡습니다. 같은 API가 조건이 아니면 바로 2단계로 갑니다. 기능별 대응은 [AWS에서 옮길 때](aws-mapping.md)에 있습니다. | [AWS-01](categories/13-aws-migration.md#aws-01), [AWS-02](categories/13-aws-migration.md#aws-02) |
 
-두 질문에 모두 해당하지 않으면 2단계로 갑니다.
+세 질문에 모두 해당하지 않으면 2단계로 갑니다.
 
 <a id="step2"></a>
 ## 2단계 · 필수 기능
@@ -40,7 +41,7 @@
 flowchart TD
     S(["1단계 범위 확인을 통과"])
     S --> G1
-    G1["G1 기존 API·엔진·분석기 동일성<br/>미지원 요건 수: AI Search 1"] --> G2
+    G1["G1 기존 API·엔진·분석기 동일성<br/>미지원 요건 수: AI Search 1, PG Flexible 1, HorizonDB 1"] --> G2
     G2["G2 데이터 처리 리전<br/>미지원 요건 없음"] --> G3
     G3["G3 권한·보안<br/>미지원 요건 수: AI Search 1"] --> G4
     G4["G4 즉시 반영·동기화<br/>미지원 요건 수: AI Search 1"] --> G5
@@ -50,7 +51,7 @@ flowchart TD
     G8["G8 벡터 알고리즘·필터<br/>미지원 요건 수: AI Search 2"] --> G9
     G9["G9 차원·임베딩<br/>미지원 요건 수: PG Flexible 1, HorizonDB 1"] --> G10
     G10["G10 청킹·수집<br/>미지원 요건 없음"] --> G11
-    G11["G11 운영·DR 필수 조건<br/>미지원 요건 수: AI Search 1, HorizonDB 3"] --> Z
+    G11["G11 운영·DR 필수 조건<br/>미지원 요건 수: AI Search 2, HorizonDB 3"] --> Z
     Z(["남은 후보 → 3단계 규모·비용 → 고객 데이터 PoC"])
 ```
 
@@ -62,6 +63,7 @@ flowchart TD
 | 필수 요건 | AI Search | PG Flexible | HorizonDB |
 |---|---|---|---|
 | [DB-04 기존 PostgreSQL + pgvector SQL 유지](categories/12-existing-db-path.md#db-04) | ❌<sup>†</sup> · 문서 | ✅ · [문서+실측](results.md#r-setup) | ✅ · [문서+실측](results.md#r-setup) |
+| [AWS-04 Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지](categories/13-aws-migration.md#aws-04) | ◐ · [실측](results.md#r-operations) | ❌ · 문서 | ❌ · [실측](results.md#r-operations) |
 | [KO-02 기존 분석기(Nori 사전·사용자 사전·품사 규칙)와 같은 토큰열](categories/01-korean-search.md#ko-02) | 🔧 · 문서 | 🔧 · [문서+실측](results.md#r-korean) | 🔧 · [실측](results.md#r-korean) |
 | [HYB-02 기존 점수 정규화·가중합·최소 점수 컷오프 방식 유지](categories/05-hybrid-ranking.md#hyb-02) | 🔧 · 문서 | 🔧<sup>†</sup> · 문서 | 🔧 · 문서 |
 
@@ -185,6 +187,7 @@ flowchart TD
 | [OPS-04 읽기 확장(읽기 노드·복제본 추가)](categories/11-operations-dr.md#ops-04) | ✅ · 문서 | ✅ · [문서+실측](results.md#r-sync) | ✅ · [문서+실측](results.md#r-sync) |
 | [OPS-05 메이저 버전 in-place 업그레이드](categories/11-operations-dr.md#ops-05) | ✅<sup>†</sup> · 문서 | ✅ · 문서 | ❌ · [실측](results.md#r-operations) |
 | [OPS-07 VNet 주입·내장 연결 풀러(PgBouncer)](categories/11-operations-dr.md#ops-07) | ❌<sup>†</sup> · [실측](results.md#r-operations) | ✅ · 문서 | ❌ · 문서 |
+| [AWS-03 Aurora와 같은 공유 스토리지 읽기 노드 구성 유지](categories/13-aws-migration.md#aws-03) | ❌<sup>†</sup> · 문서 | ◐ · 문서 | ✅ · 문서 |
 
 <a id="routing"></a>
 ### 남은 후보가 둘 이상일 때 먼저 시험할 서비스
@@ -196,7 +199,7 @@ flowchart TD
     R1{"기존 분석기의 토큰이나 점수 계산 방식과 똑같이 동작해야 하나요?"}
     R2{"업무 DB에서 직접 일관성과 권한을 판단하나요?"}
     R3{"검색용 사본을 허용하고, 전용 검색 기능이 필요한가요?"}
-    R5{"DB 안의 BM25나 벡터 탐색 중 필터가 필요한가요?"}
+    R5{"DB 안의 BM25, 벡터 탐색 중 필터, 공유 스토리지 읽기 노드 중 필요한 것이 있나요?"}
     R6{"한국어 전문 검색이나 원본과 연계한 수집이 핵심인가요?"}
     OX["기존 요청·토큰·순위 재현 검증, 재현되지 않으면 대체 보류"]
     OD["DB 원장 + AI Search 검색 사본, 원장 재인가와 동기화 검증"]
@@ -221,7 +224,7 @@ flowchart TD
 | R1 기존 분석기의 토큰이나 점수 계산 방식과 똑같이 동작해야 하나요? | [KO-02](categories/01-korean-search.md#ko-02), [HYB-02](categories/05-hybrid-ranking.md#hyb-02) |
 | R2 업무 DB에서 직접 일관성과 권한을 판단하나요? | [SYNC-01](categories/04-freshness-sync.md#sync-01), [SEC-03](categories/03-access-control-security.md#sec-03) |
 | R3 검색용 사본을 허용하고, 전용 검색 기능이 필요한가요? | [KO-01](categories/01-korean-search.md#ko-01), [HYB-03](categories/05-hybrid-ranking.md#hyb-03), [SYNC-02](categories/04-freshness-sync.md#sync-02) |
-| R5 DB 안의 BM25나 벡터 탐색 중 필터가 필요한가요? | [HYB-01](categories/05-hybrid-ranking.md#hyb-01), [ALG-05](categories/06-vector-algorithms-filters.md#alg-05) |
+| R5 DB 안의 BM25, 벡터 탐색 중 필터, 공유 스토리지 읽기 노드 중 필요한 것이 있나요? | [HYB-01](categories/05-hybrid-ranking.md#hyb-01), [ALG-05](categories/06-vector-algorithms-filters.md#alg-05), [AWS-03](categories/13-aws-migration.md#aws-03) |
 | R6 한국어 전문 검색이나 원본과 연계한 수집이 핵심인가요? | [KO-01](categories/01-korean-search.md#ko-01), [SEC-01](categories/03-access-control-security.md#sec-01), [CHK-01](categories/08-chunking.md#chk-01) |
 
 <a id="sizing"></a>
@@ -297,15 +300,15 @@ flowchart TD
 ### PostgreSQL에서 BM25와 벡터 검색을 결합하거나, 벡터 탐색 중에 같은 테이블의 부서·기간 조건을 적용해야 합니다.
 
 - 먼저 검토할 구성: HorizonDB의 pg_textsearch와 DiskANN, 공유 스토리지 읽기 노드부터 검토합니다.
-- 지나는 단계: G7 키워드·하이브리드·재정렬([HYB-01](categories/05-hybrid-ranking.md#hyb-01)) → G8 벡터 알고리즘·필터([ALG-05](categories/06-vector-algorithms-filters.md#alg-05), [ALG-06](categories/06-vector-algorithms-filters.md#alg-06))
+- 지나는 단계: G7 키워드·하이브리드·재정렬([HYB-01](categories/05-hybrid-ranking.md#hyb-01)) → G8 벡터 알고리즘·필터([ALG-05](categories/06-vector-algorithms-filters.md#alg-05), [ALG-06](categories/06-vector-algorithms-filters.md#alg-06)) → G11 운영·DR 필수 조건([AWS-03](categories/13-aws-migration.md#aws-03))
 
 | 서비스 | 2단계 결과 | 걸리는 요건 |
 |---|---|---|
-| AI Search | 조건부 | 대체 구성 [ALG-06](categories/06-vector-algorithms-filters.md#alg-06) |
-| PG Flexible | 탈락 | 미지원 [HYB-01](categories/05-hybrid-ranking.md#hyb-01); 부분 지원 [ALG-06](categories/06-vector-algorithms-filters.md#alg-06) |
+| AI Search | 탈락 | 미지원 [AWS-03](categories/13-aws-migration.md#aws-03); 대체 구성 [ALG-06](categories/06-vector-algorithms-filters.md#alg-06) |
+| PG Flexible | 탈락 | 미지원 [HYB-01](categories/05-hybrid-ranking.md#hyb-01); 부분 지원 [ALG-06](categories/06-vector-algorithms-filters.md#alg-06), [AWS-03](categories/13-aws-migration.md#aws-03) |
 | HorizonDB | 조건부 | 부분 지원 [ALG-05](categories/06-vector-algorithms-filters.md#alg-05), [ALG-06](categories/06-vector-algorithms-filters.md#alg-06) |
 
-- 결과: 모든 필수 기능을 그대로 충족한 후보가 없습니다. 조건을 받아들이면 남는 후보: Azure AI Search (Foundry IQ), Azure HorizonDB.
+- 결과: 모든 필수 기능을 그대로 충족한 후보가 없습니다. 조건을 받아들이면 남는 후보: Azure HorizonDB.
 - 추천이 바뀌는 조건: 조인한 권한 테이블까지 인덱스 안에서 처리된다고 가정하지 않습니다. 한국어 토큰화와 모델 의존성은 별도로 확인합니다.
 
 <a id="sc-5"></a>

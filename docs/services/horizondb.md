@@ -14,7 +14,7 @@
 - 지원 리전 수가 발표에는 13개, 문서 표에는 15개로 서로 달라 이 가이드는 리전 수를 하나로 정해 쓰지 않습니다. ([H1](../sources.md#src-h1), [H2](../sources.md#src-h2))
 - AI Model Management는 2026-12-04 InfoQ 보도에서 public preview로 언급됐습니다. 제3자 보도입니다. ([PRESS-INFOQ](../sources.md#src-press-infoq))
 
-## ❌ 미지원 (7)
+## ❌ 미지원 (10)
 
 | 요건 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|
@@ -25,6 +25,9 @@
 | [DB-01 기존 Cosmos DB for NoSQL 문서·파티션 키 유지](../categories/12-existing-db-path.md#db-01)<sup>†</sup> | 문서 | API와 데이터 모델이 다릅니다. | — |
 | [DB-02 기존 MongoDB 호환 앱 유지](../categories/12-existing-db-path.md#db-02)<sup>†</sup> | 문서 | API가 다릅니다. | — |
 | [DB-03 기존 SQL Server(T-SQL) 앱 유지](../categories/12-existing-db-path.md#db-03)<sup>†</sup> | 문서 | SQL 방언이 다릅니다. | — |
+| [AWS-01 OpenSearch 쿼리 DSL·플러그인을 수정 없이 그대로 사용](../categories/13-aws-migration.md#aws-01)<sup>†</sup> | 문서 | 인터페이스가 다릅니다. | — |
+| [AWS-02 S3 Vectors 벡터 버킷 API와 요청별 과금을 그대로 유지](../categories/13-aws-migration.md#aws-02)<sup>†</sup> | 문서 | 검색 기능은 PostgreSQL 저장 경로로 대응하지만 API와 과금 방식은 다릅니다. | — |
+| [AWS-04 Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지](../categories/13-aws-migration.md#aws-04) | [실측](../results.md#r-operations) | vCore와 노드 수는 사용자가 정합니다. 문서는 예측 가능한 피크 전에 읽기 노드나 vCore를 늘렸다가 줄이고, 예측할 수 없는 부하에는 여유 용량과 CPU, 연결 수 경보로 대응하라고 안내합니다. 실제 서버의 작업 목록에는 풀의 정지, 시작, 재시작만 있었고 자동 확장이나 자동 일시중지 작업은 없었습니다. 유휴 비용은 풀 정지와 시작 예약으로 줄입니다. | 컴퓨트 설정은 풀 단위로 구성되며, 풀의 모든 노드에 같은 설정이 적용됩니다.<br>읽기 노드 확장은 풀의 노드 수를 늘리는 방식으로 설명됩니다.<br>Fabric HorizonDB(Public Preview)는 자동 일시중지를 제공하지만 Azure HorizonDB와 다른 제품이므로 GA 후 재확인합니다. |
 
 ## ⏳ 추가 확인 필요 (1)
 
@@ -64,7 +67,7 @@
 | [CAP-02 테넌트별 작은 인덱스에 간헐적 질의(서버리스)](../categories/10-scale-capacity.md#cap-02) | 문서 | 스토리지는 사용한 만큼만 과금되지만 컴퓨트는 Provisioned Compute(코어 시간) 기준으로 과금됩니다. 테넌트별 소형 인덱스를 사용량 기반 컴퓨트로 운영하는 방식은 문서에 없으므로, 저장 비용 측면만 부분적으로 충족합니다. | 컴퓨트는 Provisioned Compute(코어 시간) 기준으로 과금됩니다.<br>스토리지는 사용한 만큼만 과금됩니다. |
 | [OPS-02 리전 간 DR(자동 복제 또는 셀프서비스 복원)](../categories/11-operations-dr.md#ops-02) | 문서 | 지역 중복 백업을 사용합니다. | 다른 리전에 읽기 노드를 둘 수 없습니다.<br>지역 중복 백업은 CMK와 함께 켤 수 없습니다. 이 제약은 고객 관리형 키와 지역 중복 백업 동시 사용 요건에서 다룹니다. |
 
-## ✅ 지원 (19)
+## ✅ 지원 (20)
 
 | 요건 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|
@@ -87,6 +90,7 @@
 | [OPS-01 읽기·쓰기 SLA를 충족하는 고가용성 구성](../categories/11-operations-dr.md#ops-01) | 문서 | 쓰기 노드와 읽기 노드로 구성하고, HA 노드의 컴퓨트 비용을 반영합니다. | Learn 본문에서 공식 SLA % 수치를 찾지 못했습니다. |
 | [OPS-04 읽기 확장(읽기 노드·복제본 추가)](../categories/11-operations-dr.md#ops-04) | [문서+실측](../results.md#r-sync) | 공유 스토리지 위에 읽기 노드를 최대 15개까지 추가합니다. 읽기 엔드포인트가 하나인 구성을 기준으로 설계합니다. | 같은 문서 페이지에 다중 read pool 설명과 미지원 표기가 함께 나옵니다. |
 | [DB-04 기존 PostgreSQL + pgvector SQL 유지](../categories/12-existing-db-path.md#db-04) | [문서+실측](../results.md#r-setup) | 실제 확장 버전과 실행 계획을 확인한 뒤 SQL을 재생합니다. | — |
+| [AWS-03 Aurora와 같은 공유 스토리지 읽기 노드 구성 유지](../categories/13-aws-migration.md#aws-03) | 문서 | 공유 스토리지 위에 쓰기 노드와 최대 15개의 읽기 노드를 두는 구성을 사용합니다. | — |
 
 ---
 

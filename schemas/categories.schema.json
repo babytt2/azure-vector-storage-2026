@@ -48,6 +48,10 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "show_aws_paths": {
+            "type": "boolean",
+            "description": "범주 맨 앞에 aws-mapping 데이터로 서비스별 이전 경로 표를 둡니다"
           }
         }
       }

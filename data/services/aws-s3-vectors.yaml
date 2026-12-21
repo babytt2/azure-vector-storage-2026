@@ -1,0 +1,18 @@
+id: aws-s3-vectors
+name: Amazon S3 Vectors
+short: S3 Vectors
+vendor: aws
+role: aws-reference
+order: 102
+kind: 객체 스토리지 기반 벡터 인덱스
+summary: 벡터 버킷과 전용 API(PutVectors·QueryVectors). 비교 기준으로만 사용합니다.
+facts:
+- text: GA(2025-12-02).
+  sources:
+  - W1
+- text: 인덱스당 최대 20억 벡터, 1~4,096차원, float32, cosine 또는 Euclidean.
+  sources:
+  - W2
+- text: 인덱스당 PutVectors+DeleteVectors 합산 초당 1,000 요청·2,500 벡터·140 MB 상한(초과 시 429). QueryVectors 최대 QPS 상한은 숫자로 기재되지 않았습니다.
+  sources:
+  - W2

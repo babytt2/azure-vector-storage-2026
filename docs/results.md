@@ -286,7 +286,7 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 
 **고객 환경에서 확인할 점** HorizonDB 풀의 정지와 시작에는 각각 약 4분이 걸리므로 업무 시작 전에 미리 시작하도록 예약하고, 큰 벡터 인덱스에서 Serverless의 유휴 뒤 첫 질의 지연을 측정합니다.
 
-관련 요건: [OPS-05 메이저 버전 in-place 업그레이드](categories/11-operations-dr.md#ops-05), [OPS-06 유휴 시간 비용 최소화(자동 정지·재개)](categories/11-operations-dr.md#ops-06), [OPS-07 VNet 주입·내장 연결 풀러(PgBouncer)](categories/11-operations-dr.md#ops-07), [CAP-02 테넌트별 작은 인덱스에 간헐적 질의(서버리스)](categories/10-scale-capacity.md#cap-02)
+관련 요건: [OPS-05 메이저 버전 in-place 업그레이드](categories/11-operations-dr.md#ops-05), [OPS-06 유휴 시간 비용 최소화(자동 정지·재개)](categories/11-operations-dr.md#ops-06), [OPS-07 VNet 주입·내장 연결 풀러(PgBouncer)](categories/11-operations-dr.md#ops-07), [AWS-04 Aurora Serverless의 ACU 자동 조정과 0 ACU 자동 일시중지를 그대로 유지](categories/13-aws-migration.md#aws-04), [CAP-02 테넌트별 작은 인덱스에 간헐적 질의(서버리스)](categories/10-scale-capacity.md#cap-02)
 
 <a id="r-setup"></a>
 ## 임베딩 배포와 구축 설정

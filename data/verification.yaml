@@ -370,3 +370,9 @@ doc_notes:
 - requirement: OPS-06
   service: ai-search
   note: 유휴 뒤 첫 질의는 쟀지만 비용은 측정으로 보일 수 없음
+- requirement: AWS-03
+  service: postgresql-flexible
+  note: 읽기 복제본은 조회했지만 공유 스토리지 여부는 측정으로 보일 수 없음
+- requirement: AWS-03
+  service: horizondb
+  note: 읽기 노드는 조회했지만 공유 스토리지 여부는 측정으로 보일 수 없음

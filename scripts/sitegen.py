@@ -192,7 +192,7 @@ class Site:
     def step1(self) -> str:
         t = self.d.tree
         entry = "".join(f'<tr><th scope="row" id="{sid_slug(n["id"])}">{esc(n["id"])}</th><td>{inline(n["question"])}</td><td>{inline(n["outcome"])}'
-                        + '</td>'
+                        + (' 기능별 대응은 <a href="#aws">AWS에서 옮길 때</a>에 있습니다.' if n.get("see_also") == "aws-mapping" else "") + '</td>'
                         f'<td>{" ".join(self.chip_req(x) for x in n["requirements"])}</td></tr>' for n in t["entry"]["nodes"])
         pr = "".join(f"<li>{inline(x)}</li>" for x in t["principles"])
         nw = COUNT_WORD.get(len(t["entry"]["nodes"]), len(t["entry"]["nodes"]))
@@ -488,6 +488,12 @@ class Site:
         summary_rows = "".join(f'<tr><th scope="row"><a href="#req-{sid_slug(r["id"])}">{esc(r["id"])}</a></th><td>{esc(r["title"])}</td><td>{esc(self.stage_word(r["id"]))}</td>'
                                + "".join(f"<td>{self.cell_badge(r['id'], s['id'])}</td>" for s in self.core) + "</tr>" for r in reqs)
         parts = [f'<p class="lead">{inline(cat["summary"])}</p>']
+        if cat.get("show_aws_paths"):
+            prow = "".join(f'<tr><td>{esc(d.services[m["aws_service"]]["short"])}</td><th scope="row"><a href="#aws-{sid_slug(m["id"])}">{inline(m["current"])}</a></th>'
+                           f'<td>{inline(m["azure_path"])}</td><td style="white-space:nowrap">{esc(self.b.VERDICT_LABEL[m["verdict"]])}</td></tr>' for m in d.aws_sorted)
+            parts.append(f'<h3 id="cat-{cat["id"]}-paths">서비스별 이전 경로</h3><p>AWS에서 쓰는 기능마다 Azure에서 검토할 구성입니다. 판정의 뜻과 남는 차이, 대체를 보류할 조건은 <a href="#aws">AWS에서 옮길 때</a>에 있습니다.</p>'
+                         f'<div class="tw"><table class="t"><caption>서비스별 이전 경로</caption><thead><tr><th scope="col">AWS 서비스</th><th scope="col">지금 쓰는 기능</th><th scope="col">Azure 구성</th><th scope="col">판정</th></tr></thead><tbody>{prow}</tbody></table></div>'
+                         f'<h3 id="cat-{cat["id"]}-keep">API, 엔진, 과금 방식을 그대로 유지해야 할 때</h3>')
         parts += [f'<div class="tw"><table class="t gate"><thead><tr><th scope="col">ID</th><th scope="col">요건</th><th scope="col">결정 단계</th>'
                  + self.svc_head() + f"</tr></thead><tbody>{summary_rows}</tbody></table></div>"]
         parts.append(self.figures("category", cat["id"]))
@@ -530,8 +536,65 @@ class Site:
                          + (f'<p class="evt">제약</p><ul>{cons}</ul>' if cons else "") + more + "</div>")
         basis = " ".join(f'<a class="chip" href="#src-{sid_slug(ev["source"])}">{esc(ev["source"])}</a>' for ev in r.get("note_evidence", []))
         note = f'<p class="note">{self.link_reqs(inline(r["note"]))}' + (f' 근거 {basis}' if basis else "") + '</p>' if r.get("note") else ""
+        sp = r.get("same_purpose")
+        if sp:
+            ams = ", ".join(f'<a href="#aws-{sid_slug(x)}">{inline(self.d.aws_by_id[x]["current"])}</a>' for x in sp["mappings"])
+            note += (f'<div class="note"><p><strong>같은 목적만 필요하면</strong> {inline(sp["text"])} AWS 대응: {ams}.</p>'
+                     + self.chips("기능 요건", sp["requirements"], self.chip_req) + '</div>')
         return (f'<article id="req-{sid_slug(r["id"])}" class="req"><h3><a class="hl" href="#req-{sid_slug(r["id"])}">{esc(r["id"])} {esc(r["title"])}</a></h3>'
                 f'<p class="rmeta">{esc(self.stage_word(r["id"]))}</p><p class="q">{inline(r["question"])}</p>{note}<div class="cards">{"".join(cards)}</div></article>')
+
+    # ------------------------------------------------------------ AWS 벡터 서비스
+    def aws_ev(self, ev) -> str:
+        self.used_sources.add(ev["source"])
+        tag = ' <span class="muted">엔진 프로젝트 문서</span>' if ev.get("project") else ""
+        return f'<a class="chip" href="#src-{sid_slug(ev["source"])}">{esc(ev["source"])}</a>{tag}'
+
+    def aws_services(self) -> str:
+        a = self.d.aws_services_doc
+        cols = a["glance_columns"]
+        svs = a["services"]
+        head = "".join(f'<th scope="col"><a href="#{sv["id"]}">{esc(sv["short"])}</a></th>' for sv in svs)
+        rows = "".join(f'<tr><th scope="row">{esc(c["title"])}</th>' + "".join(f"<td>{inline(sv['glance'][c['key']])}</td>" for sv in svs) + "</tr>" for c in cols)
+        rows += '<tr><th scope="row">Azure에서 볼 요건</th>' + "".join(f'<td>{" ".join(self.chip_req(r) for r in sv["requirements"])}</td>' for sv in svs) + "</tr>"
+        parts = [f'<p class="lead">{inline(a["intro"])}</p>',
+                 f'<div class="tw"><table class="t glance"><caption>한눈에 보기(확인 방법: 모두 문서)</caption><thead><tr><th scope="col">항목</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>',
+                 '<p class="muted">표의 값은 아래 서비스별 설명과 근거 원문에서 옮겼습니다. 문서에 설명 없음은 이 가이드가 찾은 공식 문서에 해당 설명이 없다는 뜻입니다.</p>']
+        for sv in a["services"]:
+            items = []
+            for it in sv["items"]:
+                qs = "".join(f'<blockquote lang="en">{esc(q)}</blockquote>' for ev in it["evidence"] for q in ev["quotes"])
+                items.append(f'<tr><th scope="row">{esc(it["topic"])}</th><td>{inline(it["text"])}<details class="ev"><summary>근거 원문</summary>{qs}</details></td>'
+                             f'<td>{" ".join(self.aws_ev(ev) for ev in it["evidence"])}</td></tr>')
+            parts.append(f'<article class="req" id="{sv["id"]}"><h3><a class="hl" href="#{sv["id"]}">{esc(sv["name"])}</a></h3><p>{inline(sv["summary"])}</p>'
+                         f'<div class="tw"><table class="t"><thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">근거</th></tr></thead><tbody>{"".join(items)}</tbody></table></div>'
+                         + self.chips("Azure에서 볼 요건", sv["requirements"], self.chip_req) + "</article>")
+        orows = "".join(f'<tr><th scope="row">{esc(o["name"])}</th><td>{inline(o["text"])}</td><td>{inline(o["relation"])}</td><td>{" ".join(self.aws_ev(ev) for ev in o["evidence"])}</td></tr>' for o in a["others"])
+        parts.append(f'<h3 id="aws-others">그 밖의 옵션</h3><div class="tw"><table class="t"><thead><tr><th scope="col">서비스</th><th scope="col">내용</th><th scope="col">이 가이드와의 관계</th><th scope="col">근거</th></tr></thead><tbody>{orows}</tbody></table></div>')
+        parts.append('<h3 id="aws-ask">AWS 고객과 먼저 확인할 것</h3><ul>' + "".join(f"<li>{inline(x)}</li>" for x in a["ask_first"]) + "</ul>")
+        parts.append(self.next_link("aws", "AWS에서 옮길 때"))
+        return self.section("aws-services", "AWS 벡터 서비스", "".join(parts), "이전과 도입")
+
+    # ------------------------------------------------------------ ⑧ AWS
+    def aws(self) -> str:
+        d = self.d
+        rows = "".join(f'<tr><th scope="row"><a href="#aws-{sid_slug(m["id"])}">{esc(m["id"])}</a></th><td>{esc(d.services[m["aws_service"]]["short"])}</td><td>{inline(m["current"])}</td>'
+                       f'<td>{inline(m["azure_path"])}</td><td>{esc(self.b.VERDICT_LABEL[m["verdict"]])}</td></tr>' for m in d.aws_sorted)
+        det = []
+        for m in d.aws_sorted:
+            self.used_sources.update(m["sources"])
+            det.append(f'<details id="aws-{sid_slug(m["id"])}" class="fd"><summary><span class="fid">{esc(m["id"])}</span> {inline(m["current"])}</summary><div class="fb">'
+                       f'<p><strong>Azure 구성</strong> {inline(m["azure_path"])}</p><p><strong>판정</strong> {esc(self.b.VERDICT_LABEL[m["verdict"]])}</p>'
+                       f'<p><strong>대체를 보류할 조건</strong> {inline(m["hold_if"])}</p><p class="evt">남는 차이</p><ul>{"".join(f"<li>{inline(x)}</li>" for x in m["differences"])}</ul>'
+                       + self.chips("관련 요건", m["requirements"], self.chip_req) + self.chips("근거", m["sources"], lambda x: f'<a class="chip" href="#src-{sid_slug(x)}">{esc(x)}</a>') + "</div></details>")
+        body = (f'<div class="answer"><span class="tag">요약</span><p>{inline(self.b.aws_verdict_line(d))}</p></div>'
+                '<p>같은 제품명이 아니라 <strong>고객이 바꿀 수 없는 동작</strong>을 기준으로 비교합니다. 판정은 지정한 API와 동작에 대한 것이며 제품 전체에 대한 판정이 아닙니다. '
+                'Azure 구성은 설계안이며, 기존 AWS 환경의 요청과 응답 기록으로 같은 결과를 확인한 것은 아닙니다.</p>'
+                '<p class="muted">기능 대응은 같은 목적의 기능이 있다는 뜻이고, 조합 필요는 별도 코드나 색인, 운영이 필요하다는 뜻이며, 직접 대응 곤란은 지정한 API와 동작을 그대로 제공한다는 공식 근거가 없다는 뜻입니다.</p>'
+                '<h3 id="aws-intake">먼저 기록할 것</h3><ul>' + "".join(f"<li>{inline(q)}</li>" for q in d.aws["intake_questions"]) + "</ul>"
+                f'<div class="tw"><table class="t"><caption>대응 요약</caption><thead><tr><th scope="col">ID</th><th scope="col">AWS</th><th scope="col">지금 쓰는 기능과 유지할 조건</th><th scope="col">Azure에서 검토할 구성</th><th scope="col">판정</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                + "".join(det) + self.next_link("before", "도입 전 확인할 항목"))
+        return self.section("aws", "AWS에서 옮길 때", body, "이전과 도입")
 
     # ------------------------------------------------------------ ⑨ 도입 전 확인할 항목
     def before(self) -> str:
@@ -596,17 +659,17 @@ class Site:
         d = self.d
         figs = [x for x in (self.fig_prefilter(), self.fig_table()) if x]
         cats = d.categories
-        nexts = [(f"cat-{cats[i + 1]['id']}", cats[i + 1]["title"]) if i + 1 < len(cats) else ("before", "도입 전 확인할 항목") for i in range(len(cats))]
+        nexts = [(f"cat-{cats[i + 1]['id']}", cats[i + 1]["title"]) if i + 1 < len(cats) else ("aws-services", "AWS 벡터 서비스") for i in range(len(cats))]
         main = [self.start(), self.step1(), self.gates(), self.sizing(), self.paths(), self.results()] + figs
         main += [self.category(c, nexts[i]) for i, c in enumerate(cats)]
-        main += [self.before(), self.about(), self.sources()]
+        main += [self.aws_services(), self.aws(), self.before(), self.about(), self.sources()]
         main = [re.sub(r'<table class="t[^"]*">.*?</table>', lambda m_: stack(m_.group(0)), x, flags=re.S) for x in main]
         fig_nav = [(c["id"], c["title"], "") for c in self.fig_cards]
         nav = [("시작", [("start", "이 가이드로 정할 수 있는 것", "")]),
                ("선택 단계", [("step1", "1단계 범위 확인", ""), ("gate-table", "2단계 필수 기능", ""), ("sizing", "3단계 규모·비용", ""), ("paths", "상황별 예시 경로", str(len(d.tree["scenarios"])))]),
                ("확인 결과", [("results", "주제별 확인 결과", str(len(d.topics)))] + fig_nav),
                (f"요건 상세 · {len(d.requirements)}개", [(f"cat-{c['id']}", c["title"], str(sum(1 for r in d.requirements if r["category"] == c["id"]))) for c in cats]),
-                   ("도입", [("before", "도입 전 확인할 항목", "")]),
+               ("이전과 도입", [("aws-services", "AWS 벡터 서비스", str(len(d.aws_services_doc["services"]))), ("aws", "AWS에서 옮길 때", ""), ("before", "도입 전 확인할 항목", "")]),
                ("읽는 법과 출처", [("about", "읽는 법", ""), ("sources", "근거 출처", "")])]
         nav_html = []
         for title, items in nav:

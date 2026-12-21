@@ -69,8 +69,8 @@ cases:
   pass_criteria: 고객이 정한 품질, 지연, 가용성, 예산 기준을 통과한 구성끼리만 비교합니다.
 - id: PORT
   group: functional
-  title: 기존 검색 환경의 필수 동작 이식
-  purpose: 기존 검색 환경에서 쓰던 필수 동작을 Azure 대안이 같은 입력으로 재현하는지 확인합니다.
+  title: AWS 기존 환경의 필수 동작 이식
+  purpose: AWS에서 쓰던 필수 동작을 Azure 대안이 같은 입력으로 재현하는지 확인합니다.
   method: 기존 환경의 기준 요청·응답·토큰·정답 문서를 확보한 뒤 같은 입력으로 Azure 대안을 비교합니다.
   pass_criteria: 필수 동작마다 일치, 변경, 미충족으로 나눕니다. 기준 로그가 없으면 호환성을 판정하지 않습니다.
 - id: KC-1

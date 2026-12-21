@@ -1,0 +1,13 @@
+id: aws-opensearch
+name: Amazon OpenSearch Service
+short: OpenSearch
+vendor: aws
+role: aws-reference
+order: 101
+kind: 검색 엔진
+summary: 관리형 도메인·Serverless 컬렉션별로 플러그인·하이브리드 기능이 다릅니다. 비교 기준으로만 사용합니다.
+facts:
+- text: Managed 2.19+에서 RRF 지원 발표(2025-04). Serverless 문서는 min_max/l2 정규화만 기재합니다.
+  sources:
+  - W-OS-219
+  - W-OS-SL

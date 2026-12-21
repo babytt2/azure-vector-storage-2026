@@ -181,3 +181,18 @@ categories:
   - PostgreSQL
   - 기존DB
   - existing-database
+- id: aws-migration
+  order: 13
+  prefix: AWS
+  title: AWS에서 이전
+  title_en: Moving from AWS
+  summary: AWS 벡터 기능 {aws_total}개의 Azure 대응은 같은 목적의 기능이 있는 것 {aws_functional_match}개, 조합으로 대응하는 것 {aws_composition_required}개, 같은 API·동작이 조건일 때 직접 대응이 어려운 것 {aws_hard_to_replace}개입니다. 이 범주의 요건 {aws_requirements}개는 AWS의 API, 엔진, 과금 방식을 그대로 유지해야 할 때만 고르는 조건입니다.
+  show_aws_paths: true
+  tags:
+  - AWS
+  - OpenSearch
+  - S3-Vectors
+  - Aurora
+  - RDS
+  - 이전
+  - migration

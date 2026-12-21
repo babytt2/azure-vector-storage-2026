@@ -27,14 +27,16 @@
     },
     "vendor": {
       "enum": [
-        "azure"
+        "azure",
+        "aws"
       ]
     },
     "role": {
       "enum": [
         "core",
         "existing-db-exception",
-        "separate-role"
+        "separate-role",
+        "aws-reference"
       ]
     },
     "order": {
