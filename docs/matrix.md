@@ -41,7 +41,7 @@
 
 | ID | 요건 | 결정 단계 | AI Search | PG Flexible | HorizonDB |
 |---|---|---|---|---|---|
-| [HYB-01](categories/05-hybrid-ranking.md#hyb-01) | 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색 | G7 | ✅ · [문서+실측](results.md#r-rerank) | ❌ · [실측](results.md#r-setup) | ✅ · [문서+실측](results.md#r-rerank) |
+| [HYB-01](categories/05-hybrid-ranking.md#hyb-01) | 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색 | G7 | ✅ · [문서+실측](results.md#r-rerank) | ❌ · [실측](results.md#r-setup) | ✅ · [문서+실측](results.md#r-rerank) |
 | [HYB-02](categories/05-hybrid-ranking.md#hyb-02) | 기존 점수 정규화·가중합·최소 점수 컷오프 방식 유지 | G1 | 🔧 · 문서 | 🔧<sup>†</sup> · 문서 | 🔧 · 문서 |
 | [HYB-03](categories/05-hybrid-ranking.md#hyb-03) | 관리형 재정렬(reranker)로 상위 결과 순위 개선 | G7 | ✅ · [문서+실측](results.md#r-rerank) | ✅<sup>P</sup> · 문서 | ✅ · 문서 |
 | [HYB-04](categories/05-hybrid-ranking.md#hyb-04) | 구절(phrase)·퍼지(오타) 검색 | G7 | ◐ · 문서 | ✅ · [문서+실측](results.md#r-phrase) | ✅ · [실측](results.md#r-phrase) |

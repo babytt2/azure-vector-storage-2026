@@ -111,6 +111,7 @@ class Data:
         self.ranking = _res["ranking_method"]
         self.topic_by_id = {t["id"]: t for t in self.topics}
         self.adoption = self._load("data/adoption-checks.yaml")
+        self.diagrams = self._load("data/diagrams.yaml")["diagrams"]
         qv = ROOT / "data" / "quote-verification.json"
         self.quote_records = json.loads(qv.read_text(encoding="utf-8"))["records"] if qv.exists() else {}
 
@@ -234,6 +235,7 @@ def validate(d: Data) -> tuple[list[str], list[str]]:
     schema_check("verification.schema.json", d.verification, "data/verification.yaml")
     schema_check("results.schema.json", d.files["data/results.yaml"], "data/results.yaml")
     schema_check("adoption-checks.schema.json", d.adoption, "data/adoption-checks.yaml")
+    schema_check("diagrams.schema.json", d.files["data/diagrams.yaml"], "data/diagrams.yaml")
     if errors:
         return errors, warnings
 
@@ -383,6 +385,12 @@ def validate(d: Data) -> tuple[list[str], list[str]]:
     for it in d.adoption["product_team"]:
         for rid in it["requirements"]:
             need_req(rid, f"data/adoption-checks.yaml {it['id']}")
+    # 개념도: 요건, 출처, 확인 결과 주제, 자리, 숫자의 출처, 글자가 상자 안에 들어가는지 확인합니다.
+    import diagrams
+    errors += diagrams.validate(d) + diagrams.fit_errors(d, sys.modules[__name__])
+    for g in d.diagrams:
+        for sid in g["sources"]:
+            used_sources.add(sid)
 
     # 결정 트리
     gate_reqs = [rid for g in d.tree["entry"]["nodes"] + d.tree["gates"] for rid in g["requirements"]]
@@ -716,6 +724,8 @@ def generate(d: Data) -> dict[str, str]:
     pages = guide.render(d, st, sys.modules[__name__])
     out = {p: c.rstrip() + "\n" for p, c in pages}
     out["docs/catalog.json"] = catalog(d, st)
+    import diagrams  # 개념도 SVG(문서용). 사이트에는 같은 정의로 인라인 SVG를 넣습니다
+    out.update(diagrams.files(d, sys.modules[__name__]))
     import sitegen  # 고객용 정적 가이드(site/index.html), 같은 원천에서 생성
     out.update(sitegen.render(d, st, sys.modules[__name__]))
     return out
@@ -831,7 +841,7 @@ def cmd_build(d: Data) -> int:
 
 def stale_files(files: dict[str, str]) -> list[str]:
     docs = ROOT / "docs"
-    found = [p.relative_to(ROOT).as_posix() for p in docs.rglob("*") if p.is_file() and p.suffix in (".md", ".json")] if docs.exists() else []
+    found = [p.relative_to(ROOT).as_posix() for p in docs.rglob("*") if p.is_file() and p.suffix in (".md", ".json", ".svg")] if docs.exists() else []
     site = ROOT / "site"
     found += [p.relative_to(ROOT).as_posix() for p in site.rglob("*") if p.is_file()] if site.exists() else []
     return sorted(set(found) - set(files))

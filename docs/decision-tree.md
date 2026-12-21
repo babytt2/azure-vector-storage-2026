@@ -131,7 +131,7 @@ flowchart TD
 | 필수 요건 | AI Search | PG Flexible | HorizonDB |
 |---|---|---|---|
 | [HYB-05 같은 저장소 안에서 키워드와 벡터 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-05) | ✅ · [문서+실측](results.md#r-rerank) | ✅ · [문서+실측](results.md#r-rerank) | ✅ · [문서+실측](results.md#r-rerank) |
-| [HYB-01 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-01) | ✅ · [문서+실측](results.md#r-rerank) | ❌ · [실측](results.md#r-setup) | ✅ · [문서+실측](results.md#r-rerank) |
+| [HYB-01 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-01) | ✅ · [문서+실측](results.md#r-rerank) | ❌ · [실측](results.md#r-setup) | ✅ · [문서+실측](results.md#r-rerank) |
 | [HYB-03 관리형 재정렬(reranker)로 상위 결과 순위 개선](categories/05-hybrid-ranking.md#hyb-03) | ✅ · [문서+실측](results.md#r-rerank) | ✅<sup>P</sup> · 문서 | ✅ · 문서 |
 | [HYB-04 구절(phrase)·퍼지(오타) 검색](categories/05-hybrid-ranking.md#hyb-04) | ◐ · 문서 | ✅ · [문서+실측](results.md#r-phrase) | ✅ · [실측](results.md#r-phrase) |
 

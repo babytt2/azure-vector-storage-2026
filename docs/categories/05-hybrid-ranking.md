@@ -8,14 +8,18 @@
 
 | ID | 요건 | 결정 단계 | AI Search | PG Flexible | HorizonDB |
 |---|---|---|---|---|---|
-| [HYB-01](#hyb-01) | 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색 | G7 | ✅ · [문서+실측](../results.md#r-rerank) | ❌ · [실측](../results.md#r-setup) | ✅ · [문서+실측](../results.md#r-rerank) |
+| [HYB-01](#hyb-01) | 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색 | G7 | ✅ · [문서+실측](../results.md#r-rerank) | ❌ · [실측](../results.md#r-setup) | ✅ · [문서+실측](../results.md#r-rerank) |
 | [HYB-02](#hyb-02) | 기존 점수 정규화·가중합·최소 점수 컷오프 방식 유지 | G1 | 🔧 · 문서 | 🔧<sup>†</sup> · 문서 | 🔧 · 문서 |
 | [HYB-03](#hyb-03) | 관리형 재정렬(reranker)로 상위 결과 순위 개선 | G7 | ✅ · [문서+실측](../results.md#r-rerank) | ✅<sup>P</sup> · 문서 | ✅ · 문서 |
 | [HYB-04](#hyb-04) | 구절(phrase)·퍼지(오타) 검색 | G7 | ◐ · 문서 | ✅ · [문서+실측](../results.md#r-phrase) | ✅ · [실측](../results.md#r-phrase) |
 | [HYB-05](#hyb-05) | 같은 저장소 안에서 키워드와 벡터 하이브리드 검색 | G7 | ✅ · [문서+실측](../results.md#r-rerank) | ✅ · [문서+실측](../results.md#r-rerank) | ✅ · [문서+실측](../results.md#r-rerank) |
 
+![하이브리드 검색에서 두 순위를 합치는 방식](../figures/hybrid.svg)
+
+*그림. 하이브리드 검색에서 두 순위를 합치는 방식* — 질의는 키워드 경로와 벡터 경로로 나뉘고, 두 순위 목록을 RRF로 합친 뒤 필요하면 재정렬합니다. HYB-05는 두 경로를 한 저장소에서 합칠 수 있는지를, HYB-01은 키워드 순위를 BM25로 매기는지를 봅니다. 근거: 공식 문서, Azure 실측, 이 가이드의 측정 설정. 관련 요건: [HYB-05](05-hybrid-ranking.md#hyb-05), [HYB-01](05-hybrid-ranking.md#hyb-01), [HYB-03](05-hybrid-ranking.md#hyb-03), [KO-01](01-korean-search.md#ko-01).
+
 <a id="hyb-01"></a>
-## HYB-01 · 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색
+## HYB-01 · 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색
 
 **키워드 순위를 BM25로 매겨야 하나요? 그렇다면 BM25 키워드 검색과 벡터 검색을 한 저장소에서 결합할 수 있나요?**
 
@@ -26,7 +30,7 @@
 | 서비스 | 판정 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|---|
 | AI Search | ✅ 지원 | [문서+실측](../results.md#r-rerank) | BM25 결과와 벡터 결과의 순위를 RRF로 합칩니다. | RRF는 점수가 아니라 순위를 합치는 방식입니다. |
-| PG Flexible | ❌ 미지원 | [실측](../results.md#r-setup) | BM25 확장(pg_textsearch)은 공식 확장 목록에 없고, 실제 서버(PG17, PG18)의 `azure.extensions` 허용 값 78개에도 없어 만들 수 없었습니다. Microsoft 문서에 Flexible Server의 BM25 지원 여부를 직접 밝힌 문장은 없고, Ignite 2026 발표의 주요 확장 목록에도 없었습니다. BM25가 아닌 키워드 순위로 하는 하이브리드는 [HYB-05](05-hybrid-ranking.md#hyb-05)에 있습니다. | ts_rank와 pg_trgm 유사도는 BM25가 아니므로 이 요건의 대안으로 보지 않습니다. 키워드 순위가 BM25가 아니어도 되면 [HYB-05](05-hybrid-ranking.md#hyb-05)를 봅니다. |
+| PG Flexible | ❌ 미지원 | [실측](../results.md#r-setup) | 키워드와 벡터 하이브리드는 [HYB-05](05-hybrid-ranking.md#hyb-05) 방식으로 되지만, 키워드 순위를 BM25로 매기는 확장(pg_textsearch)은 만들 수 없습니다. 이 확장은 공식 확장 목록에 없고, 실제 서버(PG17, PG18)의 `azure.extensions` 허용 값 78개에도 없었습니다. Microsoft 문서에 Flexible Server의 BM25 지원 여부를 직접 밝힌 문장은 없고, Ignite 2026 발표의 주요 확장 목록에도 없었습니다. | ts_rank와 pg_trgm 유사도는 BM25가 아니므로 이 요건의 대안으로 보지 않습니다. 키워드 순위가 BM25가 아니어도 되면 [HYB-05](05-hybrid-ranking.md#hyb-05)를 봅니다. |
 | HorizonDB | ✅ 지원 | [문서+실측](../results.md#r-rerank) | pg_textsearch의 BM25 순위와 벡터 순위를 SQL에서 RRF로 합칩니다. 이 방식은 실측으로 동작을 확인했습니다. 함수 하나로 하이브리드 검색을 실행하는 `ai.search`는 문서로만 확인했고 시험하지 않았습니다. | 키워드 검색용 한국어 분석 설정이 없어 한국어 키워드 쪽에는 [KO-01](01-korean-search.md#ko-01)의 제약이 적용됩니다.<br>ai.search가 의존하는 모델의 이름과 추가 비용도 확인이 필요합니다.<br>영문 확장 버전 표에는 pg_textsearch 1.5.1로, 번역본에는 1.3.1로 적혀 있습니다. |
 
 <details><summary>근거 원문</summary>

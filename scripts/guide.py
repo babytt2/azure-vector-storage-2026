@@ -49,6 +49,20 @@ class Guide:
         return re.sub(r"(?<![\[#/A-Za-z0-9_-])([A-Z]{2,4}-\d{2})(?![\]A-Za-z0-9_-])",
                       lambda m: self.req(page, m.group(1)) if m.group(1) in self.d.req_by_id else m.group(1), text)
 
+    def figure(self, page, dg):
+        """개념도(docs/figures/*.svg)와 캡션. 캡션에는 근거 종류와 관련 요건을 적습니다."""
+        import diagrams
+        reqs = ", ".join(self.req(page, x) for x in dg["requirements"])
+        return [f"![{dg['title']}]({self.rel(page, diagrams.file_name(dg))})", "",
+                f"*그림. {dg['title']}* — {dg['summary']} 근거: {diagrams.basis_text(dg)}." + (f" 관련 요건: {reqs}." if reqs else ""), ""]
+
+    def figures(self, page, kind, key=None):
+        import diagrams
+        out = []
+        for dg in diagrams.placed(self.d, kind, key):
+            out += self.figure(page, dg)
+        return out
+
     def src(self, page, sid):
         return f"[{sid}]({self.rel(page, SOURCES)}#src-{self.b.slug(sid)})"
 
@@ -245,7 +259,8 @@ class Guide:
         L.append("")
         rv = b.ranking_view(d)
         ko = next(c for c in d.poc["cases"] if c["id"] == "KO")
-        L += [b.anchor("ranking-method"), f"## {rv['title']}", "", rv["definition"], "", rv["candidates"], "",
+        L += [b.anchor("ranking-method"), f"## {rv['title']}", "", rv["definition"], "", rv["candidates"], ""] + self.figures(page, "ranking")
+        L += [
               "| 질의 유형 | 질의 | 정답 청크 | 헷갈리기 쉬운 문서 |", "|---|---|---|---|"]
         L += [f"| {b.cell(r['type'])} | {b.cell(r['query'])} | " + "<br>".join(b.cell(x) for x in r["answer"]) + " | "
               + "<br>".join(b.cell(x) for x in r["confusable"]) + " |" for r in rv["rows"]]
@@ -254,7 +269,8 @@ class Guide:
         for tp in d.topics:
             L += [b.anchor(f"r-{tp['id']}"), f"## {tp['title']}", "", f"**{tp['question']}**", "", f"**결론** {tp['conclusion']}", ""]
             L += [f"- {x}" for x in tp["details"]] + [""]
-            L += [f"**조건** {tp['conditions']}", "", f"**고객 환경에서 확인할 점** {tp['check']}", "",
+            L += [f"**조건** {tp['conditions']}", "", f"**고객 환경에서 확인할 점** {tp['check']}", ""] + self.figures(page, "topic", tp["id"])
+            L += [
                   "관련 요건: " + ", ".join(self.req(page, r, title=True) for r in tp["requirements"]), ""]
             if tp.get("figure"):
                 L += [f"그림과 표는 [site/index.html]({self.rel(page, 'site/index.html')}#{tp['figure']})에 있습니다.", ""]
@@ -274,6 +290,7 @@ class Guide:
             L.append(f"| [{r['id']}](#{b.slug(r['id'])}) | {b.cell(r['title'])} | {self.stage_short(r['id'])} | "
                      + " | ".join(self.status(page, r["id"], s["id"], self.eff(r["id"])[s["id"]], short=True) for s in self.core) + " |")
         L.append("")
+        L += self.figures(page, "category", cat["id"])
         for r in reqs:
             e_ = self.eff(r["id"])
             L += [b.anchor(b.slug(r["id"])), f"## {r['id']} · {r['title']}", "", f"**{r['question']}**", "", f"결정 단계: {self.stage_of(page, r['id'])}", ""]

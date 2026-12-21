@@ -13,6 +13,10 @@
 | [SYNC-03](#sync-03) | 청크 수 감소·원본 삭제 시 구버전 청크 잔존 0건 | G4 | ◐ · [문서+실측](../results.md#r-sync) | ✅<sup>†</sup> · [문서+실측](../results.md#r-sync) | ✅<sup>†</sup> · [문서+실측](../results.md#r-sync) |
 | [SYNC-04](#sync-04) | 메타데이터만 자주 부분 갱신하면서 벡터 비저장(stored:false)으로 디스크 절감 | G4 | 🔧 · [문서+실측](../results.md#r-sync) | 🔧 · [실측](../results.md#r-sync) | 🔧 · [실측](../results.md#r-sync) |
 
+![원본 DB의 변경이 검색 결과에 보이는 시점](../figures/sync.svg)
+
+*그림. 원본 DB의 변경이 검색 결과에 보이는 시점* — AI Search는 원본 DB와 별도인 검색 사본이라 인덱서나 앱 푸시가 반영해야 검색됩니다. PG Flexible과 HorizonDB는 원문, 청크, 권한, 벡터를 한 트랜잭션으로 커밋하면 쓰기 노드에서 바로 검색됩니다. 읽기 복제본이나 읽기 노드에서 조회하면 권한 회수나 삭제 직후 잠시 이전 상태가 보일 수 있습니다. 근거: 공식 문서, Azure 실측. 관련 요건: [SYNC-01](04-freshness-sync.md#sync-01), [SYNC-02](04-freshness-sync.md#sync-02), [SYNC-03](04-freshness-sync.md#sync-03).
+
 <a id="sync-01"></a>
 ## SYNC-01 · 원본 커밋을 즉시 검색 결과에 반영
 

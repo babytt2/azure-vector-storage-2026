@@ -15,6 +15,14 @@
 | [ALG-05](#alg-05) | 조건에 맞는 문서가 0.1~1%인 필터에서 k건 확보 | G8 | ✅ · [문서+실측](../results.md#r-filter) | ✅ · [문서+실측](../results.md#r-filter) | ◐ · [문서+실측](../results.md#r-filter) |
 | [ALG-06](#alg-06) | 조인·RLS 권한 조건을 벡터 탐색 중에 처리 | G8 | 🔧<sup>†</sup> · 문서 | ◐ · [문서+실측](../results.md#r-rls) | ◐ · [문서+실측](../results.md#r-rls) |
 
+![권한 필터와 벡터 탐색의 순서](../figures/filter.svg)
+
+*그림. 권한 필터와 벡터 탐색의 순서* — 조건에 맞는 문서가 적을 때 결과 수는 필터를 벡터 탐색 앞에 두는지, 뒤에 두는지, 모자라면 더 탐색하는지에 따라 달라집니다. 근거: 공식 문서, Azure 실측. 관련 요건: [ALG-05](06-vector-algorithms-filters.md#alg-05), [ALG-06](06-vector-algorithms-filters.md#alg-06), [SEC-04](03-access-control-security.md#sec-04).
+
+![벡터 인덱스가 후보를 찾는 방식](../figures/index.svg)
+
+*그림. 벡터 인덱스가 후보를 찾는 방식* — 정확 검색은 모든 벡터와 거리를 비교하고, 근사 인덱스는 일부만 탐색해 후보를 찾습니다. 서비스마다 쓸 수 있는 인덱스가 다릅니다. 근거: 공식 문서. 관련 요건: [ALG-01](06-vector-algorithms-filters.md#alg-01), [ALG-02](06-vector-algorithms-filters.md#alg-02), [ALG-03](06-vector-algorithms-filters.md#alg-03), [ALG-04](06-vector-algorithms-filters.md#alg-04).
+
 <a id="alg-01"></a>
 ## ALG-01 · 정확 검색(전수, exact kNN)
 
@@ -99,7 +107,8 @@
   > “Hierarchical Navigable Small World (HNSW), which performs an Approximate Nearest Neighbor (ANN) search.”
 - **PG Flexible** · 공식 문서 · [P1](../sources.md#src-p1) (2026-11-20) vector 0.8.7 확장을 제공합니다.
   > “vector is a vector data type and ivfflat and hnsw access methods. 0.8.7”
-- **PG Flexible** · 공식 문서 · [P9](../sources.md#src-p9) (2026-12-17) pgvector IVFFlat은 lists와 probes로 조정하며, 데이터를 넣은 뒤에 만들라고 안내합니다.
+- **PG Flexible** · 공식 문서 · [P9](../sources.md#src-p9) (2026-12-17) pgvector IVFFlat은 벡터를 lists개 목록으로 나누고 질의 벡터에 가까운 일부 목록만 탐색합니다. lists와 probes로 조정하며, 데이터를 넣은 뒤에 만들라고 안내합니다.
+  > “An IVFFlat index divides vectors into lists, and then searches a subset of those lists that are closest to the query vector.”
   > “1. Create the index *after* the table has some data”
   > “Choose an appropriate number of lists - a good place to start is `rows / 1000` for up to 1M rows and `sqrt(rows)` for over 1M rows”
   > “Specify the number of probes (1 by default)”

@@ -71,7 +71,7 @@ requirements:
         quotes:
         - The ai.search() function in the azure_ai extension provides one SQL interface for vector, full-text, and hybrid search over a PostgreSQL table.
 - id: HYB-01
-  title: 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색
+  title: 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색
   question: 키워드 순위를 BM25로 매겨야 하나요? 그렇다면 BM25 키워드 검색과 벡터 검색을 한 저장소에서 결합할 수 있나요?
   stage: gate
   note: BM25는 흔한 단어의 가중치를 낮추고(IDF), 같은 단어가 반복돼도 점수가 끝없이 오르지 않게 하며(단어 빈도 포화), 문서 길이를 보정하는 키워드 순위 방식입니다. 기존 검색 엔진과 같은 순위 방식이 조건일 때 고릅니다. BM25가 아니어도 되는 하이브리드는 HYB-05에 있습니다.
@@ -114,7 +114,7 @@ requirements:
         - Azure AI Search helped us provide both vector and hybrid search, which significantly improved the usability of the service and provided the right context for searches.
     postgresql-flexible:
       status: not-supported
-      how: BM25 확장(pg_textsearch)은 공식 확장 목록에 없고, 실제 서버(PG17, PG18)의 `azure.extensions` 허용 값 78개에도 없어 만들 수 없었습니다. Microsoft 문서에 Flexible Server의 BM25 지원 여부를 직접 밝힌 문장은 없고, Ignite 2026 발표의 주요 확장 목록에도 없었습니다. BM25가 아닌 키워드 순위로 하는 하이브리드는 HYB-05에 있습니다.
+      how: 키워드와 벡터 하이브리드는 HYB-05 방식으로 되지만, 키워드 순위를 BM25로 매기는 확장(pg_textsearch)은 만들 수 없습니다. 이 확장은 공식 확장 목록에 없고, 실제 서버(PG17, PG18)의 `azure.extensions` 허용 값 78개에도 없었습니다. Microsoft 문서에 Flexible Server의 BM25 지원 여부를 직접 밝힌 문장은 없고, Ignite 2026 발표의 주요 확장 목록에도 없었습니다.
       constraints:
       - ts_rank와 pg_trgm 유사도는 BM25가 아니므로 이 요건의 대안으로 보지 않습니다. 키워드 순위가 BM25가 아니어도 되면 HYB-05를 봅니다.
       evidence:

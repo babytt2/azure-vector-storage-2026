@@ -27,6 +27,10 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 
 후보는 가상 사규 청크 12개 중 요청자 권한으로 볼 수 있는 9개입니다. 다른 회사 문서, 인사팀 전용 문서, 이전 버전 문서는 권한 필터로 뺐습니다. 모든 방식에 같은 권한 필터를 걸고 결과는 상위 5건을 받았습니다.
 
+![측정에서 정답 순위를 매긴 방법](figures/measure.svg)
+
+*그림. 측정에서 정답 순위를 매긴 방법* — 가상 사규 청크에 권한 필터를 걸어 후보를 줄이고, 질의마다 방법별 상위 5건에서 미리 정해 둔 정답 청크가 몇 번째인지 비교했습니다. 근거: 이 가이드의 측정 설정, Azure 실측. 관련 요건: [KO-01](categories/01-korean-search.md#ko-01), [HYB-05](categories/05-hybrid-ranking.md#hyb-05), [HYB-03](categories/05-hybrid-ranking.md#hyb-03).
+
 | 질의 유형 | 질의 | 정답 청크 | 헷갈리기 쉬운 문서 |
 |---|---|---|---|
 | 기준어 | 퇴직연금 중도인출 신청서 | 퇴직연금 중도인출 신청서는 복지센터에 제출합니다. | 퇴직연금 일시금 수령 신청서는 퇴직지원실에 제출합니다.<br>주택대출 중도상환 신청서는 금융지원실에 제출합니다. |
@@ -82,7 +86,11 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 
 **고객 환경에서 확인할 점** 고객 질의 중 키워드가 겹치는 다른 의도의 질의를 모아 재정렬 전후 순위를 비교하고, 재정렬 전 후보에 정답이 들어 있는지도 잽니다.
 
-관련 요건: [HYB-05 같은 저장소 안에서 키워드와 벡터 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-05), [HYB-03 관리형 재정렬(reranker)로 상위 결과 순위 개선](categories/05-hybrid-ranking.md#hyb-03), [HYB-01 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-01)
+![하이브리드 검색에서 두 순위를 합치는 방식](figures/hybrid.svg)
+
+*그림. 하이브리드 검색에서 두 순위를 합치는 방식* — 질의는 키워드 경로와 벡터 경로로 나뉘고, 두 순위 목록을 RRF로 합친 뒤 필요하면 재정렬합니다. HYB-05는 두 경로를 한 저장소에서 합칠 수 있는지를, HYB-01은 키워드 순위를 BM25로 매기는지를 봅니다. 근거: 공식 문서, Azure 실측, 이 가이드의 측정 설정. 관련 요건: [HYB-05](categories/05-hybrid-ranking.md#hyb-05), [HYB-01](categories/05-hybrid-ranking.md#hyb-01), [HYB-03](categories/05-hybrid-ranking.md#hyb-03), [KO-01](categories/01-korean-search.md#ko-01).
+
+관련 요건: [HYB-05 같은 저장소 안에서 키워드와 벡터 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-05), [HYB-03 관리형 재정렬(reranker)로 상위 결과 순위 개선](categories/05-hybrid-ranking.md#hyb-03), [HYB-01 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-01)
 
 <a id="r-synonym"></a>
 ## 사내 동의어
@@ -134,6 +142,10 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 **조건** 64차원 합성 벡터 2만 건과 질의 20개, 상위 10건 요청입니다. AI Search는 S1과 HNSW 기본값에서 같은 질의를 7번 보냈습니다.
 
 **고객 환경에서 확인할 점** 고객의 실제 권한 분포에서 조건에 맞는 문서 비율을 재고, 요청 건수를 채웠는지와 정확 검색 결과와 겹친 비율을 따로 측정합니다. 결과가 모자라면 정확 검색으로 다시 묻게 합니다.
+
+![권한 필터와 벡터 탐색의 순서](figures/filter.svg)
+
+*그림. 권한 필터와 벡터 탐색의 순서* — 조건에 맞는 문서가 적을 때 결과 수는 필터를 벡터 탐색 앞에 두는지, 뒤에 두는지, 모자라면 더 탐색하는지에 따라 달라집니다. 근거: 공식 문서, Azure 실측. 관련 요건: [ALG-05](categories/06-vector-algorithms-filters.md#alg-05), [ALG-06](categories/06-vector-algorithms-filters.md#alg-06), [SEC-04](categories/03-access-control-security.md#sec-04).
 
 관련 요건: [SEC-04 앱 보안 필터(그룹 문자열 필터)로 권한 제한](categories/03-access-control-security.md#sec-04), [ALG-05 조건에 맞는 문서가 0.1~1%인 필터에서 k건 확보](categories/06-vector-algorithms-filters.md#alg-05), [ALG-01 정확 검색(전수, exact kNN)](categories/06-vector-algorithms-filters.md#alg-01), [ALG-02 HNSW 인덱스 지정](categories/06-vector-algorithms-filters.md#alg-02)
 
@@ -193,6 +205,10 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 
 **고객 환경에서 확인할 점** 권한 회수 직후의 노출을 허용하지 않는다면 결과를 반환하기 전에 원장에서 최신 권한을 확인하고, 부하 상태의 반영 지연을 따로 잽니다.
 
+![원본 DB의 변경이 검색 결과에 보이는 시점](figures/sync.svg)
+
+*그림. 원본 DB의 변경이 검색 결과에 보이는 시점* — AI Search는 원본 DB와 별도인 검색 사본이라 인덱서나 앱 푸시가 반영해야 검색됩니다. PG Flexible과 HorizonDB는 원문, 청크, 권한, 벡터를 한 트랜잭션으로 커밋하면 쓰기 노드에서 바로 검색됩니다. 읽기 복제본이나 읽기 노드에서 조회하면 권한 회수나 삭제 직후 잠시 이전 상태가 보일 수 있습니다. 근거: 공식 문서, Azure 실측. 관련 요건: [SYNC-01](categories/04-freshness-sync.md#sync-01), [SYNC-02](categories/04-freshness-sync.md#sync-02), [SYNC-03](categories/04-freshness-sync.md#sync-03).
+
 관련 요건: [SYNC-01 원본 커밋을 즉시 검색 결과에 반영](categories/04-freshness-sync.md#sync-01), [SYNC-02 검색 사본 갱신 전에도 권한 회수 즉시 적용](categories/04-freshness-sync.md#sync-02), [SYNC-03 청크 수 감소·원본 삭제 시 구버전 청크 잔존 0건](categories/04-freshness-sync.md#sync-03), [SYNC-04 메타데이터만 자주 부분 갱신하면서 벡터 비저장(stored:false)으로 디스크 절감](categories/04-freshness-sync.md#sync-04), [OPS-04 읽기 확장(읽기 노드·복제본 추가)](categories/11-operations-dr.md#ops-04)
 
 <a id="r-layout"></a>
@@ -210,6 +226,10 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 **조건** 1쪽짜리 합성 PDF 2개(5행×5열 표, 32행×5열 표), prebuilt-layout, AI Search S1 인덱서입니다.
 
 **고객 환경에서 확인할 점** 고객 문서의 여러 쪽에 걸친 표와 스캔 문서로 같은 비교를 하고, 표를 나눌 때 청크마다 머리글을 다시 붙이는 처리를 시험합니다.
+
+![문서 수집에서 검색까지의 처리 경로와 처리 위치](figures/pipeline.svg)
+
+*그림. 문서 수집에서 검색까지의 처리 경로와 처리 위치* — AI Search는 인덱서와 스킬셋이 레이아웃 추출, 청킹, 임베딩을 처리합니다. PG Flexible과 HorizonDB는 앱이 추출한 뒤 청크와 임베딩을 만들어 적재합니다. 각 단계의 표시는 그 단계를 Korea Central에서 처리하는 요건의 판정입니다. 근거: 공식 문서, Azure 실측. 관련 요건: [REG-03](categories/09-data-residency-region.md#reg-03), [REG-01](categories/09-data-residency-region.md#reg-01), [REG-04](categories/09-data-residency-region.md#reg-04), [REG-02](categories/09-data-residency-region.md#reg-02), [CHK-01](categories/08-chunking.md#chk-01), [CHK-04](categories/08-chunking.md#chk-04).
 
 관련 요건: [CHK-04 표·레이아웃을 보존하는 청킹](categories/08-chunking.md#chk-04), [CHK-03 장문 문서(수백만 자) 전체를 인덱서로 청킹·임베딩](categories/08-chunking.md#chk-03)
 
@@ -286,7 +306,7 @@ Azure에서 측정한 주제마다 최종 결과를 하나씩 정리했습니다
 
 **고객 환경에서 확인할 점** 처리 위치는 호출 성공으로 증명할 수 없으므로 배포 유형 문서로 판단하고, 고객 구독에서 모델 배포 가능 여부와 확장 허용 값을 먼저 확인합니다.
 
-관련 요건: [REG-01 임베딩 생성을 Korea Central 리전 배포로 제한](categories/09-data-residency-region.md#reg-01), [REG-04 서비스 자체를 Korea Central에 배포](categories/09-data-residency-region.md#reg-04), [HYB-01 같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-01), [DB-04 기존 PostgreSQL + pgvector SQL 유지](categories/12-existing-db-path.md#db-04)
+관련 요건: [REG-01 임베딩 생성을 Korea Central 리전 배포로 제한](categories/09-data-residency-region.md#reg-01), [REG-04 서비스 자체를 Korea Central에 배포](categories/09-data-residency-region.md#reg-04), [HYB-01 같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색](categories/05-hybrid-ranking.md#hyb-01), [DB-04 기존 PostgreSQL + pgvector SQL 유지](categories/12-existing-db-path.md#db-04)
 
 
 ---

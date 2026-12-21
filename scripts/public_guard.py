@@ -40,7 +40,7 @@ ALLOW = [
 ]
 
 SKIP_DIRS = {".git", ".cache", "__pycache__", ".venv", "node_modules"}
-TEXT_SUFFIX = {".md", ".py", ".yaml", ".yml", ".json", ".html", ".txt", ".css", ".js", ".gitignore", ".gitattributes", ""}
+TEXT_SUFFIX = {".md", ".py", ".yaml", ".yml", ".json", ".html", ".svg", ".txt", ".css", ".js", ".gitignore", ".gitattributes", ""}
 GUARD_MARK = "guard-list"
 
 

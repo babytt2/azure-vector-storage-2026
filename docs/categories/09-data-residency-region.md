@@ -13,6 +13,10 @@
 | [REG-03](#reg-03) | 문서 레이아웃 추출을 Korea Central에서 처리 | G2 | ✅<sup>†</sup> · 문서 | 🔧 · 문서 | 🔧 · 문서 |
 | [REG-04](#reg-04) | 서비스 자체를 Korea Central에 배포 | G2 | ✅ · [문서+실측](../results.md#r-setup) | ✅ · [문서+실측](../results.md#r-setup) | ✅ · [문서+실측](../results.md#r-setup) |
 
+![문서 수집에서 검색까지의 처리 경로와 처리 위치](../figures/pipeline.svg)
+
+*그림. 문서 수집에서 검색까지의 처리 경로와 처리 위치* — AI Search는 인덱서와 스킬셋이 레이아웃 추출, 청킹, 임베딩을 처리합니다. PG Flexible과 HorizonDB는 앱이 추출한 뒤 청크와 임베딩을 만들어 적재합니다. 각 단계의 표시는 그 단계를 Korea Central에서 처리하는 요건의 판정입니다. 근거: 공식 문서, Azure 실측. 관련 요건: [REG-03](09-data-residency-region.md#reg-03), [REG-01](09-data-residency-region.md#reg-01), [REG-04](09-data-residency-region.md#reg-04), [REG-02](09-data-residency-region.md#reg-02), [CHK-01](08-chunking.md#chk-01), [CHK-04](08-chunking.md#chk-04).
+
 <a id="reg-01"></a>
 ## REG-01 · 임베딩 생성을 Korea Central 리전 배포로 제한
 
@@ -25,7 +29,7 @@
 | 서비스 | 판정 | 확인 방법 | 적용 방법 | 제약 |
 |---|---|---|---|---|
 | AI Search | ◐ 부분 지원 | 문서 | 통합 벡터화에 Korea Central의 Standard(Regional) text-embedding-3-large 배포를 연결합니다. | Korea Central에서 Standard로 배포할 수 있는 OpenAI 임베딩 모델은 text-embedding-3-large뿐입니다. text-embedding-3-small과 ada-002는 DataZoneStandard와 GlobalStandard로만 제공됩니다.<br>Standard 배포의 처리 위치는 문서마다 서술이 다릅니다. 리전 표는 배포 리전에서 처리한다고 쓰고, 배포 유형 문서는 같은 geography 안의 다른 리전에서도 처리될 수 있다고 씁니다.<br>GlobalStandard는 모든 Azure 리전에서, DataZoneStandard는 APAC 데이터 존 안에서 처리될 수 있습니다. 저장 데이터는 지정한 geography에 남습니다.<br>시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다. |
-| PG Flexible | ◐ 부분 지원 | 문서 | azure_openai 확장으로 Korea Central의 Standard text-embedding-3-large 배포를 호출합니다. | 모델 배포 유형의 제약은 AI Search와 같습니다.<br>시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다. |
+| PG Flexible | ◐ 부분 지원 | 문서 | `azure_openai.create_embeddings` 함수로 Korea Central의 Standard text-embedding-3-large 배포를 호출합니다. | 모델 배포 유형의 제약은 AI Search와 같습니다.<br>시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다. |
 | HorizonDB | 🔧 대체 구성 | 문서 | 기본 임베딩 모델인 text-embedding-3-small을 BYOM 등으로 text-embedding-3-large Standard 배포로 바꿉니다. | text-embedding-3-small은 Korea Central에서 Standard 배포를 제공하지 않습니다.<br>모델 배포 유형 문서는 Standard와 Regional Provisioned를 지정한 geography 안에서 처리하며 같은 geography의 리전 사이에서 처리될 수 있다고 쓰고, 모델 리전 표 문서는 배포 리전에서 처리한다고 씁니다. 두 문서의 표현이 다르므로 한 리전 처리가 계약 조건이면 제품팀에 확인합니다. |
 
 <details><summary>근거 원문</summary>
@@ -38,7 +42,7 @@
   > “Global types: May be processed in any Azure region”
   > “Data Zone types: The service processes data only within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC)).”
   > “Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography”
-- **PG Flexible** · 공식 문서 · [CH-6](../sources.md#src-ch-6) (2026-01-20) azure_openai 확장은 지정한 Azure OpenAI 배포를 호출합니다.
+- **PG Flexible** · 공식 문서 · [CH-6](../sources.md#src-ch-6) (2026-01-20) `azure_openai.create_embeddings`는 지정한 Azure OpenAI 배포를 호출합니다.
   > “text name of the deployment in Azure OpenAI studio that contains the model.”
   > “Invokes the Azure OpenAI API to create embeddings using the provided deployment over the given input.”
 - **PG Flexible** · 공식 문서 · [M1](../sources.md#src-m1) (2026-10-19) Korea Central의 Standard 임베딩 배포는 text-embedding-3-large만 가능합니다.

@@ -986,7 +986,7 @@
     {
       "id": "HYB-01",
       "category": "hybrid-ranking",
-      "title": "같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색",
+      "title": "같은 저장소 안에서 BM25로 키워드 순위를 매기는 하이브리드 검색",
       "question": "키워드 순위를 BM25로 매겨야 하나요? 그렇다면 BM25 키워드 검색과 벡터 검색을 한 저장소에서 결합할 수 있나요?",
       "stage": "gate",
       "gate": "G7",
@@ -1415,7 +1415,7 @@
           "preview": false,
           "interpretation": false,
           "verification": "문서",
-          "quotes": 4,
+          "quotes": 5,
           "sources": [
             "P1",
             "P9"

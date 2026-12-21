@@ -14,6 +14,10 @@
 | [SEC-04](#sec-04) | 앱 보안 필터(그룹 문자열 필터)로 권한 제한 | G3 | ✅ · [문서+실측](../results.md#r-filter) | ✅ · [문서+실측](../results.md#r-filter) | ✅ · [문서+실측](../results.md#r-filter) |
 | [SEC-05](#sec-05) | 기밀 컴퓨팅(Confidential Compute) 필수 | G3 | ◐ · 문서 | ◐ · 문서 | ⏳ · 문서 |
 
+![권한 필터와 벡터 탐색의 순서](../figures/filter.svg)
+
+*그림. 권한 필터와 벡터 탐색의 순서* — 조건에 맞는 문서가 적을 때 결과 수는 필터를 벡터 탐색 앞에 두는지, 뒤에 두는지, 모자라면 더 탐색하는지에 따라 달라집니다. 근거: 공식 문서, Azure 실측. 관련 요건: [ALG-05](06-vector-algorithms-filters.md#alg-05), [ALG-06](06-vector-algorithms-filters.md#alg-06), [SEC-04](03-access-control-security.md#sec-04).
+
 <a id="sec-01"></a>
 ## SEC-01 · 원본(SharePoint·ADLS·Blob) 문서 권한을 검색 결과에 상속
 

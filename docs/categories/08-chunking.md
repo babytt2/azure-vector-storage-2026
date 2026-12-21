@@ -13,6 +13,10 @@
 | [CHK-03](#chk-03) | 장문 문서(수백만 자) 전체를 인덱서로 청킹·임베딩 | G10 | ◐ · 문서 | 🔧<sup>†</sup> · 문서 | ◐<sup>P</sup> · 문서 |
 | [CHK-04](#chk-04) | 표·레이아웃을 보존하는 청킹 | G10 | ◐ · [문서+실측](../results.md#r-layout) | 🔧 · [실측](../results.md#r-layout) | 🔧 · [실측](../results.md#r-layout) |
 
+![문서 수집에서 검색까지의 처리 경로와 처리 위치](../figures/pipeline.svg)
+
+*그림. 문서 수집에서 검색까지의 처리 경로와 처리 위치* — AI Search는 인덱서와 스킬셋이 레이아웃 추출, 청킹, 임베딩을 처리합니다. PG Flexible과 HorizonDB는 앱이 추출한 뒤 청크와 임베딩을 만들어 적재합니다. 각 단계의 표시는 그 단계를 Korea Central에서 처리하는 요건의 판정입니다. 근거: 공식 문서, Azure 실측. 관련 요건: [REG-03](09-data-residency-region.md#reg-03), [REG-01](09-data-residency-region.md#reg-01), [REG-04](09-data-residency-region.md#reg-04), [REG-02](09-data-residency-region.md#reg-02), [CHK-01](08-chunking.md#chk-01), [CHK-04](08-chunking.md#chk-04).
+
 <a id="chk-01"></a>
 ## CHK-01 · 관리형 청킹(문장 경계·토큰 길이·overlap)
 

@@ -216,6 +216,11 @@ class Site:
                 "word": WORD, "result": self.b.SELECT_RESULT}
         return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
+    def gate_ns(self, g: dict) -> str:
+        """문서의 2단계 흐름도와 같은 정보: 관문별 미지원 요건 수."""
+        ko = [f"{s['short']} {n}" for s in self.core if (n := sum(1 for r in g["requirements"] if self.st["eff"][r][s["id"]]["status"] == "not-supported"))]
+        return "미지원 요건 수: " + ", ".join(ko) if ko else "미지원 요건 없음"
+
     def gates(self) -> str:
         parts = ['<p>관문마다 고객에게 <strong>꼭 필요한 요건만</strong> 체크합니다. 고른 요건 중 하나라도 미지원이면 그 서비스는 탈락합니다. 미확인이나 추가 확인 필요가 있으면 확인될 때까지 보류합니다. '
                  '부분 지원이나 대체 구성이 있으면 그 조건을 받아들일 때만 조건부로 남습니다. 요건 ID를 누르면 적용 방법, 제약, 근거를 볼 수 있습니다.</p>', self.legend()]
@@ -229,6 +234,7 @@ class Site:
                            + "".join(f"<td>{self.cell_badge(r, s['id'])}</td>" for s in self.core) + "</tr>" for r in g["requirements"])
             parts.append(f'<h3 id="gate-{sid_slug(g["id"])}">{esc(g["id"])} {esc(g["title"])}</h3><p class="q">{inline(g["question"])}</p>'
                          + (f'<p class="muted">고르는 법: {inline(g["hint"])}</p>' if g.get("hint") else "")
+                         + f'<p class="muted">{esc(self.gate_ns(g))}</p>'
                          + f'<div class="tw"><table class="t gate"><thead><tr><th scope="col"><span class="vh">필수</span>필수</th><th scope="col">ID</th><th scope="col">요건</th>{self.svc_head()}</tr></thead><tbody>{rows}</tbody></table></div>')
         rt = self.d.tree["routing"]
         out = {o["id"]: o for o in rt["outcomes"]}
@@ -280,6 +286,19 @@ class Site:
         return (f'<div class="answer"><span class="tag">결론</span><p>{inline(tp["conclusion"])}</p></div>'
                 f'<p class="muted"><a href="#r-{tid}">결과 설명으로 돌아가기</a></p>')
 
+    def figures(self, kind: str, key: str | None = None) -> str:
+        """개념도(인라인 SVG)와 캡션. 문서의 docs/figures/*.svg 와 같은 정의에서 만듭니다."""
+        import diagrams
+        out = []
+        for dg in diagrams.placed(self.d, kind, key):
+            if kind == "topic" and any(p.startswith("figure:") for p in dg["places"]):
+                continue  # 측정 그림 화면에 이미 넣었으므로 같은 화면에 두 번 넣지 않습니다
+            pid = f"dg-{dg['id']}-{sid_slug(kind + '-' + (key or ''))}"
+            sv = diagrams.svg(dg, self.d, self.b, pid, inline=True)
+            out.append(f'<figure class="dgf" id="{pid}"><div class="fig">{sv}</div><figcaption><strong>{esc(dg["title"])}</strong> {inline(dg["summary"])} '
+                       f'근거: {esc(diagrams.basis_text(dg))}.' + (" 관련 요건: " + ", ".join(f'<a href="#req-{sid_slug(x)}">{esc(x)}</a>' for x in dg["requirements"]) + "." if dg["requirements"] else "") + "</figcaption></figure>")
+        return "".join(out)
+
     def rank_note(self) -> str:
         t = inline(self.b.RANKING_NOTE.format(title=self.d.ranking["title"], href="#ranking-method"))
         return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
@@ -294,7 +313,7 @@ class Site:
         ko = next(c for c in d.poc["cases"] if c["id"] == "KO")
         qrows = "".join(f'<tr><td>{inline(r["type"])}</td><td>{inline(r["query"])}</td><td>{"<br>".join(inline(x) for x in r["answer"])}</td><td>{"<br>".join(inline(x) for x in r["confusable"])}</td></tr>' for r in rv["rows"])
         parts.append(f'<article class="topic" id="ranking-method"><h3><a class="hl" href="#ranking-method">{esc(rv["title"])}</a></h3>'
-                     f'<div class="answer"><span class="tag">정의</span><p>{inline(rv["definition"])}</p></div><p>{inline(rv["candidates"])}</p>'
+                     f'<div class="answer"><span class="tag">정의</span><p>{inline(rv["definition"])}</p></div><p>{inline(rv["candidates"])}</p>{self.figures("ranking")}'
                      f'<div class="tw"><table class="t"><caption>질의별 정답 청크와 헷갈리기 쉬운 문서</caption><thead><tr><th scope="col">질의 유형</th><th scope="col">질의</th><th scope="col">정답 청크</th><th scope="col">헷갈리기 쉬운 문서</th></tr></thead><tbody>{qrows}</tbody></table></div>'
                      f'<p>방식별 순위 기준은 다음과 같습니다.</p><ul>{"".join(f"<li><strong>{esc(m['name'])}</strong> {inline(m['text'])}</li>" for m in rv["methods"])}</ul>'
                      f'<p><span class="tag lim">한계</span> {inline(rv["limit"])} 고객 데이터로 확인할 항목은 <a href="#poc-{self.b.slug(ko["id"])}">{esc(ko["title"])}</a>에 있습니다.</p></article>')
@@ -304,7 +323,7 @@ class Site:
                          f'<div class="answer"><span class="tag">결론</span><p>{inline(tp["conclusion"])}</p>{fig}</div>'
                          f'<ul>{"".join(f"<li>{inline(x)}</li>" for x in tp["details"])}</ul>'
                          f'<p><span class="tag lim">조건</span> {inline(tp["conditions"])}</p><p><span class="tag adv">고객 환경에서 확인할 점</span> {inline(tp["check"])}</p>'
-                         + self.chips("관련 요건", tp["requirements"], self.chip_req) + "</article>")
+                         + self.figures("topic", tp["id"]) + self.chips("관련 요건", tp["requirements"], self.chip_req) + "</article>")
         return self.section("results", "확인 결과", "".join(parts), "확인 결과")
 
     def fig_prefilter(self) -> str:
@@ -402,7 +421,7 @@ class Site:
                 f'<div class="tw"><table class="t num"><caption>검색 방식별 결과({reps}회 반복 합계)</caption><thead><tr><th scope="col">조건에 맞는 문서 비율</th><th scope="col">검색 방식</th><th scope="col">요청</th><th scope="col">HTTP 200</th>'
                 f'<th scope="col">평균 반환</th><th scope="col">최소 반환</th><th scope="col">0건 응답</th><th scope="col">평균 Recall@10</th><th scope="col">최소 Recall@10</th><th scope="col">권한 밖 문서</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                 f'<p class="muted">같은 질의를 {reps}회 보냈을 때 결과 문서가 매번 같았던 질의는 {total_q}개 중 {same}개입니다.</p>'
-                + self.topic_box("filter") + self.chips("관련 요건", self.d.topic_by_id["filter"]["requirements"], self.chip_req))
+                + self.figures("figure", "v-prefilter") + self.topic_box("filter") + self.chips("관련 요건", self.d.topic_by_id["filter"]["requirements"], self.chip_req))
         return self.section("v-prefilter", "조건에 맞는 문서가 적은 필터의 결과 수와 정확도", body, "확인 결과")
 
     def fig_table(self) -> str:
@@ -471,6 +490,7 @@ class Site:
         parts = [f'<p class="lead">{inline(cat["summary"])}</p>']
         parts += [f'<div class="tw"><table class="t gate"><thead><tr><th scope="col">ID</th><th scope="col">요건</th><th scope="col">결정 단계</th>'
                  + self.svc_head() + f"</tr></thead><tbody>{summary_rows}</tbody></table></div>"]
+        parts.append(self.figures("category", cat["id"]))
         parts += [self.requirement(r) for r in reqs]
         parts.append(self.next_link(*nxt))
         return self.section(f"cat-{cat['id']}", cat["title"], "".join(parts), "요건 상세")
@@ -808,6 +828,7 @@ a.chip:hover{border-color:var(--c-acc);color:var(--c-acc)}
 figure{margin:14px 0}.fig{border:1px solid var(--c-line);border-radius:8px;padding:12px;background:#fff;overflow-x:auto}
 figcaption{font-size:13px;color:var(--c-mute);margin-top:6px}
 svg.chart{width:100%;height:auto;display:block;font-family:inherit}
+svg.dg{width:100%;height:auto;display:block;margin:0 auto}.dgf figcaption .chip{margin:0 3px 0 0}
 .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel .pt,.lane .pt{font-weight:700;font-size:14.5px;margin:2px 0 4px}
 .flegend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:10px 0 2px;font-size:13.5px}

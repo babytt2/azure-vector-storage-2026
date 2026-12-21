@@ -1,0 +1,853 @@
+diagrams:
+- id: hybrid
+  title: 하이브리드 검색에서 두 순위를 합치는 방식
+  summary: 질의는 키워드 경로와 벡터 경로로 나뉘고, 두 순위 목록을 RRF로 합친 뒤 필요하면 재정렬합니다. HYB-05는 두 경로를 한 저장소에서 합칠 수 있는지를, HYB-01은 키워드 순위를 BM25로 매기는지를 봅니다.
+  basis:
+  - doc
+  - measured
+  - setting
+  requirements:
+  - HYB-05
+  - HYB-01
+  - HYB-03
+  - KO-01
+  sources:
+  - A3
+  - H5
+  - H11
+  - PG-TSCTL
+  - P9
+  - A4
+  - P7
+  - H6
+  topics:
+  - rerank
+  - korean
+  places:
+  - category:hybrid-ranking
+  - topic:rerank
+  col_widths:
+  - 88
+  - 232
+  - 196
+  - 240
+  - 108
+  groups:
+  - label: '키워드 경로: 순위 방식이 다릅니다'
+    cols:
+    - 1
+    - 1
+    rows:
+    - 0
+    - 2
+  - label: 벡터 경로
+    cols:
+    - 1
+    - 1
+    rows:
+    - 3
+    - 3
+  nodes:
+  - id: q
+    at:
+    - 0
+    - 1.5
+    label: 질의
+    kind: data
+  - id: kw-as
+    at:
+    - 1
+    - 0
+    label: AI Search 키워드 순위
+    sub: BM25
+    judge:
+      req: HYB-01
+      services:
+      - ai-search
+      label: BM25 순위
+    judges:
+    - req: KO-01
+      services:
+      - ai-search
+      label: 한국어 키워드 검색
+  - id: kw-hz
+    at:
+    - 1
+    - 1
+    label: HorizonDB 키워드 순위
+    sub: pg_textsearch 확장의 BM25
+    judge:
+      req: HYB-01
+      services:
+      - horizondb
+      label: BM25 순위
+    judges:
+    - req: KO-01
+      services:
+      - horizondb
+      label: 한국어 키워드 검색
+  - id: kw-pg
+    at:
+    - 1
+    - 2
+    label: PG Flexible 키워드 순위
+    sub: 전문 검색의 ts_rank나 pg_trgm 글자 유사도. BM25가 아닙니다
+    judge:
+      req: HYB-01
+      services:
+      - postgresql-flexible
+      label: BM25 순위
+    judges:
+    - req: KO-01
+      services:
+      - postgresql-flexible
+      label: 한국어 키워드 검색
+  - id: vec
+    at:
+    - 1
+    - 3
+    label: 벡터 순위
+    sub: 질의와 청크 임베딩의 거리. HNSW 같은 근사 인덱스나 정확 검색
+  - id: rrf
+    at:
+    - 2
+    - 1.5
+    label: RRF로 두 순위 합치기
+    sub: 점수가 아니라 순위를 합칩니다
+    judge:
+      req: HYB-05
+      label: 한 저장소 안 결합
+  - id: set
+    at:
+    - 2
+    - 3
+    kind: setting
+    label: 측정 설정
+    sub: PostgreSQL 계열은 SQL에서 경로별 상위 20건을 1/(60+순위)로 합쳤습니다. AI Search는 내장 RRF입니다.
+    cite: ranking
+  - id: rr
+    at:
+    - 3
+    - 1.5
+    label: 재정렬(선택)
+    sub: AI Search는 semantic ranker, PostgreSQL 계열은 rank 함수
+    judge:
+      req: HYB-03
+      label: 관리형 재정렬
+  - id: out
+    at:
+    - 4
+    - 1.5
+    label: 상위 결과
+    sub: 측정에서는 상위 5건을 비교했습니다
+    cite: ranking
+  edges:
+  - - q
+    - kw-as
+  - - q
+    - kw-hz
+  - - q
+    - kw-pg
+  - - q
+    - vec
+  - - kw-as
+    - rrf
+  - - kw-hz
+    - rrf
+  - - kw-pg
+    - rrf
+  - - vec
+    - rrf
+  - - rrf
+    - rr
+  - - rr
+    - out
+  - - rrf
+    - set
+    - link
+- id: sync
+  title: 원본 DB의 변경이 검색 결과에 보이는 시점
+  summary: AI Search는 원본 DB와 별도인 검색 사본이라 인덱서나 앱 푸시가 반영해야 검색됩니다. PG Flexible과 HorizonDB는 원문, 청크, 권한, 벡터를 한 트랜잭션으로 커밋하면 쓰기 노드에서 바로 검색됩니다. 읽기 복제본이나 읽기 노드에서 조회하면 권한 회수나 삭제 직후 잠시 이전 상태가 보일 수 있습니다.
+  basis:
+  - doc
+  - measured
+  requirements:
+  - SYNC-01
+  - SYNC-02
+  - SYNC-03
+  sources:
+  - A6
+  - A7
+  - PG-RLS
+  - P11
+  - H1
+  - H3
+  topics:
+  - sync
+  places:
+  - category:freshness-sync
+  - topic:sync
+  col_widths:
+  - 176
+  - 196
+  - 210
+  - 210
+  groups:
+  - label: '검색 사본: AI Search'
+    cols:
+    - 0
+    - 3
+    rows:
+    - 0
+    - 1
+  - label: 'DB 안에서 검색: PG Flexible, HorizonDB'
+    cols:
+    - 0
+    - 3
+    rows:
+    - 2
+    - 4
+  nodes:
+  - id: db
+    at:
+    - 0
+    - 0
+    label: 업무 DB 커밋
+    kind: data
+  - id: push
+    at:
+    - 1
+    - 0
+    label: 인덱서나 앱 푸시
+    sub: 인덱서 일정은 최소 5분 간격입니다. 더 자주 맞추려면 앱이 푸시합니다
+    cite: req:SYNC-01
+  - id: idx
+    at:
+    - 2
+    - 0
+    label: 검색 인덱스에 반영
+    sub: 푸시 뒤 검색에 보이기까지 중앙값 0.85~0.87초(실측)
+    cite: topic:sync
+  - id: as
+    at:
+    - 3
+    - 0
+    label: AI Search 검색
+    judge:
+      req: SYNC-01
+      services:
+      - ai-search
+      label: 커밋 즉시 반영
+  - id: app
+    at:
+    - 1
+    - 1
+    label: 앱이 버전 비교와 삭제 대상 계산
+    sub: 서비스는 버전을 비교하지 않아 늦게 보낸 구버전이 남았습니다(실측)
+    judge:
+      req: SYNC-03
+      services:
+      - ai-search
+      label: 구버전 청크 정리
+  - id: as2
+    at:
+    - 3
+    - 1
+    label: 권한 회수 직후 조회
+    sub: 후보 ID를 최신 원장에서 다시 인가합니다
+    judge:
+      req: SYNC-02
+      services:
+      - ai-search
+      label: 회수 즉시 적용
+  - id: tx
+    at:
+    - 0
+    - 2.5
+    label: 원문, 청크, 권한, 벡터를 한 트랜잭션으로 커밋
+    kind: data
+    judge:
+      req: SYNC-03
+      services:
+      - postgresql-flexible
+      - horizondb
+      label: 구버전 청크 정리
+  - id: wr
+    at:
+    - 1
+    - 2
+    label: 쓰기 노드에서 조회
+    sub: 커밋 뒤 새 스냅샷에서 바로 검색되고 권한 조건도 바로 적용됩니다
+  - id: wj
+    at:
+    - 2
+    - 2
+    label: 커밋 직후 검색 결과
+    judge:
+      req: SYNC-01
+      services:
+      - postgresql-flexible
+      - horizondb
+      label: 커밋 즉시 반영
+  - id: rd
+    at:
+    - 1
+    - 3.5
+    label: 읽기 복제본이나 읽기 노드에서 조회
+  - id: pgr
+    at:
+    - 2
+    - 3
+    label: PG Flexible 읽기 복제본
+    sub: 부하가 없을 때 커밋 직후 30회 모두 새 값(실측). 비동기 복제라 지연이 없다고 보장하지는 않습니다
+    cite: topic:sync
+  - id: hzr
+    at:
+    - 2
+    - 4
+    label: HorizonDB 읽기 노드
+    sub: 부하가 없을 때 커밋 직후 30회 모두 이전 값, 중앙값 0.14초 뒤 새 값(실측)
+    cite: topic:sync
+  edges:
+  - - db
+    - push
+  - - push
+    - idx
+  - - idx
+    - as
+  - - app
+    - idx
+  - - idx
+    - as2
+  - - tx
+    - wr
+  - - wr
+    - wj
+  - - tx
+    - rd
+  - - rd
+    - pgr
+  - - rd
+    - hzr
+- id: filter
+  title: 권한 필터와 벡터 탐색의 순서
+  summary: 조건에 맞는 문서가 적을 때 결과 수는 필터를 벡터 탐색 앞에 두는지, 뒤에 두는지, 모자라면 더 탐색하는지에 따라 달라집니다.
+  basis:
+  - doc
+  - measured
+  requirements:
+  - ALG-05
+  - ALG-06
+  - SEC-04
+  sources:
+  - A9
+  - P9
+  - P9-SRC
+  - H3
+  topics:
+  - filter
+  places:
+  - category:vector-algorithms-filters
+  - category:access-control-security
+  - topic:filter
+  - figure:v-prefilter
+  col_widths:
+  - 150
+  - 206
+  - 206
+  - 236
+  groups:
+  - label: '검색 전 필터: AI Search preFilter, 정확 검색'
+    cols:
+    - 1
+    - 3
+    rows:
+    - 0
+    - 0
+  - label: '검색 뒤 필터: AI Search postFilter, pgvector 근사 인덱스의 기본 동작'
+    cols:
+    - 1
+    - 3
+    rows:
+    - 1
+    - 1
+  - label: '탐색 중 처리: pgvector 반복 탐색, HorizonDB DiskANN 필터'
+    cols:
+    - 1
+    - 3
+    rows:
+    - 2
+    - 2
+  nodes:
+  - id: q
+    at:
+    - 0
+    - 1
+    label: 권한 조건이 걸린 질의
+    kind: data
+  - id: p1
+    at:
+    - 1
+    - 0
+    label: 조건에 맞는 문서만 남김
+  - id: p2
+    at:
+    - 2
+    - 0
+    label: 남은 문서에서 벡터 탐색
+  - id: p3
+    at:
+    - 3
+    - 0
+    kind: good
+    label: 요청한 k건을 채움
+    sub: AI Search preFilter는 조건에 맞는 문서가 0.1%일 때도 정확한 상위 10건을 반환했습니다(실측)
+    cite: topic:filter
+  - id: q1
+    at:
+    - 1
+    - 1
+    label: 벡터 탐색으로 k건을 먼저 고름
+  - id: q2
+    at:
+    - 2
+    - 1
+    label: 조건에 맞지 않는 결과를 버림
+  - id: q3
+    at:
+    - 3
+    - 1
+    kind: warn
+    label: k건보다 적게 남음
+    sub: 조건에 맞는 문서가 0.1%일 때 AI Search postFilter는 평균 0.2건, 1%일 때 pgvector는 반복 탐색 없이 평균 0.4~0.45건을 반환했습니다(실측)
+    cite: topic:filter
+  - id: r1
+    at:
+    - 1
+    - 2
+    label: 탐색하면서 조건을 검사
+  - id: r2
+    at:
+    - 2
+    - 2
+    label: 모자라면 인덱스를 더 탐색
+  - id: r3
+    at:
+    - 3
+    - 2
+    label: 건수는 대부분 채움
+    sub: pgvector 반복 탐색을 켜면 10건을 채웠지만 정확 검색 결과와 겹치는 비율은 낮아질 수 있습니다. 탐색 상한에 닿으면 적게 나올 수도 있습니다
+    cite: topic:filter
+  edges:
+  - - q
+    - p1
+  - - q
+    - q1
+  - - q
+    - r1
+  - - p1
+    - p2
+  - - p2
+    - p3
+  - - q1
+    - q2
+  - - q2
+    - q3
+  - - r1
+    - r2
+  - - r2
+    - r3
+- id: index
+  title: 벡터 인덱스가 후보를 찾는 방식
+  summary: 정확 검색은 모든 벡터와 거리를 비교하고, 근사 인덱스는 일부만 탐색해 후보를 찾습니다. 서비스마다 쓸 수 있는 인덱스가 다릅니다.
+  basis:
+  - doc
+  requirements:
+  - ALG-01
+  - ALG-02
+  - ALG-03
+  - ALG-04
+  sources:
+  - A11
+  - P9
+  - P2
+  - H3
+  topics: []
+  places:
+  - category:vector-algorithms-filters
+  col_widths:
+  - 112
+  - 430
+  - 112
+  nodes:
+  - id: q
+    at:
+    - 0
+    - 1.5
+    label: 질의 벡터
+    kind: data
+  - id: ex
+    at:
+    - 1
+    - 0
+    label: 정확 검색
+    sub: 모든 벡터와 거리를 비교합니다
+    judge:
+      req: ALG-01
+      label: 사용 가능
+  - id: hn
+    at:
+    - 1
+    - 1
+    label: HNSW
+    sub: 여러 층으로 된 그래프를 따라 가까운 이웃을 찾는 근사 검색입니다
+    judge:
+      req: ALG-02
+      label: 사용 가능
+  - id: iv
+    at:
+    - 1
+    - 2
+    label: IVFFlat
+    sub: 벡터를 lists개 목록으로 나누고 질의 벡터에 가까운 일부 목록만 탐색합니다
+    judge:
+      req: ALG-03
+      label: 사용 가능
+  - id: dk
+    at:
+    - 1
+    - 3
+    label: DiskANN
+    sub: 그래프를 따라 탐색하는 근사 검색입니다. 양자화로 벡터를 압축할 수 있으며, PG Flexible의 양자화(PQ)는 Preview입니다
+    judge:
+      req: ALG-04
+      label: 사용 가능
+  - id: out
+    at:
+    - 2
+    - 1.5
+    label: 후보 k건
+    kind: data
+  edges:
+  - - q
+    - ex
+  - - q
+    - hn
+  - - q
+    - iv
+  - - q
+    - dk
+  - - ex
+    - out
+  - - hn
+    - out
+  - - iv
+    - out
+  - - dk
+    - out
+- id: pipeline
+  title: 문서 수집에서 검색까지의 처리 경로와 처리 위치
+  summary: AI Search는 인덱서와 스킬셋이 레이아웃 추출, 청킹, 임베딩을 처리합니다. PG Flexible과 HorizonDB는 앱이 추출한 뒤 청크와 임베딩을 만들어 적재합니다. 각 단계의 표시는 그 단계를 Korea Central에서 처리하는 요건의 판정입니다.
+  basis:
+  - doc
+  - measured
+  requirements:
+  - REG-03
+  - REG-01
+  - REG-04
+  - REG-02
+  - CHK-01
+  - CHK-04
+  sources:
+  - A-LAYOUT
+  - A-DIPRIV
+  - M1
+  - M2
+  - CH-1
+  - CH-6
+  - P7
+  - H6
+  - A10
+  - N-HZ-01
+  - N-HZ-02
+  topics:
+  - layout
+  - chunk-function
+  places:
+  - category:chunking
+  - category:data-residency-region
+  - topic:layout
+  col_widths:
+  - 340
+  - 340
+  groups:
+  - label: 'AI Search: 인덱서와 스킬셋'
+    cols:
+    - 0
+    - 0
+    rows:
+    - 0
+    - 5
+  - label: 'PG Flexible, HorizonDB: 앱과 DB 함수'
+    cols:
+    - 1
+    - 1
+    rows:
+    - 0
+    - 5
+  nodes:
+  - id: a0
+    at:
+    - 0
+    - 0
+    label: 원본 문서
+    sub: Blob 같은 데이터 원본을 인덱서가 읽습니다
+    kind: data
+  - id: a1
+    at:
+    - 0
+    - 1
+    label: 레이아웃 추출
+    sub: Document Layout 스킬
+    judge:
+      req: REG-03
+      services:
+      - ai-search
+      label: Korea Central 처리
+  - id: a2
+    at:
+    - 0
+    - 2
+    label: 청크 분할
+    sub: 표가 한 청크에 들어가면 머리글이 함께 남았고, 400자로 다시 나누면 첫 청크에만 남았습니다(실측)
+    cite: topic:layout
+  - id: a3
+    at:
+    - 0
+    - 3
+    label: 임베딩
+    sub: 통합 벡터화로 임베딩 모델 배포를 호출합니다
+    judge:
+      req: REG-01
+      services:
+      - ai-search
+      label: Korea Central 처리
+  - id: a4
+    at:
+    - 0
+    - 4
+    label: 검색 인덱스에 저장
+    judge:
+      req: REG-04
+      services:
+      - ai-search
+      label: Korea Central 배포
+  - id: a5
+    at:
+    - 0
+    - 5
+    label: 검색과 재정렬
+    sub: semantic ranker
+    judge:
+      req: REG-02
+      services:
+      - ai-search
+      label: Korea Central 처리
+  - id: b0
+    at:
+    - 1
+    - 0
+    label: 원본 문서
+    sub: 원본 파일은 앱이 읽습니다
+    kind: data
+  - id: b1
+    at:
+    - 1
+    - 1
+    label: 앱이 레이아웃 모델을 호출
+    sub: DB에는 레이아웃 추출 기능이 없습니다
+    judge:
+      req: REG-03
+      services:
+      - postgresql-flexible
+      - horizondb
+      label: Korea Central 처리
+  - id: b2
+    at:
+    - 1
+    - 2
+    label: 앱이나 DB 함수로 청크 분할
+    sub: 표가 한 청크를 넘으면 앱이 청크마다 머리글을 다시 붙여야 합니다
+  - id: b3
+    at:
+    - 1
+    - 3
+    label: 임베딩
+    sub: 앱에서 호출하거나, DB 안에서 azure_openai.create_embeddings(PG Flexible)나 ai.embed(HorizonDB)로 호출합니다
+    judge:
+      req: REG-01
+      services:
+      - postgresql-flexible
+      - horizondb
+      label: Korea Central 처리
+  - id: b4
+    at:
+    - 1
+    - 4
+    label: 테이블에 적재
+    judge:
+      req: REG-04
+      services:
+      - postgresql-flexible
+      - horizondb
+      label: Korea Central 배포
+  - id: b5
+    at:
+    - 1
+    - 5
+    label: SQL 검색과 재정렬
+    sub: rank 함수로 재정렬합니다
+    judge:
+      req: REG-02
+      services:
+      - postgresql-flexible
+      - horizondb
+      label: Korea Central 처리
+  edges:
+  - - a0
+    - a1
+  - - a1
+    - a2
+  - - a2
+    - a3
+  - - a3
+    - a4
+  - - a4
+    - a5
+  - - b0
+    - b1
+  - - b1
+    - b2
+  - - b2
+    - b3
+  - - b3
+    - b4
+  - - b4
+    - b5
+- id: measure
+  title: 측정에서 정답 순위를 매긴 방법
+  summary: 가상 사규 청크에 권한 필터를 걸어 후보를 줄이고, 질의마다 방법별 상위 5건에서 미리 정해 둔 정답 청크가 몇 번째인지 비교했습니다.
+  basis:
+  - setting
+  - measured
+  requirements:
+  - KO-01
+  - HYB-05
+  - HYB-03
+  sources: []
+  topics:
+  - korean
+  - rerank
+  places:
+  - ranking
+  col_widths:
+  - 120
+  - 168
+  - 140
+  - 206
+  - 112
+  - 132
+  nodes:
+  - id: ch
+    at:
+    - 0
+    - 1.5
+    label: 가상 사규 청크 {total}개
+    kind: data
+  - id: pf
+    at:
+    - 1
+    - 1.5
+    label: 권한 필터
+    sub: 다른 회사, 인사팀 전용, 이전 버전 문서 {excluded}개를 뺍니다
+  - id: cand
+    at:
+    - 2
+    - 0.5
+    label: 후보 {visible}개
+    kind: data
+  - id: qs
+    at:
+    - 2
+    - 2.5
+    label: 질의 {queries}개
+    sub: 질의마다 정답 청크가 하나입니다
+    kind: data
+  - id: m1
+    at:
+    - 3
+    - 0
+    label: 벡터
+    sub: 코사인 유사도
+  - id: m2
+    at:
+    - 3
+    - 1
+    label: 키워드
+    sub: BM25, ts_rank, pg_trgm 유사도
+  - id: m3
+    at:
+    - 3
+    - 2
+    label: 하이브리드
+    sub: 두 순위를 RRF로 합침
+  - id: m4
+    at:
+    - 3
+    - 3
+    label: 재정렬
+    sub: AI Search semantic ranker
+  - id: top
+    at:
+    - 4
+    - 1.5
+    label: 방법별 상위 5건
+    cite: ranking
+  - id: cmp
+    at:
+    - 5
+    - 1.5
+    label: 정답 청크의 순위 비교
+    sub: 첫 번째면 '정답 1위'입니다
+    cite: ranking
+  edges:
+  - - ch
+    - pf
+  - - pf
+    - cand
+  - - cand
+    - m1
+  - - cand
+    - m2
+  - - cand
+    - m3
+  - - cand
+    - m4
+  - - qs
+    - m1
+  - - qs
+    - m2
+  - - qs
+    - m3
+  - - qs
+    - m4
+  - - m1
+    - top
+  - - m2
+    - top
+  - - m3
+    - top
+  - - m4
+    - top
+  - - top
+    - cmp

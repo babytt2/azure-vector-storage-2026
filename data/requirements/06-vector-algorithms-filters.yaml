@@ -178,8 +178,9 @@ requirements:
         - vector is a vector data type and ivfflat and hnsw access methods. 0.8.7
       - source: P9
         type: official-doc
-        claim: pgvector IVFFlat은 lists와 probes로 조정하며, 데이터를 넣은 뒤에 만들라고 안내합니다.
+        claim: pgvector IVFFlat은 벡터를 lists개 목록으로 나누고 질의 벡터에 가까운 일부 목록만 탐색합니다. lists와 probes로 조정하며, 데이터를 넣은 뒤에 만들라고 안내합니다.
         quotes:
+        - An IVFFlat index divides vectors into lists, and then searches a subset of those lists that are closest to the query vector.
         - 1. Create the index *after* the table has some data
         - Choose an appropriate number of lists - a good place to start is `rows / 1000` for up to 1M rows and `sqrt(rows)` for over 1M rows
         - Specify the number of probes (1 by default)

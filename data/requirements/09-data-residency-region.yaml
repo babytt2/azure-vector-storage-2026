@@ -40,14 +40,14 @@ requirements:
         - 'Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography'
     postgresql-flexible:
       status: partial
-      how: azure_openai 확장으로 Korea Central의 Standard text-embedding-3-large 배포를 호출합니다.
+      how: '`azure_openai.create_embeddings` 함수로 Korea Central의 Standard text-embedding-3-large 배포를 호출합니다.'
       constraints:
       - 모델 배포 유형의 제약은 AI Search와 같습니다.
       - 시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다.
       evidence:
       - source: CH-6
         type: official-doc
-        claim: azure_openai 확장은 지정한 Azure OpenAI 배포를 호출합니다.
+        claim: '`azure_openai.create_embeddings`는 지정한 Azure OpenAI 배포를 호출합니다.'
         quotes:
         - text name of the deployment in Azure OpenAI studio that contains the model.
         - Invokes the Azure OpenAI API to create embeddings using the provided deployment over the given input.
