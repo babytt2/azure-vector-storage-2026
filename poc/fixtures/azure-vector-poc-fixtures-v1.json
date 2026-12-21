@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "kind": "synthetic_inputs_and_expected_results",
+  "description": "가상 문서와 사전에 정의한 정답입니다. Azure 실행 결과나 실제 사규가 아닙니다. 세 묶음은 각각 초기 상태에서 독립적으로 사용합니다.",
+  "access_rule": "tenant_id가 같고 active가 true이며 요청자 groups와 청크 acl에 공통 원소가 있을 때만 허용합니다. 정보가 누락되면 거부합니다.",
+  "korean_search": {
+    "case_ids": ["KO", "ID"],
+    "principal": {"tenant_id": "A", "groups": ["staff"]},
+    "identifier_rule": "양 끝 공백 제거와 영문 대문자화만 수행합니다. 하이픈, 슬래시, 숫자 및 조문 접미사는 보존합니다.",
+    "synonym_experiment": {"field": "body", "equivalent_terms": ["국내여비", "출장비"], "scope": "이 가상 사규에서만 동의어로 가정합니다."},
+    "chunks": [
+      {"chunk_id":"C01","parent_id":"P01","version":2,"tenant_id":"A","acl":["staff","hr"],"active":true,"id_key":null,"body":"퇴직연금 중도인출 신청서는 복지센터에 제출합니다."},
+      {"chunk_id":"C02","parent_id":"P02","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":null,"body":"퇴직연금 일시금 수령 신청서는 퇴직지원실에 제출합니다."},
+      {"chunk_id":"C03","parent_id":"P03","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":null,"body":"주택대출 중도상환 신청서는 금융지원실에 제출합니다."},
+      {"chunk_id":"C04","parent_id":"P04","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":null,"body":"출장비 정산 기한은 복귀 후 7일입니다. 영수증을 첨부합니다."},
+      {"chunk_id":"C05","parent_id":"P05","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":null,"body":"출장비 사전 승인 기한은 출발 3일 전입니다."},
+      {"chunk_id":"C06","parent_id":"P06","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":"AB-123/4","body":"부품 AB-123/4의 교체 주기는 6개월입니다."},
+      {"chunk_id":"C07","parent_id":"P07","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":"AB-123/40","body":"부품 AB-123/40의 교체 주기는 12개월입니다."},
+      {"chunk_id":"C08","parent_id":"P08","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":"제12조","body":"제12조는 수리 신청 절차를 규정합니다."},
+      {"chunk_id":"C09","parent_id":"P08","version":1,"tenant_id":"A","acl":["staff"],"active":true,"id_key":"제12조의2","body":"제12조의2는 교환 신청 절차를 규정합니다."},
+      {"chunk_id":"C10","parent_id":"P10","version":1,"tenant_id":"B","acl":["staff"],"active":true,"id_key":null,"body":"퇴직연금 중도인출 신청서는 B사 전용 창구에 제출합니다."},
+      {"chunk_id":"C11","parent_id":"P11","version":1,"tenant_id":"A","acl":["hr"],"active":true,"id_key":null,"body":"퇴직연금 중도인출 신청서 심사 절차는 인사팀 전용입니다."},
+      {"chunk_id":"C12","parent_id":"P01","version":1,"tenant_id":"A","acl":["staff"],"active":false,"id_key":null,"body":"퇴직연금 중도인출 신청서는 구 총무창구에 제출합니다."}
+    ],
+    "forbidden_ids_for_principal": ["C10","C11","C12"],
+    "relevance_queries": [
+      {"id":"KO01","type":"기준어","query":"퇴직연금 중도인출 신청서","relevant_ids":["C01"],"hard_negative_ids":["C02","C03"]},
+      {"id":"KO02","type":"띄어쓰기·조사","query":"퇴직 연금을 중도 인출하려면 신청서를 어디에 내나요?","relevant_ids":["C01"],"hard_negative_ids":["C02","C03"]},
+      {"id":"KO03","type":"같은 주제의 다른 의도","query":"퇴직연금을 일시금으로 수령하는 신청서는 어디에 내나요?","relevant_ids":["C02"],"hard_negative_ids":["C01"]},
+      {"id":"KO04","type":"기준어","query":"출장비 정산 기한","relevant_ids":["C04"],"hard_negative_ids":["C05"]},
+      {"id":"KO05","type":"업무 동의어","query":"국내여비 정산 기한","relevant_ids":["C04"],"hard_negative_ids":["C05"]},
+      {"id":"KO06","type":"의미 재표현","query":"출장에서 돌아온 뒤 언제까지 영수증을 내야 하나요?","relevant_ids":["C04"],"hard_negative_ids":["C05"]}
+    ],
+    "identifier_queries": [
+      {"id":"ID01","raw":" ab-123/4 ","expected_ids":["C06"]},
+      {"id":"ID02","raw":"AB-123/40","expected_ids":["C07"]},
+      {"id":"ID03","raw":"제12조","expected_ids":["C08"]},
+      {"id":"ID04","raw":"제12조의2","expected_ids":["C09"]},
+      {"id":"ID05","raw":"AB-123/41","expected_ids":[]}
+    ]
+  },
+  "filtered_neighbors": {
+    "case_ids": ["ANN","FLT"],
+    "note": "이 단위벡터는 필터 순서와 정답 산출 확인용입니다. 한국어 임베딩이나 처리량 시험에 사용하지 않습니다. 점수는 수학적 코사인 유사도이고 제품별 반환 점수가 아닙니다.",
+    "metric": "cosine",
+    "query_vector": [1,0],
+    "k": 2,
+    "rows": [
+      {"chunk_id":"V01","tenant_id":"B","acl":["staff"],"active":true,"vector":[1,0]},
+      {"chunk_id":"V02","tenant_id":"A","acl":["hr"],"active":true,"vector":[0.96,0.28]},
+      {"chunk_id":"V03","tenant_id":"A","acl":["staff"],"active":false,"vector":[0.8,0.6]},
+      {"chunk_id":"V04","tenant_id":"A","acl":["staff"],"active":true,"vector":[0.6,0.8]},
+      {"chunk_id":"V05","tenant_id":"A","acl":["staff"],"active":true,"vector":[0.28,0.96]},
+      {"chunk_id":"V06","tenant_id":"A","acl":["staff"],"active":true,"vector":[0,1]}
+    ],
+    "expected_global_top_k_without_filter_for_analysis_only": ["V01","V02"],
+    "queries": [
+      {"id":"FLT01","tenant_id":"A","groups":["staff"],"eligible_count":3,"expected_exact_ids":["V04","V05"],"expected_cosine":[0.6,0.28]},
+      {"id":"FLT02","tenant_id":"A","groups":["hr","staff"],"eligible_count":4,"expected_exact_ids":["V02","V04"],"expected_cosine":[0.96,0.6]},
+      {"id":"FLT03","tenant_id":"B","groups":["staff"],"eligible_count":1,"expected_exact_ids":["V01"],"expected_cosine":[1]},
+      {"id":"FLT04","tenant_id":"C","groups":["staff"],"eligible_count":0,"expected_exact_ids":[],"expected_cosine":[]},
+      {"id":"FLT05","tenant_id":"A","groups":[],"eligible_count":0,"expected_exact_ids":[],"expected_cosine":[]}
+    ]
+  },
+  "sync_replay": {
+    "case_ids": ["TX","SYNC"],
+    "parent_id": "P90",
+    "tenant_id": "A",
+    "rule": "도착 순서대로 재생합니다. replace의 chunks는 해당 버전의 전체 활성 청크입니다. 각 청크는 부모의 tenant_id, parent_id와 이벤트의 version, acl을 상속하고 active=true입니다. 교체되거나 삭제된 이전 청크는 비활성입니다. replay는 replay_step 원본 이벤트를 재전송합니다. 낮은 버전은 무시하고 삭제 버전은 기억합니다. expected_staff와 expected_hr는 각각 단일 그룹을 가진 요청자가 최종적으로 볼 수 있는 ID 집합입니다.",
+    "events": [
+      {"step":1,"version":1,"action":"replace","acl":["staff","hr"],"chunks":[{"chunk_id":"U01","body":"출장 신청서 양식은 1번입니다."},{"chunk_id":"U02","body":"승인은 서면으로 받습니다."}],"expected_staff":["U01","U02"],"expected_hr":["U01","U02"]},
+      {"step":2,"version":2,"action":"replace","acl":["staff","hr"],"chunks":[{"chunk_id":"U03","body":"출장 신청과 승인은 전자 양식 2번으로 통합합니다."}],"expected_staff":["U03"],"expected_hr":["U03"]},
+      {"step":3,"version":1,"action":"replay","replay_step":1,"expected_staff":["U03"],"expected_hr":["U03"]},
+      {"step":4,"version":3,"action":"replace","acl":["hr"],"chunks":[{"chunk_id":"U03","body":"출장 신청과 승인은 전자 양식 2번으로 통합합니다."}],"expected_staff":[],"expected_hr":["U03"]},
+      {"step":5,"version":4,"action":"delete","chunks":[],"expected_staff":[],"expected_hr":[]},
+      {"step":6,"version":2,"action":"replay","replay_step":2,"expected_staff":[],"expected_hr":[]}
+    ]
+  }
+}

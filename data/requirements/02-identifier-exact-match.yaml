@@ -1,0 +1,65 @@
+category: identifier-exact-match
+requirements:
+- id: ID-01
+  title: 품번·조항 번호의 정확 일치 검색
+  question: 품번 'AB-123/4'를 찾을 때 'AB-123/40'이 섞이거나, '제12조'를 찾을 때 '제12조의2'가 나오면 안 됩니다. 없는 코드는 0건이어야 합니다. 이렇게 정확히 일치하는 결과만 받을 수 있나요?
+  stage: gate
+  tags:
+  - 품번
+  - 조항
+  - 정확일치
+  - normalizer
+  - eq
+  - id_key
+  - 식별자
+  poc:
+  - ID
+  - F-3
+  note: 식별자 조회만으로 충분하다면 새 벡터 인덱스는 필요 없습니다. 비슷한 품번을 대신 반환하면 실패로 판정합니다. 형태소 분석과 벡터 검색은 설명문 검색에만 씁니다.
+  services:
+    ai-search:
+      status: supported
+      how: 별도의 id_key 필드에 허용한 대소문자 정규화만 적용하고, eq 필터로 조회합니다.
+      constraints:
+      - 내장 normalizer(uppercase, lowercase)가 앞뒤 공백을 제거한다는 설명은 문서에 없습니다. 공백 제거는 수집과 질의 전처리에서 맡습니다.
+      - 기존 필드의 정규화 설정은 자유롭게 바꿀 수 없어 재색인이 필요합니다.
+      evidence:
+      - source: A13
+        type: official-doc
+        claim: normalizer는 filterable, facetable, sortable 필드에 적용되는 가벼운 변환이며 uppercase와 lowercase 등을 제공합니다.
+        quotes:
+        - In Foundry IQ (Azure AI Search), a normalizer is a component that pre-processes text for keyword matching over fields marked as "filterable", "facetable", or "sortable".
+        - uppercase | Transforms characters to uppercase.
+        - A normalizer, which is invoked during indexing and query execution, adds light transformations that smooth out minor differences in text for filter, facet, and sort scenarios.
+    postgresql-flexible:
+      status: supported
+      how: 식별자를 별도 열에 문자열로 보관하고 SQL '='로 조회합니다. 공백 제거와 대문자화 같은 정규화는 수집과 질의 전처리에 똑같이 적용합니다.
+      evidence:
+      - type: design-interpretation
+        claim: 선택 가이드의 설계입니다. 별도 식별자 필드에서 SQL '='로 값이 정확히 같은지 비교합니다.
+      - source: N-IN-01
+        type: official-doc
+        claim: B-tree 인덱스는 같음(=) 비교를 처리하므로 정확 일치 조회를 뒷받침합니다.
+        quotes:
+        - B-trees can handle equality and range queries on data that can be sorted into some ordering.
+      - source: N-IN-04
+        type: official-doc
+        claim: Azure Database for PostgreSQL Flexible Server가 PostgreSQL 커뮤니티 버전을 지원합니다.
+        quotes:
+        - The service supports various major community versions of PostgreSQL.
+    horizondb:
+      status: supported
+      how: PostgreSQL Flexible과 같이 식별자를 별도 열에 보관하고 '='로 조회합니다.
+      evidence:
+      - type: design-interpretation
+        claim: 선택 가이드의 설계입니다. 검색 엔진이나 DB에 별도 식별자 필드를 두고 값이 정확히 같은지 비교합니다.
+      - source: H1
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL과 완전히 호환된다고 명시합니다. PostgreSQL의 '=' 비교 동작을 그대로 적용하는 근거입니다.
+        quotes:
+        - while retaining full PostgreSQL compatibility so existing applications can easily migrate to Azure HorizonDB.
+      - source: N-HZ-05
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 호환 데이터베이스 서비스입니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, PostgreSQL-compatible database service for mission-critical workloads.

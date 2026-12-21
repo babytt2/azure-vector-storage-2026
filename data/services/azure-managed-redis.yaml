@@ -1,0 +1,10 @@
+id: azure-managed-redis
+name: Azure Managed Redis
+short: Managed Redis
+vendor: azure
+role: separate-role
+role_note: 캐시 역할로만 구분합니다. 이 가이드는 캐시 설계와 별도 캐시 가이드를 다루지 않습니다.
+order: 7
+kind: 캐시
+summary: 신규 비정형 문서 RAG의 벡터 저장소 비교 대상이 아니며, 필요하면 캐시라는 별도 역할로만 구분합니다.
+facts: []

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/results.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ranking_method",
+    "topics"
+  ],
+  "properties": {
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "question",
+          "conclusion",
+          "details",
+          "conditions",
+          "check",
+          "cells",
+          "findings",
+          "requirements"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]*$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "conclusion": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          },
+          "cells": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ai-search",
+              "postgresql-flexible",
+              "horizondb"
+            ],
+            "properties": {
+              "ai-search": {
+                "type": "string"
+              },
+              "postgresql-flexible": {
+                "type": "string"
+              },
+              "horizondb": {
+                "type": "string"
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^OBS-\\d{2}$"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]+-\\d{2}$"
+            }
+          },
+          "figure": {
+            "enum": [
+              "v-prefilter",
+              "v-table"
+            ]
+          }
+        }
+      }
+    },
+    "ranking_method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "fixture_section",
+        "definition",
+        "candidates",
+        "methods",
+        "limit"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "fixture_section": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "candidates": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "text"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "limit": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

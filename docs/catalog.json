@@ -1,0 +1,3016 @@
+{
+  "title": "비정형 문서 RAG용 Azure 벡터 저장소 선택 가이드",
+  "as_of": "2026-12-17",
+  "azure_measurement": {
+    "findings": 42
+  },
+  "categories": [
+    {
+      "id": "korean-search",
+      "title": "한국어 검색",
+      "title_en": "Korean text search",
+      "tags": [
+        "한국어",
+        "형태소",
+        "분석기",
+        "nori",
+        "ko.microsoft",
+        "ko.lucene",
+        "동의어",
+        "korean",
+        "analyzer"
+      ]
+    },
+    {
+      "id": "identifier-exact-match",
+      "title": "식별자·정확 일치",
+      "title_en": "Identifiers and exact match",
+      "tags": [
+        "식별자",
+        "품번",
+        "조항",
+        "정확일치",
+        "normalizer",
+        "exact-match",
+        "identifier"
+      ]
+    },
+    {
+      "id": "access-control-security",
+      "title": "권한·보안",
+      "title_en": "Access control and security",
+      "tags": [
+        "권한",
+        "ACL",
+        "RLS",
+        "보안필터",
+        "문서권한",
+        "SharePoint",
+        "ADLS",
+        "confidential-compute",
+        "security-trimming"
+      ]
+    },
+    {
+      "id": "freshness-sync",
+      "title": "반영 지연·트랜잭션·동기화",
+      "title_en": "Freshness, transactions and sync",
+      "tags": [
+        "즉시반영",
+        "트랜잭션",
+        "동기화",
+        "삭제추적",
+        "인덱서",
+        "push",
+        "freshness",
+        "transaction",
+        "sync"
+      ]
+    },
+    {
+      "id": "hybrid-ranking",
+      "title": "키워드·하이브리드·재정렬",
+      "title_en": "Keyword, hybrid and reranking",
+      "tags": [
+        "BM25",
+        "하이브리드",
+        "RRF",
+        "재정렬",
+        "semantic-ranker",
+        "pg_textsearch",
+        "hybrid",
+        "rerank"
+      ]
+    },
+    {
+      "id": "vector-algorithms-filters",
+      "title": "벡터 알고리즘·필터",
+      "title_en": "Vector algorithms and filters",
+      "tags": [
+        "HNSW",
+        "IVFFlat",
+        "DiskANN",
+        "exhaustive",
+        "정확검색",
+        "prefilter",
+        "필터선택도",
+        "pgvector",
+        "pg_diskann"
+      ]
+    },
+    {
+      "id": "dimensions-embeddings",
+      "title": "차원·임베딩",
+      "title_en": "Dimensions and embeddings",
+      "tags": [
+        "3072",
+        "차원",
+        "halfvec",
+        "양자화",
+        "MRL",
+        "text-embedding-3-large",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "chunking",
+      "title": "청킹·수집",
+      "title_en": "Chunking and ingestion",
+      "tags": [
+        "청킹",
+        "chunking",
+        "Text-Split",
+        "토큰",
+        "overlap",
+        "인덱서",
+        "layout",
+        "추출한도"
+      ]
+    },
+    {
+      "id": "data-residency-region",
+      "title": "데이터 처리 리전",
+      "title_en": "Data processing region",
+      "tags": [
+        "리전",
+        "Korea-Central",
+        "데이터상주",
+        "배포유형",
+        "Standard",
+        "GlobalStandard",
+        "DataZone",
+        "residency"
+      ]
+    },
+    {
+      "id": "scale-capacity",
+      "title": "규모·용량",
+      "title_en": "Scale and capacity",
+      "tags": [
+        "용량",
+        "티어",
+        "파티션",
+        "압축",
+        "serverless",
+        "capacity",
+        "quantization"
+      ]
+    },
+    {
+      "id": "operations-dr",
+      "title": "운영·DR",
+      "title_en": "Operations and disaster recovery",
+      "tags": [
+        "HA",
+        "DR",
+        "SLA",
+        "복제본",
+        "CMK",
+        "백업",
+        "읽기노드",
+        "VNet",
+        "PgBouncer",
+        "운영"
+      ]
+    },
+    {
+      "id": "existing-db-path",
+      "title": "기존 DB 활용 예외",
+      "title_en": "Exception when keeping an existing database",
+      "tags": [
+        "Cosmos-DB",
+        "DocumentDB",
+        "MongoDB",
+        "Azure-SQL",
+        "PostgreSQL",
+        "기존DB",
+        "existing-database"
+      ]
+    }
+  ],
+  "comparison_services": [
+    "ai-search",
+    "postgresql-flexible",
+    "horizondb"
+  ],
+  "services": [
+    {
+      "id": "ai-search",
+      "name": "Azure AI Search (Foundry IQ)",
+      "vendor": "azure",
+      "role": "core",
+      "role_note": "신규 비정형 문서 RAG의 비교·결정 트리·PoC 대상입니다."
+    },
+    {
+      "id": "postgresql-flexible",
+      "name": "Azure Database for PostgreSQL Flexible Server",
+      "vendor": "azure",
+      "role": "core",
+      "role_note": "신규 비정형 문서 RAG의 비교·결정 트리·PoC 대상입니다."
+    },
+    {
+      "id": "horizondb",
+      "name": "Azure HorizonDB",
+      "vendor": "azure",
+      "role": "core",
+      "role_note": "신규 비정형 문서 RAG의 비교·결정 트리·PoC 대상입니다."
+    },
+    {
+      "id": "cosmos-db-nosql",
+      "name": "Azure Cosmos DB for NoSQL",
+      "vendor": "azure",
+      "role": "separate-role",
+      "role_note": "대화 이력·상태 저장 역할로만 구분합니다. 신규 비정형 문서 RAG의 벡터 저장소 비교·결정 트리·PoC 대상이 아닙니다."
+    },
+    {
+      "id": "azure-sql-database",
+      "name": "Azure SQL Database",
+      "vendor": "azure",
+      "role": "existing-db-exception",
+      "role_note": "이미 쓰는 SQL Server(T-SQL) 기반 DB를 유지해야 할 때의 예외 경로입니다. 해당 DB의 벡터 기능을 먼저 확인하며, 이 가이드는 비교·PoC를 제공하지 않습니다."
+    },
+    {
+      "id": "documentdb",
+      "name": "Azure DocumentDB (구 Cosmos DB for MongoDB vCore)",
+      "vendor": "azure",
+      "role": "existing-db-exception",
+      "role_note": "이미 쓰는 MongoDB 호환 DB를 유지해야 할 때의 예외 경로입니다. 해당 DB의 벡터 기능을 먼저 확인하며, 이 가이드는 비교·PoC를 제공하지 않습니다."
+    },
+    {
+      "id": "azure-managed-redis",
+      "name": "Azure Managed Redis",
+      "vendor": "azure",
+      "role": "separate-role",
+      "role_note": "캐시 역할로만 구분합니다. 이 가이드는 캐시 설계와 별도 캐시 가이드를 다루지 않습니다."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "KO-01",
+      "category": "korean-search",
+      "title": "띄어쓰기·조사가 달라도 같은 문서를 찾는 한국어 키워드 검색",
+      "question": "'퇴직연금 중도인출'과 '퇴직 연금을 중도 인출하려면'은 같은 규정을 찾아야 합니다. 어떤 저장소가 한국어 형태소 처리를 제공하나요?",
+      "stage": "gate",
+      "gate": "G6",
+      "tags": [
+        "형태소",
+        "조사",
+        "띄어쓰기",
+        "복합명사",
+        "ko.microsoft",
+        "ko.lucene",
+        "pg_trgm"
+      ],
+      "poc": [
+        "KO",
+        "F-3"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 6,
+          "sources": [
+            "A12",
+            "A5",
+            "U-KOANALYZER"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 5,
+          "sources": [
+            "P1",
+            "PG-TRGM",
+            "PG-TSCTL"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 4,
+          "sources": [
+            "H4",
+            "H5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "KO-02",
+      "category": "korean-search",
+      "title": "기존 분석기(Nori 사전·사용자 사전·품사 규칙)와 같은 토큰열",
+      "question": "기존 검색 엔진의 Nori 분석기와 사용자 사전이 만든 토큰을 그대로 재현해야 합니다. 가능한가요?",
+      "stage": "gate",
+      "gate": "G1",
+      "tags": [
+        "nori",
+        "사용자사전",
+        "토큰동일성",
+        "분석기호환"
+      ],
+      "poc": [
+        "KO",
+        "PORT",
+        "F-3"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "A12",
+            "Q-NORI"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "P1",
+            "PG-TSCTL"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 2,
+          "sources": [
+            "H4",
+            "H5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "KO-03",
+      "category": "korean-search",
+      "title": "사내 업무 동의어 적용",
+      "question": "사내에서 '국내여비'와 '출장비'를 같은 뜻으로 씁니다. 검색 시 동의어를 적용할 수 있나요?",
+      "stage": "gate",
+      "gate": "G6",
+      "tags": [
+        "동의어",
+        "synonym",
+        "업무어휘"
+      ],
+      "poc": [
+        "KO"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "A14"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 6,
+          "sources": [
+            "N-PG-07",
+            "P-SECAC",
+            "P1",
+            "PG-XSYN"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 2,
+          "sources": [
+            "H7",
+            "PG-DICT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ID-01",
+      "category": "identifier-exact-match",
+      "title": "품번·조항 번호의 정확 일치 검색",
+      "question": "품번 'AB-123/4'를 찾을 때 'AB-123/40'이 섞이거나, '제12조'를 찾을 때 '제12조의2'가 나오면 안 됩니다. 없는 코드는 0건이어야 합니다. 이렇게 정확히 일치하는 결과만 받을 수 있나요?",
+      "stage": "gate",
+      "gate": "G5",
+      "tags": [
+        "품번",
+        "조항",
+        "정확일치",
+        "normalizer",
+        "eq",
+        "id_key",
+        "식별자"
+      ],
+      "poc": [
+        "ID",
+        "F-3"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "A13"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "N-IN-01",
+            "N-IN-04"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H1",
+            "N-HZ-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEC-01",
+      "category": "access-control-security",
+      "title": "원본(SharePoint·ADLS·Blob) 문서 권한을 검색 결과에 상속",
+      "question": "SharePoint나 ADLS의 파일 권한을 그대로 검색 결과에 적용해야 합니다. 별도 권한 동기화 없이 가능한가요?",
+      "stage": "gate",
+      "gate": "G3",
+      "tags": [
+        "ACL",
+        "문서권한",
+        "SharePoint",
+        "ADLS",
+        "Blob",
+        "permissionFilter",
+        "RBAC"
+      ],
+      "poc": [
+        "FLT",
+        "F-4"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 13,
+          "sources": [
+            "A-ADLS",
+            "A-BLOBRBAC",
+            "A-SP",
+            "A7"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "N-IN-04",
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "H11",
+            "N-HZ-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEC-02",
+      "category": "access-control-security",
+      "title": "'전체 허용 후 특정 사용자·그룹 제외'(Deny) 규칙 유지",
+      "question": "원본에 '전사 허용 + 특정 그룹 거부' 규칙이 있습니다. 거부 대상에게는 문서가 노출되지 않아야 합니다. 이 규칙을 그대로 지킬 수 있나요?",
+      "stage": "gate",
+      "gate": "G3",
+      "tags": [
+        "Deny",
+        "blocklist",
+        "제외규칙",
+        "ACL",
+        "권한"
+      ],
+      "poc": [
+        "F-4"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "A-ADLS",
+            "A7"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 7,
+          "sources": [
+            "H3",
+            "N-HZ-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEC-03",
+      "category": "access-control-security",
+      "title": "트랜잭션·행 수준 보안(RLS)을 벡터 검색과 같은 DB에서 적용",
+      "question": "주문이나 계약 버전과 청크를 함께 커밋하고, 조인과 행 수준 보안을 벡터 검색에 그대로 적용해야 합니다. 가능한가요?",
+      "stage": "gate",
+      "gate": "G3",
+      "tags": [
+        "RLS",
+        "트랜잭션",
+        "조인",
+        "행수준보안",
+        "원장"
+      ],
+      "poc": [
+        "TX",
+        "F-4"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "A-SEC"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 5,
+          "sources": [
+            "P9",
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 6,
+          "sources": [
+            "H11",
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEC-04",
+      "category": "access-control-security",
+      "title": "앱 보안 필터(그룹 문자열 필터)로 권한 제한",
+      "question": "요청자 그룹을 필터로 넘겨 권한 밖 문서를 걸러도 안전한가요?",
+      "stage": "gate",
+      "gate": "G3",
+      "tags": [
+        "보안필터",
+        "security-trimming",
+        "$filter",
+        "그룹위조"
+      ],
+      "poc": [
+        "FLT"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "A-SEC"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEC-05",
+      "category": "access-control-security",
+      "title": "기밀 컴퓨팅(Confidential Compute) 필수",
+      "question": "검색 서비스에 Confidential Compute를 켜야 합니다. 어떤 기능이 제한되나요?",
+      "stage": "gate",
+      "gate": "G3",
+      "tags": [
+        "confidential-compute",
+        "기밀컴퓨팅",
+        "semantic-ranker",
+        "agentic"
+      ],
+      "poc": [
+        "KC-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "A10"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "N-PG-02"
+          ]
+        },
+        "horizondb": {
+          "status": "needs-confirmation",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "N-HZ-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SYNC-01",
+      "category": "freshness-sync",
+      "title": "원본 커밋을 즉시 검색 결과에 반영",
+      "question": "결재 상태나 문서를 고치는 트랜잭션이 끝나면 그 즉시 검색 결과가 반드시 달라져야 합니다. 가능한가요?",
+      "stage": "gate",
+      "gate": "G4",
+      "tags": [
+        "즉시반영",
+        "트랜잭션",
+        "커밋",
+        "최신성",
+        "freshness"
+      ],
+      "poc": [
+        "TX",
+        "SYNC"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "A6"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 4,
+          "sources": [
+            "P11",
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SYNC-02",
+      "category": "freshness-sync",
+      "title": "검색 사본 갱신 전에도 권한 회수 즉시 적용",
+      "question": "원본에서 권한을 회수하면 검색 사본이 늦게 갱신되더라도 사용자와 LLM에 내용이 전달되지 않아야 합니다. 가능한가요?",
+      "stage": "gate",
+      "gate": "G4",
+      "tags": [
+        "권한회수",
+        "재인가",
+        "원장",
+        "캐시",
+        "인용"
+      ],
+      "poc": [
+        "SYNC",
+        "TX"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "A7"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SYNC-03",
+      "category": "freshness-sync",
+      "title": "청크 수 감소·원본 삭제 시 구버전 청크 잔존 0건",
+      "question": "문서를 고쳐 청크가 2개에서 1개로 줄거나 원본을 삭제했을 때, 구버전 청크가 검색에 남거나 늦게 온 이벤트로 되살아나면 안 됩니다. 이를 막을 수 있나요?",
+      "stage": "gate",
+      "gate": "G4",
+      "tags": [
+        "삭제추적",
+        "고아청크",
+        "인덱스프로젝션",
+        "1:N",
+        "버전역전",
+        "HTTP207"
+      ],
+      "poc": [
+        "SYNC",
+        "F-6"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 13,
+          "sources": [
+            "A-BLOBDEL",
+            "A-DEL",
+            "A-LARGE",
+            "A-PROJ",
+            "Q-DUP",
+            "TC-SELFRAG"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "N-IN-02",
+            "N-IN-04"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "H1",
+            "N-IN-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SYNC-04",
+      "category": "freshness-sync",
+      "title": "메타데이터만 자주 부분 갱신하면서 벡터 비저장(stored:false)으로 디스크 절감",
+      "question": "권한(acl)이나 활성 상태만 자주 바꾸면서, 디스크를 줄이려고 벡터 원본을 저장하지 않는 옵션도 쓰고 싶습니다. 두 가지를 함께 쓸 수 있나요?",
+      "stage": "gate",
+      "gate": "G4",
+      "tags": [
+        "stored-false",
+        "부분갱신",
+        "merge",
+        "mergeOrUpload",
+        "벡터유실"
+      ],
+      "poc": [
+        "F-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 6,
+          "sources": [
+            "A-SCHUNK",
+            "A18",
+            "U-STOREDFALSE"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 4,
+          "sources": [
+            "P9",
+            "P9-SQL",
+            "PG-TOAST"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 4,
+          "sources": [
+            "H11",
+            "H3",
+            "N-HZ-01",
+            "PG-TOAST"
+          ]
+        }
+      }
+    },
+    {
+      "id": "HYB-01",
+      "category": "hybrid-ranking",
+      "title": "같은 저장소 안에서 BM25 점수의 키워드 검색과 벡터 하이브리드 검색",
+      "question": "키워드 순위를 BM25로 매겨야 하나요? 그렇다면 BM25 키워드 검색과 벡터 검색을 한 저장소에서 결합할 수 있나요?",
+      "stage": "gate",
+      "gate": "G7",
+      "tags": [
+        "BM25",
+        "하이브리드",
+        "RRF",
+        "pg_textsearch",
+        "ts_rank",
+        "hybrid"
+      ],
+      "poc": [
+        "KO",
+        "ANN"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 4,
+          "sources": [
+            "A3",
+            "CS-BILH"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 4,
+          "sources": [
+            "P-IGN26",
+            "P1",
+            "PG-TSCTL"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 4,
+          "sources": [
+            "H11",
+            "H5",
+            "H7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "HYB-02",
+      "category": "hybrid-ranking",
+      "title": "기존 점수 정규화·가중합·최소 점수 컷오프 방식 유지",
+      "question": "지금은 키워드 점수와 벡터 점수를 정규화해 가중합한 뒤 최소 점수 아래를 잘라 냅니다. 이 결합식을 그대로 유지할 수 있나요?",
+      "stage": "gate",
+      "gate": "G1",
+      "tags": [
+        "점수결합",
+        "가중합",
+        "컷오프",
+        "min_max",
+        "RRF",
+        "이식성"
+      ],
+      "poc": [
+        "PORT",
+        "KO"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "A3"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "H11"
+          ]
+        }
+      }
+    },
+    {
+      "id": "HYB-03",
+      "category": "hybrid-ranking",
+      "title": "관리형 재정렬(reranker)로 상위 결과 순위 개선",
+      "question": "하이브리드 검색의 상위 후보를 모델로 다시 정렬하고 싶습니다. 관리형 기능으로 제공되나요?",
+      "stage": "gate",
+      "gate": "G7",
+      "tags": [
+        "재정렬",
+        "rerank",
+        "semantic-ranker",
+        "cohere",
+        "azure_ai.rank"
+      ],
+      "poc": [
+        "KO"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 8,
+          "sources": [
+            "A4",
+            "B-RANK"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": true,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "P7"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 6,
+          "sources": [
+            "H6",
+            "M1",
+            "PRESS-INFOQ"
+          ]
+        }
+      }
+    },
+    {
+      "id": "HYB-04",
+      "category": "hybrid-ranking",
+      "title": "구절(phrase)·퍼지(오타) 검색",
+      "question": "정확한 구절 일치 검색과 오타를 허용하는 검색을 모두 쓸 수 있나요?",
+      "stage": "gate",
+      "gate": "G7",
+      "tags": [
+        "구절검색",
+        "phrase",
+        "fuzzy",
+        "오타",
+        "pg_textsearch"
+      ],
+      "poc": [
+        "KO"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 7,
+          "sources": [
+            "N-AS-01",
+            "N-AS-02"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 7,
+          "sources": [
+            "N-PG-08",
+            "P1",
+            "PG-TSCTL"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 6,
+          "sources": [
+            "H4",
+            "H5",
+            "H7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "HYB-05",
+      "category": "hybrid-ranking",
+      "title": "같은 저장소 안에서 키워드와 벡터 하이브리드 검색",
+      "question": "키워드 검색과 벡터 검색을 한 저장소에서 결합할 수 있나요? 키워드 순위는 BM25가 아니어도 됩니다.",
+      "stage": "gate",
+      "gate": "G7",
+      "tags": [
+        "하이브리드",
+        "hybrid",
+        "RRF",
+        "키워드",
+        "전문검색",
+        "full-text",
+        "ts_rank",
+        "pg_trgm"
+      ],
+      "poc": [
+        "KO"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "A3"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 5,
+          "sources": [
+            "P1",
+            "P9",
+            "PG-TSCTL"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H11",
+            "H5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ALG-01",
+      "category": "vector-algorithms-filters",
+      "title": "정확 검색(전수, exact kNN)",
+      "question": "접근이 허용된 문서 가운데 거리가 가장 가까운 k개를 빠짐없이 받을 수 있나요?",
+      "stage": "gate",
+      "gate": "G8",
+      "tags": [
+        "정확검색",
+        "exhaustive",
+        "exact-knn",
+        "전수검색",
+        "ground-truth"
+      ],
+      "poc": [
+        "ANN",
+        "FLT",
+        "F-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "A11"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "H7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ALG-02",
+      "category": "vector-algorithms-filters",
+      "title": "HNSW 인덱스 지정",
+      "question": "HNSW 알고리즘을 쓸 수 있나요? 알고리즘 자체보다 HNSW로 얻던 낮은 지연과 높은 재현율이 목적일 수도 있습니다.",
+      "stage": "gate",
+      "gate": "G8",
+      "tags": [
+        "HNSW",
+        "ANN",
+        "m",
+        "ef_search"
+      ],
+      "poc": [
+        "ANN",
+        "CAP"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "A11"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "H7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ALG-03",
+      "category": "vector-algorithms-filters",
+      "title": "IVFFlat 계열 인덱스(lists·probes)",
+      "question": "기존 pgvector ivfflat 인덱스와 lists, probes 설정을 그대로 쓸 수 있나요?",
+      "stage": "gate",
+      "gate": "G8",
+      "tags": [
+        "IVFFlat",
+        "IVF",
+        "lists",
+        "probes",
+        "pgvector"
+      ],
+      "poc": [
+        "ANN",
+        "PORT"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "A11"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "P1",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "H7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ALG-04",
+      "category": "vector-algorithms-filters",
+      "title": "DiskANN 알고리즘 지정(메모리 예산 내 대용량)",
+      "question": "HNSW의 메모리와 빌드 비용이 예산을 넘어 DiskANN을 쓰고 싶습니다. 지원되나요?",
+      "stage": "gate",
+      "gate": "G8",
+      "tags": [
+        "DiskANN",
+        "pg_diskann",
+        "메모리",
+        "PQ",
+        "l_value_ib"
+      ],
+      "poc": [
+        "ANN",
+        "CAP",
+        "F-5"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "A11",
+            "A2"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 7,
+          "sources": [
+            "P10",
+            "P2",
+            "P3"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 4,
+          "sources": [
+            "H-BENCH",
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ALG-05",
+      "category": "vector-algorithms-filters",
+      "title": "조건에 맞는 문서가 0.1~1%인 필터에서 k건 확보",
+      "question": "부서나 테넌트 조건에 맞는 문서가 전체의 0.1~1%뿐입니다. 이런 필터를 걸어도 요청한 건수를 모자람 없이 받을 수 있나요?",
+      "stage": "gate",
+      "gate": "G8",
+      "tags": [
+        "필터선택도",
+        "prefilter",
+        "postfilter",
+        "under-fetch",
+        "iterative_scan",
+        "권한필터"
+      ],
+      "poc": [
+        "FLT",
+        "S-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 7,
+          "sources": [
+            "A9"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 12,
+          "sources": [
+            "P2",
+            "P9",
+            "P9-SRC",
+            "U-PGV-UNDER1",
+            "U-PGV-UNDER2"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ALG-06",
+      "category": "vector-algorithms-filters",
+      "title": "조인·RLS 권한 조건을 벡터 탐색 중에 처리",
+      "question": "권한 정보가 별도 테이블이나 RLS 정책에 있습니다. 조인이나 RLS 조건을 벡터 탐색 중에 적용할 수 있나요?",
+      "stage": "gate",
+      "gate": "G8",
+      "tags": [
+        "조인필터",
+        "RLS",
+        "권한테이블",
+        "DiskANN",
+        "filter-hook"
+      ],
+      "poc": [
+        "FLT",
+        "F-4",
+        "S-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "A-SEC",
+            "A9"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 4,
+          "sources": [
+            "P1",
+            "P9",
+            "PG-RLS"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "H3",
+            "N-HZ-05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DIM-01",
+      "category": "dimensions-embeddings",
+      "title": "3,072차원 벡터 인덱싱(정밀도 변경 허용)",
+      "question": "text-embedding-3-large의 3,072차원 벡터를 차원을 줄이지 않고 인덱싱할 수 있나요? half 정밀도나 양자화는 허용합니다.",
+      "stage": "gate",
+      "gate": "G9",
+      "tags": [
+        "3072",
+        "text-embedding-3-large",
+        "halfvec",
+        "양자화",
+        "차원한도"
+      ],
+      "poc": [
+        "ANN",
+        "CAP",
+        "F-5"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "A1"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 5,
+          "sources": [
+            "P2",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DIM-02",
+      "category": "dimensions-embeddings",
+      "title": "3,072차원 + 원본 float32 정밀도 인덱스 필수",
+      "question": "3,072차원을 유지하면서 인덱스도 원본 float32 정밀도로 만들 수 있나요? half 정밀도와 양자화는 허용하지 않습니다.",
+      "stage": "gate",
+      "gate": "G9",
+      "tags": [
+        "3072",
+        "float32",
+        "원본정밀도",
+        "비압축"
+      ],
+      "poc": [
+        "F-5",
+        "ANN"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "A1"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 7,
+          "sources": [
+            "P10",
+            "P2",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 8,
+          "sources": [
+            "H3",
+            "P9"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DIM-03",
+      "category": "dimensions-embeddings",
+      "title": "임베딩 차원 축소(MRL) 사용",
+      "question": "저장량을 줄이기 위해 임베딩 차원을 줄이는 MRL 방식을 쓸 수 있나요?",
+      "stage": "gate",
+      "gate": "G9",
+      "tags": [
+        "MRL",
+        "truncation",
+        "dimensions",
+        "text-embedding-3",
+        "차원축소"
+      ],
+      "poc": [
+        "CAP"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "CH-5"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "CH-6"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "N-HZ-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHK-01",
+      "category": "chunking",
+      "title": "관리형 청킹(문장 경계·토큰 길이·overlap)",
+      "question": "수집 파이프라인에서 한국어 문서를 문장 경계와 토큰 길이에 맞춰 자동으로 청킹할 수 있나요? 시작값은 얼마로 두면 되나요?",
+      "stage": "gate",
+      "gate": "G10",
+      "tags": [
+        "청킹",
+        "Text-Split",
+        "overlap",
+        "512토큰",
+        "defaultLanguageCode",
+        "azureOpenAITokens"
+      ],
+      "poc": [
+        "F-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 7,
+          "sources": [
+            "CH-1",
+            "CH-2",
+            "CH-3"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 2,
+          "sources": [
+            "P7"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": true,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "N-HZ-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHK-02",
+      "category": "chunking",
+      "title": "한국어 청크 크기를 토큰 기준으로 제어",
+      "question": "문자 수로 청크를 자르면 한국어에서는 토큰 수가 얼마나 되나요? 토큰 기준으로 크기를 정할 수도 있나요?",
+      "stage": "gate",
+      "gate": "G10",
+      "tags": [
+        "토큰",
+        "문자수",
+        "cl100k",
+        "한국어토큰",
+        "청크크기"
+      ],
+      "poc": [
+        "F-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "CH-3"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 0,
+          "sources": []
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 2,
+          "sources": [
+            "H-DATAPREP",
+            "N-HZ-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHK-03",
+      "category": "chunking",
+      "title": "장문 문서(수백만 자) 전체를 인덱서로 청킹·임베딩",
+      "question": "수백 쪽짜리 사규집 PDF를 한 번에 넣어도 끝까지 청킹과 임베딩이 되나요?",
+      "stage": "gate",
+      "gate": "G10",
+      "tags": [
+        "추출문자한도",
+        "인덱서",
+        "장문",
+        "8000토큰",
+        "임베딩스킬"
+      ],
+      "poc": [
+        "F-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 10,
+          "sources": [
+            "A-ERRWARN",
+            "A-SPL",
+            "A1",
+            "CH-4"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 1,
+          "sources": [
+            "CH-6"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": true,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "N-HZ-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHK-04",
+      "category": "chunking",
+      "title": "표·레이아웃을 보존하는 청킹",
+      "question": "병합 셀이 있는 표와 머리글 같은 문서 구조를 유지한 채 청킹할 수 있나요?",
+      "stage": "gate",
+      "gate": "G10",
+      "tags": [
+        "레이아웃",
+        "표",
+        "Document-Layout",
+        "Document-Intelligence",
+        "마크다운"
+      ],
+      "poc": [
+        "F-1",
+        "KC-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 6,
+          "sources": [
+            "A-LAYOUT",
+            "A-SCHUNK",
+            "CS-LICNAV"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 0,
+          "sources": []
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 4,
+          "sources": [
+            "N-HZ-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REG-01",
+      "category": "data-residency-region",
+      "title": "임베딩 생성을 Korea Central 리전 배포로 제한",
+      "question": "문서 임베딩을 한국 리전 배포에서만 처리해야 합니다. 어떤 모델과 배포 구성이 가능한가요?",
+      "stage": "gate",
+      "gate": "G2",
+      "tags": [
+        "Korea-Central",
+        "Standard",
+        "DataZoneStandard",
+        "GlobalStandard",
+        "text-embedding-3-large",
+        "데이터상주"
+      ],
+      "poc": [
+        "KC-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 6,
+          "sources": [
+            "M1",
+            "M2"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "CH-6",
+            "M1"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 6,
+          "sources": [
+            "H6",
+            "M1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REG-02",
+      "category": "data-residency-region",
+      "title": "재정렬(reranker)을 Korea Central에서 처리",
+      "question": "재정렬 모델 호출도 한국 리전에서만 처리되도록 제한해야 합니다.",
+      "stage": "gate",
+      "gate": "G2",
+      "tags": [
+        "재정렬",
+        "Cohere",
+        "GlobalStandard",
+        "semantic-ranker",
+        "Korea-Central"
+      ],
+      "poc": [
+        "KC-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 6,
+          "sources": [
+            "A-SECBUILTIN",
+            "A10",
+            "A4"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": true,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 9,
+          "sources": [
+            "M1",
+            "M2",
+            "P7"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": true,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 15,
+          "sources": [
+            "H6",
+            "M-DIRECT",
+            "M-PARTNERS",
+            "M1",
+            "M2",
+            "N-HZ-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REG-03",
+      "category": "data-residency-region",
+      "title": "문서 레이아웃 추출을 Korea Central에서 처리",
+      "question": "PDF의 표와 레이아웃 추출도 한국 리전에서 처리해야 합니다.",
+      "stage": "gate",
+      "gate": "G2",
+      "tags": [
+        "Content-Understanding",
+        "Document-Intelligence",
+        "prebuilt-layout",
+        "Korea-Central"
+      ],
+      "poc": [
+        "KC-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 17,
+          "sources": [
+            "A-ATTACH",
+            "A-CU",
+            "A-DIPRIV",
+            "A-LAYOUT",
+            "A-SECBUILTIN",
+            "N-AS-06"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "A-DIPRIV"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 6,
+          "sources": [
+            "A-DIPRIV",
+            "H1",
+            "N-HZ-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REG-04",
+      "category": "data-residency-region",
+      "title": "서비스 자체를 Korea Central에 배포",
+      "question": "저장소 서비스가 Korea Central에 있어야 합니다.",
+      "stage": "gate",
+      "gate": "G2",
+      "tags": [
+        "Korea-Central",
+        "Korea-South",
+        "리전가용성"
+      ],
+      "poc": [
+        "KC-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 5,
+          "sources": [
+            "A10",
+            "PRICE"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "N-IN-04"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CAP-01",
+      "category": "scale-capacity",
+      "title": "1,536차원 float32 100만 청크(원시 6.144 GB)를 상시 온라인 검색",
+      "question": "1,536차원 청크 100만 개를 압축 없이 HNSW로 상시 검색하려면 어떤 구성이 필요한가요?",
+      "stage": "sizing",
+      "gate": null,
+      "tags": [
+        "용량",
+        "티어",
+        "파티션",
+        "6.144GB",
+        "HNSW메모리"
+      ],
+      "poc": [
+        "CAP",
+        "S-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 7,
+          "sources": [
+            "A1",
+            "A15"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "P10",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "H3",
+            "N-HZ-06"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CAP-02",
+      "category": "scale-capacity",
+      "title": "테넌트별 작은 인덱스에 간헐적 질의(서버리스)",
+      "question": "테넌트별로 작은 인덱스를 많이 두고 가끔 질의합니다. 사용량 기반 과금으로 운영할 수 있나요?",
+      "stage": "sizing",
+      "gate": null,
+      "tags": [
+        "serverless",
+        "멀티테넌트",
+        "간헐사용",
+        "CU"
+      ],
+      "poc": [
+        "CAP",
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 6,
+          "sources": [
+            "A1",
+            "A16"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "N-PG-06",
+            "P-STOP"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CAP-03",
+      "category": "scale-capacity",
+      "title": "벡터 압축(양자화)으로 저장량 절감",
+      "question": "벡터 인덱스 크기를 줄이려고 압축을 허용합니다. 어떤 방식이 있나요?",
+      "stage": "sizing",
+      "gate": null,
+      "tags": [
+        "양자화",
+        "int8",
+        "binary-quantization",
+        "PQ",
+        "SQ",
+        "halfvec",
+        "discardOriginals"
+      ],
+      "poc": [
+        "CAP",
+        "F-2",
+        "S-1"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 10,
+          "sources": [
+            "A18",
+            "A2",
+            "B-COMP"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 4,
+          "sources": [
+            "P2",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "H3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-01",
+      "category": "operations-dr",
+      "title": "읽기·쓰기 SLA를 충족하는 고가용성 구성",
+      "question": "검색 서비스에 읽기·쓰기 SLA가 필요합니다. 최소 구성은 무엇이고 비용에 어떻게 반영되나요?",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "HA",
+        "SLA",
+        "복제본",
+        "대기서버",
+        "가용성"
+      ],
+      "poc": [
+        "OPS",
+        "S-3"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "A17",
+            "PRICE"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "P6"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "H-REL",
+            "H1",
+            "H8"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-02",
+      "category": "operations-dr",
+      "title": "리전 간 DR(자동 복제 또는 셀프서비스 복원)",
+      "question": "리전 장애가 나면 다른 리전으로 복구할 수 있어야 합니다.",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "DR",
+        "리전간복제",
+        "백업",
+        "복원",
+        "RTO",
+        "재색인"
+      ],
+      "poc": [
+        "S-3",
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "A17"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 12,
+          "sources": [
+            "P11"
+          ]
+        },
+        "horizondb": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "H-REL",
+            "H1",
+            "H12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-03",
+      "category": "operations-dr",
+      "title": "고객 관리형 키(CMK)와 지역 중복 백업 동시 사용",
+      "question": "금융·공공 기준에 맞추려면 CMK 암호화와 DR용 지역 중복 백업을 함께 켜야 합니다.",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "CMK",
+        "암호화",
+        "지역중복백업",
+        "geo-redundant",
+        "규제"
+      ],
+      "poc": [
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 9,
+          "sources": [
+            "A17",
+            "N-AS-03",
+            "N-AS-05"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 6,
+          "sources": [
+            "N-PG-01"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "H12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-04",
+      "category": "operations-dr",
+      "title": "읽기 확장(읽기 노드·복제본 추가)",
+      "question": "읽기 요청이 많아 읽기 노드를 늘려야 합니다.",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "읽기확장",
+        "read-replica",
+        "reader",
+        "공유스토리지",
+        "read-pool"
+      ],
+      "poc": [
+        "OPS",
+        "S-3"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "A17"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 2,
+          "sources": [
+            "P11"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-05",
+      "category": "operations-dr",
+      "title": "메이저 버전 in-place 업그레이드",
+      "question": "PostgreSQL 메이저 버전을 같은 서버에서 올려야 합니다.",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "업그레이드",
+        "메이저버전",
+        "in-place",
+        "블루그린"
+      ],
+      "poc": [
+        "KC-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "A-REST",
+            "A-SECBUILTIN",
+            "A17"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 7,
+          "sources": [
+            "N-PG-03"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "실측",
+          "quotes": 5,
+          "sources": [
+            "H-EXTC",
+            "H1",
+            "N-HZ-10",
+            "N-HZ-11"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-06",
+      "category": "operations-dr",
+      "title": "유휴 시간 비용 최소화(자동 정지·재개)",
+      "question": "업무 시간 외에는 거의 쓰지 않습니다. 유휴 시간의 비용을 0에 가깝게 줄일 수 있나요?",
+      "stage": "sizing",
+      "gate": null,
+      "tags": [
+        "유휴비용",
+        "자동정지",
+        "auto-pause",
+        "serverless",
+        "정지시작"
+      ],
+      "poc": [
+        "OPS"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "partial",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "A16"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "P-STOP"
+          ]
+        },
+        "horizondb": {
+          "status": "workaround",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 8,
+          "sources": [
+            "F-HZ-COMPUTE",
+            "H-POOLSTART",
+            "H-POOLSTOP",
+            "H-WAF",
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OPS-07",
+      "category": "operations-dr",
+      "title": "VNet 주입·내장 연결 풀러(PgBouncer)",
+      "question": "DB를 고객 VNet에 직접 주입하고 내장 PgBouncer를 써야 합니다.",
+      "stage": "gate",
+      "gate": "G11",
+      "tags": [
+        "VNet주입",
+        "네트워크",
+        "PgBouncer",
+        "연결풀"
+      ],
+      "poc": [
+        "KC-2"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "실측",
+          "quotes": 3,
+          "sources": [
+            "A-NSP",
+            "N-AS-04"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 5,
+          "sources": [
+            "N-PG-04",
+            "N-PG-05"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DB-01",
+      "category": "existing-db-path",
+      "title": "기존 Cosmos DB for NoSQL 문서·파티션 키 유지",
+      "question": "이미 Cosmos DB for NoSQL을 쓰고 있습니다. 데이터 모델을 바꾸지 않고 벡터 검색을 추가할 수 있나요?",
+      "stage": "gate",
+      "gate": "E2",
+      "tags": [
+        "Cosmos-DB",
+        "NoSQL",
+        "파티션키",
+        "기존API"
+      ],
+      "poc": [
+        "ANN",
+        "FLT"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 4,
+          "sources": [
+            "A6",
+            "C1",
+            "N-IN-03"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "C1",
+            "N-IN-05"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "C1",
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DB-02",
+      "category": "existing-db-path",
+      "title": "기존 MongoDB 호환 앱 유지",
+      "question": "MongoDB 호환 앱을 그대로 두고 벡터 검색만 추가해야 합니다.",
+      "stage": "gate",
+      "gate": "E1",
+      "tags": [
+        "MongoDB",
+        "DocumentDB",
+        "vCore",
+        "기존API"
+      ],
+      "poc": [
+        "ANN"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "D1",
+            "N-IN-03"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 3,
+          "sources": [
+            "D1",
+            "N-IN-05"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "D1",
+            "H1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DB-03",
+      "category": "existing-db-path",
+      "title": "기존 SQL Server(T-SQL) 앱 유지",
+      "question": "SQL Server 기반 앱을 유지하면서 벡터 검색을 추가해야 합니다.",
+      "stage": "gate",
+      "gate": "E1",
+      "tags": [
+        "Azure-SQL",
+        "T-SQL",
+        "SQL-Server",
+        "DiskANN",
+        "기존API"
+      ],
+      "poc": [
+        "ANN"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "N-IN-03",
+            "N-IN-08"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "N-IN-05",
+            "N-IN-08"
+          ]
+        },
+        "horizondb": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "H1",
+            "N-IN-08"
+          ]
+        }
+      }
+    },
+    {
+      "id": "DB-04",
+      "category": "existing-db-path",
+      "title": "기존 PostgreSQL + pgvector SQL 유지",
+      "question": "PostgreSQL과 pgvector의 SQL, 거리 연산자를 그대로 유지해야 합니다.",
+      "stage": "gate",
+      "gate": "G1",
+      "tags": [
+        "PostgreSQL",
+        "pgvector",
+        "거리연산자",
+        "vector_cosine_ops",
+        "기존API"
+      ],
+      "poc": [
+        "ANN",
+        "TX",
+        "PORT"
+      ],
+      "status": {
+        "ai-search": {
+          "status": "not-supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": true,
+          "verification": "문서",
+          "quotes": 2,
+          "sources": [
+            "A11",
+            "N-IN-06"
+          ]
+        },
+        "postgresql-flexible": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 3,
+          "sources": [
+            "P1",
+            "P9"
+          ]
+        },
+        "horizondb": {
+          "status": "supported",
+          "implicit": false,
+          "preview": false,
+          "interpretation": false,
+          "verification": "문서+실측",
+          "quotes": 1,
+          "sources": [
+            "H7"
+          ]
+        }
+      }
+    }
+  ]
+}

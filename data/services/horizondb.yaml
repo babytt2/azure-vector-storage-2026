@@ -1,0 +1,25 @@
+id: horizondb
+name: Azure HorizonDB
+short: HorizonDB
+vendor: azure
+role: core
+role_note: 신규 비정형 문서 RAG의 비교·결정 트리·PoC 대상입니다.
+order: 3
+recent_ga: true
+kind: 공유 스토리지 기반 관계형 DB(PostgreSQL)
+summary: 공유 스토리지 위에 쓰기 노드(writer)와 읽기 노드(reader)를 구성하고, SQ 압축을 쓰는 DiskANN, pg_textsearch BM25, ai.search를 제공합니다. 운영 사례 수치가 공개되지 않았으므로 기능 요건에 따라 PoC로 확인할 후보로 표시합니다.
+facts:
+- text: 2026-11-17 Microsoft Ignite에서 GA가 발표됐고, 문서의 지원 리전 표에 Korea Central이 있습니다.
+  sources:
+  - H1
+  - H2
+- text: 공유 스토리지를 쓰는 읽기 노드를 최대 15개까지 둘 수 있습니다.
+  sources:
+  - H1
+- text: 지원 리전 수가 발표에는 13개, 문서 표에는 15개로 서로 달라 이 가이드는 리전 수를 하나로 정해 쓰지 않습니다.
+  sources:
+  - H1
+  - H2
+- text: AI Model Management는 2026-12-04 InfoQ 보도에서 public preview로 언급됐습니다. 제3자 보도입니다.
+  sources:
+  - PRESS-INFOQ

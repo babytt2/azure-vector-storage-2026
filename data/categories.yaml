@@ -1,0 +1,183 @@
+categories:
+- id: korean-search
+  order: 1
+  prefix: KO
+  title: 한국어 검색
+  title_en: Korean text search
+  summary: 띄어쓰기와 조사, 복합명사 처리, 업무 동의어, 그리고 Nori 같은 특정 분석기와 토큰이 같은지를 다룹니다.
+  tags:
+  - 한국어
+  - 형태소
+  - 분석기
+  - nori
+  - ko.microsoft
+  - ko.lucene
+  - 동의어
+  - korean
+  - analyzer
+- id: identifier-exact-match
+  order: 2
+  prefix: ID
+  title: 식별자·정확 일치
+  title_en: Identifiers and exact match
+  summary: 품번과 조항 번호를 구분 기호와 접미사까지 그대로 보존해 정확히 찾는 요건을 다룹니다.
+  tags:
+  - 식별자
+  - 품번
+  - 조항
+  - 정확일치
+  - normalizer
+  - exact-match
+  - identifier
+- id: access-control-security
+  order: 3
+  prefix: SEC
+  title: 권한·보안
+  title_en: Access control and security
+  summary: 원본 문서 권한 상속, 제외(Deny) 규칙, 행 수준 보안(RLS), 보안 필터, 기밀 컴퓨팅을 다룹니다.
+  tags:
+  - 권한
+  - ACL
+  - RLS
+  - 보안필터
+  - 문서권한
+  - SharePoint
+  - ADLS
+  - confidential-compute
+  - security-trimming
+- id: freshness-sync
+  order: 4
+  prefix: SYNC
+  title: 반영 지연·트랜잭션·동기화
+  title_en: Freshness, transactions and sync
+  summary: 커밋 직후 반영, 권한 회수, 청크 축소와 삭제의 동기화, 부분 갱신을 다룹니다.
+  tags:
+  - 즉시반영
+  - 트랜잭션
+  - 동기화
+  - 삭제추적
+  - 인덱서
+  - push
+  - freshness
+  - transaction
+  - sync
+- id: hybrid-ranking
+  order: 5
+  prefix: HYB
+  title: 키워드·하이브리드·재정렬
+  title_en: Keyword, hybrid and reranking
+  summary: DB 안에서 BM25와 벡터 검색을 결합하는 방법, 점수 결합 방식, 관리형 재정렬, 구절·퍼지 검색을 다룹니다.
+  tags:
+  - BM25
+  - 하이브리드
+  - RRF
+  - 재정렬
+  - semantic-ranker
+  - pg_textsearch
+  - hybrid
+  - rerank
+- id: vector-algorithms-filters
+  order: 6
+  prefix: ALG
+  title: 벡터 알고리즘·필터
+  title_en: Vector algorithms and filters
+  summary: 정확 검색, HNSW, IVFFlat, DiskANN 알고리즘과 조건에 맞는 문서가 적은 필터, 조인 조건을 다룹니다.
+  tags:
+  - HNSW
+  - IVFFlat
+  - DiskANN
+  - exhaustive
+  - 정확검색
+  - prefilter
+  - 필터선택도
+  - pgvector
+  - pg_diskann
+- id: dimensions-embeddings
+  order: 7
+  prefix: DIM
+  title: 차원·임베딩
+  title_en: Dimensions and embeddings
+  summary: 3,072차원 유지, 원본 정밀도 인덱스, 차원 축소(MRL)를 다룹니다.
+  tags:
+  - '3072'
+  - 차원
+  - halfvec
+  - 양자화
+  - MRL
+  - text-embedding-3-large
+  - dimensions
+- id: chunking
+  order: 8
+  prefix: CHK
+  title: 청킹·수집
+  title_en: Chunking and ingestion
+  summary: 관리형 청킹, 토큰 기준 청크 크기, 장문 추출 한도, 표와 레이아웃 보존을 다룹니다.
+  tags:
+  - 청킹
+  - chunking
+  - Text-Split
+  - 토큰
+  - overlap
+  - 인덱서
+  - layout
+  - 추출한도
+- id: data-residency-region
+  order: 9
+  prefix: REG
+  title: 데이터 처리 리전
+  title_en: Data processing region
+  summary: 처리 리전을 Korea Central로 제한할 때 서비스와 임베딩, 재정렬, 레이아웃 추출을 쓸 수 있는지 다룹니다.
+  tags:
+  - 리전
+  - Korea-Central
+  - 데이터상주
+  - 배포유형
+  - Standard
+  - GlobalStandard
+  - DataZone
+  - residency
+- id: scale-capacity
+  order: 10
+  prefix: CAP
+  title: 규모·용량
+  title_en: Scale and capacity
+  summary: 기능 요건을 통과한 후보에만 적용하는 용량, 압축, 서버리스 기준입니다.
+  tags:
+  - 용량
+  - 티어
+  - 파티션
+  - 압축
+  - serverless
+  - capacity
+  - quantization
+- id: operations-dr
+  order: 11
+  prefix: OPS
+  title: 운영·DR
+  title_en: Operations and disaster recovery
+  summary: 가용성 복제본, 리전 간 복구, CMK와 지역 중복 백업, 읽기 확장, 네트워크, 업그레이드, 유휴 비용을 다룹니다.
+  tags:
+  - HA
+  - DR
+  - SLA
+  - 복제본
+  - CMK
+  - 백업
+  - 읽기노드
+  - VNet
+  - PgBouncer
+  - 운영
+- id: existing-db-path
+  order: 12
+  prefix: DB
+  title: 기존 DB 활용 예외
+  title_en: Exception when keeping an existing database
+  summary: 이미 쓰는 SQL Server, MongoDB 호환 DB, Cosmos DB, PostgreSQL의 API를 유지해야 할 때 비교하는 3개 서비스가 맞는지 확인합니다.
+  tags:
+  - Cosmos-DB
+  - DocumentDB
+  - MongoDB
+  - Azure-SQL
+  - PostgreSQL
+  - 기존DB
+  - existing-database

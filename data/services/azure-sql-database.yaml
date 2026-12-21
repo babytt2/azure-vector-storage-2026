@@ -1,0 +1,17 @@
+id: azure-sql-database
+name: Azure SQL Database
+short: Azure SQL
+vendor: azure
+role: existing-db-exception
+role_note: 이미 쓰는 SQL Server(T-SQL) 기반 DB를 유지해야 할 때의 예외 경로입니다. 해당 DB의 벡터 기능을 먼저 확인하며, 이 가이드는 비교·PoC를 제공하지 않습니다.
+order: 5
+kind: 관계형 DB(SQL Server 엔진)
+summary: vector 자료형(float32 1,998 / float16 3,996)과 DiskANN 인덱스(GA 2026-09-29)를 제공합니다.
+facts:
+- text: vector 자료형 최대 차원 float32 1,998, float16 3,996.
+  sources:
+  - S1
+- text: DiskANN 벡터 인덱스 GA(2026-09-29). 공식 선택 가이드(2026-12-08)는 아직 preview로 표기합니다.
+  sources:
+  - S2
+  - G1

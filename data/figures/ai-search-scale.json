@@ -1,0 +1,1171 @@
+{
+ "selectivity": {
+  "10%": {
+   "eligible_rows": 2000
+  },
+  "1%": {
+   "eligible_rows": 200
+  },
+  "0.1%": {
+   "eligible_rows": 20
+  }
+ },
+ "index_definition": {
+  "fields": [
+   "embedding(64)"
+  ]
+ },
+ "index_effective_hnsw": [
+  {
+   "hnswParameters": {
+    "metric": "cosine",
+    "m": 4,
+    "efConstruction": 400,
+    "efSearch": 500
+   }
+  }
+ ],
+ "phases": [
+  {
+   "phase": "immediate",
+   "seconds_after_full_count": 0
+  },
+  {
+   "phase": "immediate",
+   "seconds_after_full_count": 27
+  },
+  {
+   "phase": "immediate",
+   "seconds_after_full_count": 53
+  },
+  {
+   "phase": "after_5min",
+   "seconds_after_full_count": 300
+  },
+  {
+   "phase": "after_5min",
+   "seconds_after_full_count": 326
+  },
+  {
+   "phase": "after_5min",
+   "seconds_after_full_count": 352
+  },
+  {
+   "phase": "after_15min",
+   "seconds_after_full_count": 900
+  }
+ ],
+ "summary": [
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 2,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "immediate",
+   "rep": 3,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 2,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "after_5min",
+   "rep": 3,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 16,
+   "avg_returned_ok": 0.2,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.02,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "0.1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 3,
+   "avg_returned_ok": 2.5,
+   "min_returned_ok": 0,
+   "under_k_ok": 20,
+   "avg_recall_vs_local_exact": 0.25,
+   "min_recall_vs_local_exact": 0.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "1%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "exhaustive_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "hnsw_postfilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 0.995,
+   "min_recall_vs_local_exact": 0.9,
+   "violations": 0
+  },
+  {
+   "phase": "after_15min",
+   "rep": 1,
+   "selectivity": "10%",
+   "mode": "hnsw_prefilter",
+   "requests": 20,
+   "status_counts": {
+    "200": 20
+   },
+   "ok_zero_result": 0,
+   "avg_returned_ok": 10,
+   "min_returned_ok": 10,
+   "under_k_ok": 0,
+   "avg_recall_vs_local_exact": 1.0,
+   "min_recall_vs_local_exact": 1.0,
+   "violations": 0
+  }
+ ],
+ "consistency": {
+  "by_selectivity_mode": {
+   "10%|exhaustive_prefilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "10%|hnsw_prefilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "10%|hnsw_postfilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "1%|exhaustive_prefilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "1%|hnsw_prefilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "1%|hnsw_postfilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "0.1%|exhaustive_prefilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "0.1%|hnsw_prefilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   },
+   "0.1%|hnsw_postfilter": {
+    "queries": 20,
+    "queries_with_identical_ids_in_all_7_runs": 20
+   }
+  }
+ }
+}

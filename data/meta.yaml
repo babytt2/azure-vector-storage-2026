@@ -1,0 +1,62 @@
+title: 비정형 문서 RAG용 Azure 벡터 저장소 선택 가이드
+title_en: Azure vector store selection for unstructured-document RAG — requirement-first decision tree
+version: '1.0'
+as_of: '2026-12-17'
+language: ko
+scope: 신규 비정형 문서 RAG(문서를 청크로 나누고 본문·벡터·권한을 함께 검색)에서 저장소를 고르는 기준입니다. 비교·결정 트리·PoC는 Azure AI Search(Foundry IQ), Azure Database for PostgreSQL Flexible Server(pgvector·pg_diskann), Azure HorizonDB 3개로 한정합니다. Azure SQL Database와 Azure DocumentDB는 이미 쓰는 DB를 유지해야 할 때의 예외 경로로만, Azure Cosmos DB for NoSQL(대화 이력·상태)과 Azure Managed Redis(캐시)는 별도 역할로만 구분합니다.
+core_services:
+- ai-search
+- postgresql-flexible
+- horizondb
+disclaimers:
+- id: as-of
+  text: 공식 문서 근거의 기준일은 2026-12-17이며, 이후 추가한 근거에는 출처별 날짜를 적었습니다. 인용은 받아 둔 시점의 원문과 대조했으므로 설계를 확정하기 전에 각 근거 링크의 최신 내용을 확인하십시오.
+- id: evidence-vs-interpretation
+  text: 공식 문서, 공개 측정, 공급자 발표는 출처가 밝힌 사실입니다. '설계 해석'과 '계산'은 이 가이드가 공식 사실에서 이끌어 낸 판단이며 † 표시로 구분합니다. 문서와 측정 모두로 정할 수 없는 칸은 '미확인'으로, GA 직후인 HorizonDB의 문서 공백은 '추가 확인 필요'로 둡니다.
+- id: verbatim-quotes
+  text: 출처가 있는 근거에는 원문과 글자 단위로 대조한 영문 인용을 붙였습니다. 대조할 때는 공백, 따옴표, 대시, 표 구분자만 정규화했습니다.
+- id: azure-measurement
+  text: Azure 측정은 Korea Central의 전용 리소스에서 합성 데이터로 기능 동작을 확인한 것입니다. 성능, 규모, 비용, SLA를 보증하지 않습니다. 처리 위치, 보장, SLA처럼 측정으로 보일 수 없는 요건은 문서로만 판정합니다.
+- id: no-dataset-redistribution
+  text: MIRACL-ko 같은 외부 평가 데이터셋의 원본은 포함하지 않으며 재배포하지 않습니다. 시험 데이터는 직접 만든 가상 문서입니다.
+- id: not-a-guarantee
+  text: '''지원'' 판정은 해당 기능이 있다는 근거가 있다는 뜻입니다. 고객 데이터에서의 검색 품질, 성능, 가격을 보증하지 않습니다.'
+status_definitions:
+  supported: 해당 기능이 있습니다. 품질과 성능은 고객 데이터 PoC에서 확인합니다.
+  partial: 요건의 일부만 충족하거나, 원본 유형, 티어, 모드에 따라 충족 범위가 제한됩니다. 필수 요건이면 빠지는 조건을 고객이 받아들일 때만 후보로 남깁니다.
+  workaround: 기본 기능만으로는 충족하지 않지만 앱 코드, 별도 저장소, 외부 처리 같은 대체 구성으로 충족할 수 있습니다. 필수 요건이면 추가 설계를 고객이 받아들일 때만 후보로 남깁니다.
+  not-supported: 해당 기능이 없거나 한도를 넘습니다. 필수 요건이면 그 후보는 탈락합니다.
+  unverified: 공식 문서에 근거가 없거나 문서끼리 충돌하고, 측정으로도 정할 수 없는 칸입니다. 통과가 아니며, 필수 요건이면 PoC나 제품팀 확인으로 충족이 확인될 때까지 보류합니다.
+  needs-confirmation: GA 직후라 공식 문서에 아직 설명이 없고 측정으로도 정할 수 없는 칸입니다. 통과가 아니며, 제품팀 확인이나 PoC로 확인할 때까지 보류합니다. HorizonDB 본체 기능의 문서 공백에만 씁니다.
+  out-of-scope: Cosmos DB for NoSQL, Azure SQL Database, Azure DocumentDB처럼 비교 대상이 아닌 기존 DB 경로 서비스에서 조사하지 않은 칸입니다. 미지원이라는 뜻이 아닙니다.
+verification_methods:
+  doc: 판정 근거가 공식 문서뿐입니다. 공식 사실에서 이끌어 낸 설계 해석(†)도 여기에 들어갑니다.
+  doc+measured: 공식 문서로 판정했고, Azure 측정이 그 서비스에서 판정 내용을 직접 보여 줬습니다. 지원, 부분 지원, 대체 구성은 적은 방법대로 동작했고, 미지원은 실제로 실패했습니다.
+  measured: 공식 문서에 설명이 없거나 문서끼리 충돌해 Azure 측정 결과로 판정했습니다.
+measurement_premises:
+- 모든 측정은 2026-12-18부터 2026-12-20까지 Korea Central 리소스에서 했습니다.
+- 고객 데이터가 아니라 직접 만든 합성 데이터를 썼습니다. 규모가 작은 기능 확인이며 성능, 규모, 비용 비교가 아닙니다.
+- 측정 요청은 일본 동부의 Azure VM에서 보냈습니다. 지연 시간에는 리전 사이 왕복이 들어 있으며, Korea Central 안의 처리 시간이나 단일 리전 처리를 보여 주지 않습니다.
+- 같은 주제를 여러 번 쟀다면 조건과 응답 상태를 모두 기록한 마지막 결과를 씁니다.
+evidence_type_definitions:
+  official-doc: Microsoft Learn, PostgreSQL과 pgvector 업스트림 같은 공식 문서입니다.
+  public-measurement: 공급자가 측정 조건과 함께 공개한 측정 결과입니다.
+  vendor-claim: 공급자의 발표나 블로그에 나온 주장입니다. 세부 조건이 부족하거나 독립적으로 검증되지 않았습니다.
+  poc-measured: 이 가이드를 위해 Azure에서 직접 실행한 측정입니다. 공식 문서에 설명이 없거나 문서끼리 충돌할 때 기능 동작 여부의 판정 근거로 씁니다.
+  project-calculation: 이 가이드가 직접 한 산술입니다. Azure에서 실행한 결과가 아닙니다.
+  design-interpretation: 공식 근거를 바탕으로 이 가이드가 내린 설계 해석입니다.
+  community-unofficial: 개인 블로그나 Q&A 같은 비공식 사례입니다. 참고용으로만 씁니다.
+measurement_policy:
+  text: 공식 문서에 설명이 없거나 문서끼리 충돌하면 Azure 측정 결과로 기능 동작 여부를 판정합니다. 측정으로 정한 칸은 '실측'으로 표시합니다.
+  doc_only_requirements:
+  - REG-01
+  - REG-02
+  - REG-03
+  - REG-04
+  - OPS-01
+  unmeasurable_requirements:
+  - REG-01
+  - REG-02
+  - REG-03
+  - OPS-01
+  doc_only_reason: 처리 위치, 리전 안 처리 보장, SLA는 호출 성공이나 소규모 측정으로 증명할 수 없으므로 문서로만 판정합니다.

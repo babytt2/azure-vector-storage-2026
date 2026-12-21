@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/meta.schema.json",
+  "type": "object",
+  "required": [
+    "title",
+    "version",
+    "as_of",
+    "language",
+    "scope",
+    "disclaimers",
+    "status_definitions",
+    "evidence_type_definitions",
+    "core_services",
+    "measurement_policy",
+    "verification_methods",
+    "measurement_premises"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+    },
+    "language": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "disclaimers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "audience": {
+            "enum": [
+              "customer",
+              "records"
+            ],
+            "description": "records 는 작성·검증 기록에만 싣습니다. 없으면 고객 문서와 기록 모두에 싣습니다."
+          }
+        }
+      }
+    },
+    "status_definitions": {
+      "type": "object",
+      "required": [
+        "supported",
+        "partial",
+        "workaround",
+        "not-supported",
+        "unverified",
+        "needs-confirmation",
+        "out-of-scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "supported": {
+          "type": "string"
+        },
+        "partial": {
+          "type": "string"
+        },
+        "workaround": {
+          "type": "string"
+        },
+        "not-supported": {
+          "type": "string"
+        },
+        "unverified": {
+          "type": "string"
+        },
+        "out-of-scope": {
+          "type": "string"
+        },
+        "needs-confirmation": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_type_definitions": {
+      "type": "object",
+      "required": [
+        "official-doc",
+        "public-measurement",
+        "vendor-claim",
+        "poc-measured",
+        "project-calculation",
+        "design-interpretation",
+        "community-unofficial"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "official-doc": {
+          "type": "string"
+        },
+        "public-measurement": {
+          "type": "string"
+        },
+        "vendor-claim": {
+          "type": "string"
+        },
+        "poc-measured": {
+          "type": "string"
+        },
+        "project-calculation": {
+          "type": "string"
+        },
+        "design-interpretation": {
+          "type": "string"
+        },
+        "community-unofficial": {
+          "type": "string"
+        }
+      }
+    },
+    "core_services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "measurement_policy": {
+      "type": "object",
+      "required": [
+        "text",
+        "doc_only_requirements",
+        "doc_only_reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "doc_only_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "doc_only_reason": {
+          "type": "string"
+        },
+        "unmeasurable_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "처리 위치·보장·SLA처럼 측정으로 판정 내용을 보일 수 없어 확인 방법이 항상 '문서'인 요건"
+        }
+      }
+    },
+    "verification_methods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc",
+        "doc+measured",
+        "measured"
+      ],
+      "properties": {
+        "doc": {
+          "type": "string"
+        },
+        "doc+measured": {
+          "type": "string"
+        },
+        "measured": {
+          "type": "string"
+        }
+      }
+    },
+    "measurement_premises": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,510 @@
+category: vector-algorithms-filters
+requirements:
+- id: ALG-01
+  title: 정확 검색(전수, exact kNN)
+  question: 접근이 허용된 문서 가운데 거리가 가장 가까운 k개를 빠짐없이 받을 수 있나요?
+  stage: gate
+  tags:
+  - 정확검색
+  - exhaustive
+  - exact-knn
+  - 전수검색
+  - ground-truth
+  poc:
+  - ANN
+  - FLT
+  - F-2
+  note: 압축된 벡터로 검색하거나 ANN 상위 후보만 다시 정렬하는 방식은 원본 전체를 전수 검색하는 것과 다릅니다. 또한 상위 k개(top-k)를 구한다고 해서 관련 문서를 모두 찾는다는 뜻은 아닙니다.
+  services:
+    ai-search:
+      status: supported
+      how: HNSW로 색인한 필드에도 질의에 `exhaustive:true`를 지정할 수 있으며, preFilter(검색 전 필터)를 명시해 함께 씁니다.
+      constraints:
+      - '`discardOriginals`를 쓴 필드에 `exhaustive:true`로 질의하면 400 오류가 났습니다. `stored:false` 필드의 동작은 문서에 없고, 결과 파일에도 질의 모드가 남지 않아 확인되지 않았습니다.'
+      evidence:
+      - source: A11
+        type: official-doc
+        claim: 벡터 쿼리에 exhaustive:true를 지정하면 전수 검색을 수행합니다.
+        quotes:
+        - vectorQueries.exhaustive (optional) invokes exhaustive KNN at query time, even if the field is indexed for HNSW.
+        - Exhaustive K-Nearest Neighbors (KNN), which performs a brute-force scan of the entire vector space.
+    postgresql-flexible:
+      status: supported
+      how: 권한과 기간 조건을 건 뒤 정확한 거리 순으로 정렬합니다. ANN 인덱스를 쓰지 않았는지는 `EXPLAIN (ANALYZE, BUFFERS)`로 확인합니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: pgvector는 인덱스 없이 거리 순으로 정렬해 정확한 최근접 검색을 합니다.
+        quotes:
+        - By default, pgvector performs exact nearest neighbor search, which provides perfect recall.
+        - SELECT * FROM items ORDER BY embedding <-> '[3,1,2]' LIMIT 5;
+    horizondb:
+      status: supported
+      how: PG Flexible과 같은 SQL로 정확 검색을 합니다.
+      evidence:
+      - source: H7
+        type: official-doc
+        claim: 확장 버전 표에 pgvector가 있습니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods.
+    cosmos-db-nosql:
+      status: out-of-scope
+      how: 주 검토 대상이 아닌 기존 DB 경로 서비스이며 이 칸은 조사하지 않았습니다(범위 밖). flat 인덱스(최대 505차원)가 있으나 정확 검색 여부는 검증 자료에 명시되지 않았습니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: 인덱스 유형 flat·quantizedFlat·diskANN, flat 최대 505차원
+        quotes:
+        - flat | Stores vectors on the same index as other indexed properties. | 505 | quantizedFlat | Quantizes (compresses) vectors before storing on the index. This can improve latency and throughput at the cost of a small amount of accuracy. | 4096 | diskANN | Creates an index based on DiskANN for fast and efficient approximate search. | 4096
+        - Vector searches with a flat index are brute-force searches and produce 100% accuracy or recall.
+        - Vectors indexed with the flat index type can be at most 505 dimensions.
+- id: ALG-02
+  title: HNSW 인덱스 지정
+  question: HNSW 알고리즘을 쓸 수 있나요? 알고리즘 자체보다 HNSW로 얻던 낮은 지연과 높은 재현율이 목적일 수도 있습니다.
+  stage: gate
+  tags:
+  - HNSW
+  - ANN
+  - m
+  - ef_search
+  poc:
+  - ANN
+  - CAP
+  note: 알고리즘 이름 자체가 필수인지, 재현율 95%처럼 그 알고리즘으로 얻던 결과가 필수인지 먼저 구분합니다. 제품마다 기본 탐색 폭이 다르므로 같은 재현율에서 비교합니다.
+  services:
+    ai-search:
+      status: supported
+      how: HNSW 벡터 프로필을 사용합니다.
+      evidence:
+      - source: A11
+        type: official-doc
+        claim: AI Search는 ANN 알고리즘으로 HNSW를 씁니다.
+        quotes:
+        - Foundry IQ (Azure AI Search) uses HNSW for its ANN algorithm.
+        - Hierarchical Navigable Small World (HNSW), which performs an Approximate Nearest Neighbor (ANN) search.
+    postgresql-flexible:
+      status: supported
+      how: pgvector의 HNSW 인덱스를 사용합니다. IVFFlat과 달리 학습 단계가 없어 데이터를 넣기 전에도 만들 수 있습니다.
+      constraints:
+      - vector 타입 인덱스는 2,000차원까지입니다. 차원 한도는 임베딩 차원 요건에서 자세히 다룹니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: pgvector는 HNSW를 지원하고, vector 타입 인덱스는 2,000차원까지입니다.
+        quotes:
+        - '- `vector` - up to 2,000 dimensions'
+        - An HNSW index creates a multilayer graph.
+        - an index can be created without any data in the table since there isn't a training step like IVFFlat.
+    horizondb:
+      status: supported
+      how: pgvector의 HNSW 인덱스를 사용합니다.
+      evidence:
+      - source: H7
+        type: official-doc
+        claim: pgvector 확장을 제공합니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods.
+    cosmos-db-nosql:
+      status: not-supported
+      how: 제공 인덱스는 flat·quantizedFlat·diskANN입니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: 벡터 인덱스 유형 flat·quantizedFlat·diskANN
+        quotes:
+        - 'You can specify the following types of vector index policies:'
+        - flat | Stores vectors on the same index as other indexed properties. | 505 | quantizedFlat | Quantizes (compresses) vectors before storing on the index. This can improve latency and throughput at the cost of a small amount of accuracy. | 4096 | diskANN | Creates an index based on DiskANN for fast and efficient approximate search. | 4096
+    azure-sql-database:
+      status: not-supported
+      how: 제공 벡터 인덱스는 DiskANN입니다.
+      evidence:
+      - source: S2
+        type: official-doc
+        claim: DiskANN 벡터 인덱스
+        quotes:
+        - A DiskANN vector index provides an approximate nearest-neighbor search path designed to identify relevant candidates efficiently as the dataset grows.
+        - Today, we are announcing the general availability of DiskANN Vector Index & Search across Azure SQL Database, Azure SQL Managed Instance with the always-up-to-date update policy, and SQL database in Microsoft Fabric.
+      - source: G1
+        type: official-doc
+        claim: Azure SQL 인덱스 DiskANN
+        quotes:
+        - DiskANN | Yes | Yes1 | Yes2 | No | No | Yes3
+        - HNSW | No | Yes1 | Yes | Yes5 | Yes | No
+        - Native DiskANN vector indexing is in preview.
+    documentdb:
+      status: supported
+      how: HNSW 인덱스를 사용합니다.
+      evidence:
+      - source: D1
+        type: official-doc
+        claim: IVF·HNSW·DiskANN 인덱스
+        quotes:
+        - 'Supported indexing methods: IVFFLAT, HNSW, and DiskANN.'
+- id: ALG-03
+  title: IVFFlat 계열 인덱스(lists·probes)
+  question: 기존 pgvector ivfflat 인덱스와 lists, probes 설정을 그대로 쓸 수 있나요?
+  stage: gate
+  tags:
+  - IVFFlat
+  - IVF
+  - lists
+  - probes
+  - pgvector
+  poc:
+  - ANN
+  - PORT
+  services:
+    ai-search:
+      status: not-supported
+      how: AI Search는 HNSW와 정확 검색만 제공하므로 IVFFlat 인덱스를 옮길 경로가 없습니다.
+      evidence:
+      - source: A11
+        type: official-doc
+        claim: 벡터 검색 알고리즘으로 HNSW와 exhaustive KNN을 제공합니다.
+        quotes:
+        - 'Vector search algorithms include:'
+        - Exhaustive K-Nearest Neighbors (KNN), which performs a brute-force scan of the entire vector space.
+        - Hierarchical Navigable Small World (HNSW), which performs an Approximate Nearest Neighbor (ANN) search.
+    postgresql-flexible:
+      status: supported
+      how: 대표 데이터를 먼저 적재한 뒤 IVFFlat 인덱스를 만듭니다.
+      constraints:
+      - 데이터 분포가 바뀌면 목록(list)별 쏠림과 재현율을 다시 점검합니다.
+      evidence:
+      - source: P1
+        type: official-doc
+        claim: vector 0.8.7 확장을 제공합니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods. 0.8.7
+      - source: P9
+        type: official-doc
+        claim: pgvector IVFFlat은 lists와 probes로 조정하며, 데이터를 넣은 뒤에 만들라고 안내합니다.
+        quotes:
+        - 1. Create the index *after* the table has some data
+        - Choose an appropriate number of lists - a good place to start is `rows / 1000` for up to 1M rows and `sqrt(rows)` for over 1M rows
+        - Specify the number of probes (1 by default)
+    horizondb:
+      status: supported
+      how: 실제 서버의 확장 버전과 실행 계획을 확인한 뒤 같은 DDL을 실행합니다.
+      constraints:
+      - 실제 서버의 pgvector 버전과 실행 계획을 먼저 확인해야 합니다.
+      evidence:
+      - source: H7
+        type: official-doc
+        claim: pgvector 확장을 제공합니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods.
+    cosmos-db-nosql:
+      status: not-supported
+      how: 제공 인덱스는 flat·quantizedFlat·diskANN입니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: 벡터 인덱스 유형 flat·quantizedFlat·diskANN
+        quotes:
+        - 'You can specify the following types of vector index policies:'
+        - flat | Stores vectors on the same index as other indexed properties. | 505 | quantizedFlat | Quantizes (compresses) vectors before storing on the index. This can improve latency and throughput at the cost of a small amount of accuracy. | 4096 | diskANN | Creates an index based on DiskANN for fast and efficient approximate search. | 4096
+    azure-sql-database:
+      status: not-supported
+      how: 제공 벡터 인덱스는 DiskANN입니다.
+      evidence:
+      - source: G1
+        type: official-doc
+        claim: Azure SQL 인덱스 DiskANN
+        quotes:
+        - DiskANN | Yes | Yes1 | Yes2 | No | No | Yes3
+        - IVFFlat | No | Yes | Yes | No | No | No
+        - Native DiskANN vector indexing is in preview.
+    documentdb:
+      status: supported
+      how: IVF 인덱스를 사용합니다. MongoDB API이므로 pgvector DDL 이식은 아닙니다.
+      evidence:
+      - source: D1
+        type: official-doc
+        claim: IVF 인덱스 제공
+        quotes:
+        - 'Supported indexing methods: IVFFLAT, HNSW, and DiskANN.'
+        - Inverted File (IVF) indexing is a method that organizes vectors into clusters.
+- id: ALG-04
+  title: DiskANN 알고리즘 지정(메모리 예산 내 대용량)
+  question: HNSW의 메모리와 빌드 비용이 예산을 넘어 DiskANN을 쓰고 싶습니다. 지원되나요?
+  stage: gate
+  tags:
+  - DiskANN
+  - pg_diskann
+  - 메모리
+  - PQ
+  - l_value_ib
+  poc:
+  - ANN
+  - CAP
+  - F-5
+  note: 청크 수만 보고 전환하지 않습니다. 탐색량과 I/O, 캐시가 덜 찬 상태의 첫 쿼리까지 측정합니다. 압축을 허용한다면 AI Search의 양자화도 후보가 되며, '벡터 압축(양자화)으로 저장량 절감' 요건에서 다룹니다.
+  services:
+    ai-search:
+      status: not-supported
+      how: DiskANN은 제공하지 않습니다. 메모리를 줄이는 것이 목적이라면 양자화를 대안으로 검토합니다.
+      evidence:
+      - source: A11
+        type: official-doc
+        claim: 벡터 검색 알고리즘으로 HNSW와 exhaustive KNN을 제공합니다.
+        quotes:
+        - 'Vector search algorithms include:'
+        - Exhaustive K-Nearest Neighbors (KNN), which performs a brute-force scan of the entire vector space.
+        - Hierarchical Navigable Small World (HNSW), which performs an Approximate Nearest Neighbor (ANN) search.
+      - source: A2
+        type: official-doc
+        claim: 스칼라 양자화와 이진 양자화를 지원합니다.
+        quotes:
+        - Foundry IQ (Azure AI Search) supports scalar and binary quantization for reducing the size of vectors in a search index.
+    postgresql-flexible:
+      status: supported
+      how: pg_diskann을 사용하며, 인덱스를 만들 때 `l_value_ib` 값을 생략하지 않고 적습니다.
+      constraints:
+      - '`l_value_ib` 기본값이 문서마다 다릅니다. pg_diskann 사용법 문서는 100, pgvector 성능 최적화 문서는 50으로 적습니다.'
+      - 실측에서도 값을 지정하지 않은 인덱스는 `pg_class.reloptions`가 비어 있어 실제 값을 알 수 없었습니다. 재현성을 위해 값을 명시하는 것을 권장합니다.
+      - PQ(제품 양자화)는 Preview입니다.
+      - PQ를 쓰지 않을 때의 최대 차원은 문서에 없습니다.
+      - 발표 자료의 '최대 96배'는 3,072차원 벡터를 PQ로 압축했을 때의 산술값이라 인용하지 않습니다.
+      evidence:
+      - source: P2
+        type: official-doc
+        claim: pg_diskann 사용법 문서는 l_value_ib 기본값을 100으로 적고, PQ를 Preview로 표시합니다.
+        quotes:
+        - The pg_diskann extension adds support for using DiskANN for efficient vector indexing and searching.
+        - 'l_value_ib: Size of the search list during index build. The default value is 100.'
+        - Scale efficiently with Quantization (Preview)
+      - source: P10
+        type: official-doc
+        claim: 이 문서는 l_value_ib 기본값을 50으로 적어 사용법 문서와 다릅니다.
+        quotes:
+        - 'l_value_ib: The size of the search list during index build (Defaults to 50)'
+      - source: P3
+        type: vendor-claim
+        claim: 768차원 벡터 3,500만 개를 8코어, 32GB 장비에서 시험해 HNSW보다 메모리는 약 1/32, 재현율 95%에서 지연은 최대 1/10이라고 발표했습니다.
+        quotes:
+        - In our internal testing, we use pg_diskann on Azure Postgres to build an index of 35 million 768D vectors and ran benchmarking queries on an 8-core 32GB machine.
+        - 'The results were: 32x lower memory footprint than using pgvector''s HNSW'
+        - Also, compared to standard HSNW, pg_diskann delivers up to 10x lower latency @ 95% recall
+    horizondb:
+      status: supported
+      how: 구면 양자화(SQ)를 쓰는 DiskANN을 사용하며, 압축 정도는 `sq_bits`로 정합니다.
+      constraints:
+      - PG Flexible과는 양자화 방식과 매개변수가 다릅니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: DiskANN 인덱스를 제공하며, 구면 양자화의 차원당 비트 수를 sq_bits로 정합니다.
+        quotes:
+        - The pg_diskann extension adds support for using DiskANN for efficient vector indexing and searching.
+        - 'sq_bits: Number of bits per dimension for spherical quantization. The default value is 4. Lower values yield higher compression.'
+      - source: H-BENCH
+        type: public-measurement
+        claim: VectorDBBench의 Cohere 데이터 100만 건과 1,000만 건으로 DiskANN SQ와 HNSW를 같은 재현율에서 비교한 방법을 공개했습니다. 벡터는 768차원, 거리는 cosine, 검색 건수는 top-100입니다. GA 발표의 배수와 같은 실험인지 알 수 없어 수치는 인용하지 않습니다.
+        quotes:
+        - Our latest benchmarks used VectorDBBench with Cohere datasets of 768-dimensional vectors, cosine distance, and top-100 retrieval, comparing the two at matched recall.
+        - DiskANN Spherical Quantization (SQ) versus HNSW at one and ten million vectors
+    cosmos-db-nosql:
+      status: supported
+      how: diskANN 인덱스(샤딩 DiskANN 포함)를 사용합니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: diskANN 인덱스
+        quotes:
+        - The diskANN index is a separate index defined specifically for vectors using DiskANN, a suite of high performance vector indexing algorithms developed by Microsoft Research.
+        - diskANN | Creates an index based on DiskANN for fast and efficient approximate search.
+      - source: C-SD
+        type: official-doc
+        claim: Sharded DiskANN
+        quotes:
+        - Sharded DiskANN is a feature that allows a user to manually shard (or partition) a DiskANN vector index into smaller or more manageable indexes that are more efficient to search through.
+    azure-sql-database:
+      status: supported
+      how: DiskANN 벡터 인덱스(GA 2026-09-29)를 사용합니다.
+      evidence:
+      - source: S2
+        type: official-doc
+        claim: DiskANN 벡터 인덱스 GA
+        quotes:
+        - Today, we are announcing the general availability of DiskANN Vector Index & Search across Azure SQL Database, Azure SQL Managed Instance with the always-up-to-date update policy, and SQL database in Microsoft Fabric.
+        - September 29th, 2026
+    documentdb:
+      status: supported
+      how: DiskANN 인덱스를 사용합니다.
+      evidence:
+      - source: D1
+        type: official-doc
+        claim: DiskANN 인덱스
+        quotes:
+        - 'Supported indexing methods: IVFFLAT, HNSW, and DiskANN.'
+- id: ALG-05
+  title: 조건에 맞는 문서가 0.1~1%인 필터에서 k건 확보
+  question: 부서나 테넌트 조건에 맞는 문서가 전체의 0.1~1%뿐입니다. 이런 필터를 걸어도 요청한 건수를 모자람 없이 받을 수 있나요?
+  stage: gate
+  tags:
+  - 필터선택도
+  - prefilter
+  - postfilter
+  - under-fetch
+  - iterative_scan
+  - 권한필터
+  poc:
+  - FLT
+  - S-2
+  note: 권한 조건에 맞는 문서가 k개 이상 있다는 전제의 요건입니다. 정확 검색과 근사 검색은 나누어 판단합니다. 결과 건수를 채우는 것과 그 결과가 정확 검색과 같은 문서인지(재현율)는 별개입니다. 어떤 조건에서도 k건을 보장하는 서비스는 없습니다.
+  services:
+    ai-search:
+      status: supported
+      how: 정확 검색(exhaustive)이나 HNSW에 preFilter(검색 전에 필터 적용)를 써서 허용된 문서 가운데 상위 k건을 구합니다. 측정에서는 조건에 맞는 문서가 0.1%일 때도 두 방식 모두 10건을 반환했고, 정확한 상위 10건과 같았습니다.
+      constraints:
+      - 공개 벤치마크에서 조건에 맞는 문서가 2% 미만일 때 preFilter의 처리량(QPS)은 postFilter(검색 후 필터)의 약 1/7이었습니다.
+      - 문서는 preFilter를 쓰면 조건에 맞는 문서가 색인에 있는 한 k건을 반환한다고 설명합니다.
+      - 운영 코드는 응답 상태와 결과 수를 함께 기록하고, 결과가 k건보다 적으면 정확 검색으로 다시 묻습니다.
+      evidence:
+      - source: A9
+        type: official-doc
+        claim: 필터를 적용하는 시점에 따라 preFilter와 postFilter 두 방식을 제공합니다.
+        quotes:
+        - 'In Foundry IQ (Azure AI Search), you can use a filter expression to add inclusion or exclusion criteria to a vector query. You can also specify a filtering mode that applies the filter:'
+        - Before query execution, known as prefiltering.
+        - After query execution, known as postfiltering.
+        - Prefiltering guarantees that k results are returned if they exist in the index.
+      - source: A9
+        type: public-measurement
+        claim: 문서 100만 건과 1,536차원 벡터를 S2 서비스의 1파티션, 1복제본에서 시험했습니다. 조건에 맞는 문서가 2% 미만이면 preFilter 처리량이 약 1/7로 떨어졌고, 절대 QPS는 제시하지 않았습니다.
+        quotes:
+        - Medium (1 million documents, 25-GB index, 1,536 dimensions)
+        - For the small and medium workloads, we used a Standard 2 (S2) service with one partition and one replica.
+        - When filtering less than 2% of the dataset, prefiltering was about seven times slower.
+    postgresql-flexible:
+      status: supported
+      how: 인덱스 없이 거리 순으로 정렬하는 정확 검색으로 허용된 문서 가운데 상위 k건을 구합니다. 근사 검색에서는 반복 탐색(iterative scan)을 켜서 결과가 모자라는 문제를 줄입니다. 반복 탐색도 `hnsw.max_scan_tuples`(기본 20,000) 같은 상한에 닿으면 멈추므로 k건보다 적게 나올 수 있습니다.
+      constraints:
+      - pgvector 0.8.7 소스 코드에서 `hnsw.iterative_scan` 기본값은 off이며, README에는 기본값이 적혀 있지 않습니다.
+      - 10건을 채웠더라도 정확 검색과 같은 문서인지(재현율)는 별도로 측정해야 합니다.
+      - 공개 사례에서 조건에 맞는 행이 0.7%일 때 LIMIT 10 질의가 2행만 반환했고, 다른 사례에서는 0행을 반환했습니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: 근사 인덱스에서는 필터가 인덱스 탐색 뒤에 적용되어 결과가 모자랄 수 있으며, 반복 탐색으로 이를 보완합니다.
+        quotes:
+        - With approximate indexes, queries with filtering can return less results since filtering is applied *after* the index is scanned.
+        - Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found
+        - Specify the max number of tuples to visit (20,000 by default)
+      - source: P9-SRC
+        type: official-doc
+        claim: 소스 코드 src/hnsw.c에서 hnsw.iterative_scan 기본값은 off입니다.
+        quotes:
+        - NULL, &hnsw_iterative_scan, HNSW_ITERATIVE_SCAN_OFF, hnsw_iterative_scan_options, PGC_USERSET, 0, NULL, NULL, NULL);
+        - HNSW_ITERATIVE_SCAN_OFF, false},
+      - source: P2
+        type: official-doc
+        claim: pg_diskann도 원하는 건수가 찰 때까지 그래프를 반복 탐색합니다.
+        quotes:
+        - 'diskann.iterative_search: Controls the search behavior.'
+        - 'relaxed_order (default): Lets diskann iteratively search the graph in batches of diskann.l_value_is, until the desired number of tuples, possibly limited by LIMIT clause, are yielded.'
+      - source: U-PGV-UNDER1
+        type: community-unofficial
+        claim: 청크 48만 개 중 조건에 맞는 행이 0.7%일 때 결과가 모자랐고, 반복 탐색(iterative scan)으로 해결했습니다.
+        quotes:
+        - On a PostgreSQL 17 document retrieval table holding roughly 480,000 embedded chunks
+        - Because 'radiology' accounts for 0.7% of all chunks, 38 of those 40 candidates belong to other departments and get discarded—leaving only 2 rows when the index scan halts.
+        - pgvector 0.8.0 added iterative HNSW index scans that keep expanding discarded graph neighborhoods until LIMIT is satisfied or max_scan_tuples is reached.
+      - source: U-PGV-UNDER2
+        type: community-unofficial
+        claim: WHERE 필터를 쓰자 반환 행이 모자랐던 사례입니다.
+        quotes:
+        - I asked PostgreSQL for the ten nearest vectors in one category. Five hundred two rows were in that category, and it returned zero rows.
+        - The filter runs after the index. An HNSW index scan hands over a fixed list of candidates (hnsw.ef_search, default 40), and the WHERE is applied to that list.
+    horizondb:
+      status: partial
+      how: 같은 테이블의 조건은 DiskANN이 인덱스를 탐색하는 중에 처리합니다.
+      constraints:
+      - 조인한 권한 테이블의 조건은 인덱스 안에서 처리된다고 가정하지 않습니다. 이 내용은 '조인·RLS 권한 조건을 벡터 탐색 중에 처리' 요건에서 다룹니다.
+      - 문서에는 플래너가 자동으로 쓴다는 설명과 `SET diskann.enable_filter_hook`을 켜라는 안내가 함께 있습니다.
+      - 실측에서 이 설정의 기본값은 켜져 있었고, 켠 상태에서는 같은 테이블 조건의 결과가 설정을 끈 경우보다 정확 검색과 덜 겹쳤습니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: 같은 테이블 조건은 인덱스 탐색 중에 평가하며, enable_filter_hook 설정을 안내합니다.
+        quotes:
+        - SET diskann.enable_filter_hook = 'true';
+        - Predicate is evaluated inside the index walk. The index keeps fetching matching candidates until LIMIT is satisfied.
+- id: ALG-06
+  title: 조인·RLS 권한 조건을 벡터 탐색 중에 처리
+  question: 권한 정보가 별도 테이블이나 RLS 정책에 있습니다. 조인이나 RLS 조건을 벡터 탐색 중에 적용할 수 있나요?
+  stage: gate
+  tags:
+  - 조인필터
+  - RLS
+  - 권한테이블
+  - DiskANN
+  - filter-hook
+  poc:
+  - FLT
+  - F-4
+  - S-2
+  services:
+    ai-search:
+      status: workaround
+      how: 권한 정보를 검색 문서의 필터 가능(filterable) 필드에 복사해 두고 preFilter(검색 전 필터)로 적용합니다.
+      evidence:
+      - type: design-interpretation
+        claim: 검색용 사본에 권한 필드를 두고 필터링하는 설계입니다.
+      - source: A9
+        type: official-doc
+        claim: 벡터 쿼리 필터는 인덱스의 filterable 비벡터 필드에만 적용되며, 벡터 필드 자체는 필터할 수 없습니다.
+        quotes:
+        - Filters apply to filterable nonvector fields, either string or numeric, to include or exclude search documents based on filter criteria.
+        - Vector fields themselves aren't filterable, but you can use filters on other fields in the same index to narrow the documents considered for vector search.
+      - source: A-SEC
+        type: official-doc
+        claim: 권한 식별자를 filterable 필드에 두고, 그 권한으로 볼 수 있는 내용을 같은 문서에 넣는 보안 필터 패턴입니다. 권한 조건을 검색 문서에 복사해 두는 방식의 근거입니다.
+        quotes:
+        - Set the field's filterable attribute set to true.
+        - Other fields in the same document should provide the content that's accessible to that group or user.
+        - Your application must authenticate users, obtain trusted principal and grant values, apply filters to every query, and prevent bypasses.
+    postgresql-flexible:
+      status: partial
+      how: pgvector 0.8.7 README에 따르면 근사 인덱스에서는 필터가 인덱스 탐색이 끝난 뒤 적용됩니다. PostgreSQL 행 수준 보안(RLS)은 사용자별로 반환할 행을 제한합니다. DiskANN 인덱스와 RLS를 함께 쓴 실측에서 RLS 조건은 실행 계획에 Filter로 표시됐지만, 이것만으로는 인덱스 탐색 중에 평가되는지 알 수 없었습니다. 권한 표를 조인한 조건은 반복 탐색(strict_order)을 켠 HNSW에서 같은 테이블 조건과 같은 결과였습니다.
+      constraints:
+      - pgvector에서 근사 인덱스를 쓸 때 WHERE 필터는 인덱스 스캔 후에 적용됩니다.
+      - 0.8.0부터는 반복 탐색(iterative index scan)을 켜면 필터 뒤 결과가 모자랄 때 인덱스를 더 탐색합니다.
+      - RLS 정책은 일반 질의가 반환할 행을 사용자별로 제한하는 기능입니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: pgvector 근사 인덱스에서 WHERE 필터는 인덱스 스캔 뒤에 적용되며, 0.8.0부터는 반복 탐색(iterative index scan)으로 보완할 수 있습니다.
+        quotes:
+        - With approximate indexes, filtering is applied *after* the index is scanned.
+        - Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found
+      - source: PG-RLS
+        type: official-doc
+        claim: PostgreSQL 행 수준 보안 정책은 사용자별로 반환되는 행을 제한합니다.
+        quotes:
+        - tables can have row security policies that restrict, on a per-user basis, which rows can be returned by normal queries
+      - source: P1
+        type: official-doc
+        claim: Flexible Server 확장 목록에 vector 0.8.7이 있습니다. 이 행이 어느 PostgreSQL 버전에 해당하는지는 추출 과정에서 빠졌습니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods. 0.8.7
+    horizondb:
+      status: partial
+      how: DiskANN 고급 필터는 같은 테이블의 조건을 인덱스 탐색 중에 평가하고, 조인 조건은 벡터 검색이 끝난 뒤 평가합니다. 행 수준 보안(RLS)은 문서에 나오지만, DiskANN 탐색과 함께 쓸 때의 평가 순서는 문서에 없습니다. 실측에서 RLS를 건 테이블을 DiskANN 인덱스로 검색한 결과는 정답과 같았지만, 실행 계획만으로는 RLS 조건이 탐색 중에 평가되는지 알 수 없었습니다. 권한 표를 조인한 조건은 규모를 키운 실측에서, 같은 테이블 조건에 `diskann.enable_filter_hook` 기본값을 쓴 경우보다 정확 검색과 더 많이 겹쳤습니다. 조건에 맞는 문서가 적은 RLS에서 결과가 모자라는지는 규모 있는 데이터로 측정해야 합니다.
+      constraints:
+      - DiskANN 필터 조건은 인덱스된 벡터와 같은 테이블의 컬럼을 참조해야 합니다.
+      - 조인은 벡터 검색이 끝난 뒤 평가됩니다.
+      - 행 수준 보안은 PostgreSQL RLS 정책으로 정의하라고 안내합니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: DiskANN 필터는 같은 테이블 조건만 인덱스 탐색에 반영하고, 조인은 벡터 검색이 끝난 뒤 평가한다고 명시합니다.
+        quotes:
+        - Predicates must reference columns of the same table as the indexed vector.
+        - The system evaluates joins after the vector search completes.
+      - source: N-HZ-05
+        type: official-doc
+        claim: 권한이 행 단위로 정해질 때 PostgreSQL RLS 정책을 정의하도록 안내합니다.
+        quotes:
+        - Define PostgreSQL row-level security policies when authorization depends on row ownership, tenant boundaries, or classified data access.

@@ -1,0 +1,3083 @@
+{
+ "method": "원문 페이지를 받아 텍스트화한 뒤 공백·따옴표·대시·표 구분자만 정규화하고 부분 문자열 일치로 확인",
+ "records": {
+  "0044cd2edc4311ee": {
+   "source": "H-POOLSTART",
+   "url": "https://learn.microsoft.com/en-us/rest/api/horizondb/pools/start?view=rest-horizondb-2026-10-01-preview",
+   "checked_at": "2026-12-20T09:59:35Z",
+   "quote": "Starts a stopped HorizonDB pool. Power operations are supported only at pool scope in this API version; there is no cluster-level start action."
+  },
+  "005b460fe5456951": {
+   "source": "H-REL",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-horizondb",
+   "checked_at": "2026-12-18T13:30:47Z",
+   "quote": "For clusters in paired regions, you can configure geo-redundant backups to recover to a new cluster in any region where Azure HorizonDB is available after a region-wide failure."
+  },
+  "00c5afd639975b53": {
+   "source": "Q-DUP",
+   "url": "https://learn.microsoft.com/en-ie/answers/questions/2259924/azure-ai-search-vector-index-showing-search-answers-are-in-triplicate",
+   "checked_at": "2026-12-18T02:57:07Z",
+   "quote": "could please enable deletion tracking and re-run the indexer."
+  },
+  "00d144753f58f568": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found"
+  },
+  "01341717bd3aaf1e": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "You can specify the following types of vector index policies:"
+  },
+  "01836fe866b8669a": {
+   "source": "CH-2",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-services-blog/azure-cognitive-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167",
+   "checked_at": "2026-12-18T02:42:58Z",
+   "quote": "512 input tokens per vector 42.4 1024 input tokens per vector 37.5"
+  },
+  "01b594d7dac9bb39": {
+   "source": "TC-SELFRAG",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-a-self-updating-rag-system-handling-document-uploads-updates-and-deleti/4564036",
+   "checked_at": "2026-12-18T02:57:09Z",
+   "quote": "The retrieval path must check that status before using retrieved content."
+  },
+  "02b75104aba4f96a": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Use the halfvec type to store half-precision vectors"
+  },
+  "02bb3d373909ad46": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "Without any compression, the default maximum vector dimension for indexing is 2,000."
+  },
+  "02d48e848aea2c6a": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Turn on Product Quantization to leverage high-dimensional support."
+  },
+  "02e51d0fdefe778d": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "IVFFlat No Yes Yes No No No"
+  },
+  "03471a60aba3b1dc": {
+   "source": "H7",
+   "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "dict_int provides a text search dictionary template for integers."
+  },
+  "03e1a1ceb044ab46": {
+   "source": "N-AS-04",
+   "url": "https://learn.microsoft.com/azure/search/service-create-private-endpoint",
+   "checked_at": "2026-12-18T02:48:53Z",
+   "quote": "This private endpoint controls inbound client connections only."
+  },
+  "0461d9534c2a0a65": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Scale efficiently with Quantization (Preview)"
+  },
+  "06c9afecdbcafcba": {
+   "source": "C2",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:43Z",
+   "quote": "Multi-language support is in early preview and may not be available in all Azure Regions."
+  },
+  "07bccf8fd538ca05": {
+   "source": "U-PGV-UNDER2",
+   "url": "https://ehsan.tatasadi.com/en/articles/pgvector-where-filter-fewer-rows",
+   "checked_at": "2026-12-18T02:44:41Z",
+   "quote": "The filter runs after the index. An HNSW index scan hands over a fixed list of candidates (hnsw.ef_search, default 40), and the WHERE is applied to that list."
+  },
+  "080dec2cce0b183d": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "Inverse document frequency (IDF). Common words (the, error) get down-weighted; rare, discriminating terms (\"PG-4012,\" \"replication\") get up-weighted."
+  },
+  "0857f58c5ba93545": {
+   "source": "A2",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-quantization",
+   "checked_at": "2026-12-18T02:42:39Z",
+   "quote": "Rescoring is an optional technique used to offset information loss due to vector quantization."
+  },
+  "085997ad4f97dc67": {
+   "source": "CH-2",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-services-blog/azure-cognitive-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167",
+   "checked_at": "2026-12-18T02:42:58Z",
+   "quote": "512 tokens, break at token boundary 40.9 512 tokens, preserve sentence boundaries 42.4"
+  },
+  "086fd44e827331e4": {
+   "source": "A11",
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
+   "checked_at": "2026-12-18T02:42:43Z",
+   "quote": "Vector search algorithms include:"
+  },
+  "09f00ed0b7af2b5e": {
+   "source": "S3",
+   "url": "https://learn.microsoft.com/sql/relational-databases/search/full-text-word-breaker-and-stemmer-binaries",
+   "checked_at": "2026-12-18T02:43:47Z",
+   "quote": "Korean 1042 korwbrkr.dll korwbrkr.lex 737FC9B5-BC66-4953-B7DB-B79A72A592A5"
+  },
+  "0a3daeeb03e4d5e1": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "The Serverless pricing model charges based on usage, with no pre-provisioned or idle capacity."
+  },
+  "0aacf1a53eb578a0": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "By default, pgvector performs exact nearest neighbor search, which provides perfect recall."
+  },
+  "0c74db25cd877346": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "Choose the right text_config. Language-specific configurations improve stemming and tokenization quality."
+  },
+  "0cd2dd0d182ec1bc": {
+   "source": "N-AS-02",
+   "url": "https://learn.microsoft.com/azure/search/query-simple-syntax",
+   "checked_at": "2026-12-18T02:48:51Z",
+   "quote": "A phrase search is an exact phrase enclosed in quotation marks"
+  },
+  "0cde81106eebf0d6": {
+   "source": "S1",
+   "url": "https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "float32 supports up to 1,998 dimensions."
+  },
+  "0ce041bb3b8e7c56": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Limitations during preview"
+  },
+  "0d35fe2b16de812f": {
+   "source": "CH-6",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-openai",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "text name of the deployment in Azure OpenAI studio that contains the model."
+  },
+  "0d73e4e88537eb0b": {
+   "source": "P10",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-optimize-performance-pgvector",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "You can only index a column that has up to 2000 dimensions."
+  },
+  "0e542ff363ddc524": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "overlap integer DEFAULT 64)"
+  },
+  "0e8048fcbbc9bd2d": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Vector fields themselves aren't filterable, but you can use filters on other fields in the same index to narrow the documents considered for vector search."
+  },
+  "0f2ec7795bcc9331": {
+   "source": "P6",
+   "url": "https://learn.microsoft.com/azure/postgresql/high-availability/concepts-high-availability",
+   "checked_at": "2026-12-18T02:43:05Z",
+   "quote": "Azure Database for PostgreSQL supports high availability by provisioning physically separated primary and standby replicas."
+  },
+  "0ff77e1e27f2c2f5": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "You must delete the read replica (including any cascading read replica) before upgrading the primary server."
+  },
+  "1025898b70c89b73": {
+   "source": "U-PGV-UNDER1",
+   "url": "https://hasanyahsi.com/notes/pgvector-hnsw-filtered-query-underreturn/",
+   "checked_at": "2026-12-18T02:44:39Z",
+   "quote": "Because 'radiology' accounts for 0.7% of all chunks, 38 of those 40 candidates belong to other departments and get discarded-leaving only 2 rows when the index scan halts."
+  },
+  "103409deb53da82b": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "In the integrated vector database in Azure Cosmos DB for NoSQL, embeddings can be stored, indexed, and queried alongside the original data."
+  },
+  "10397c6f9f94a1c4": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "Vector searches with a flat index are brute-force searches and produce 100% accuracy or recall."
+  },
+  "1067890e969b4226": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "pg_textsearch uses PostgreSQL text search configurations through the text_config index option."
+  },
+  "11780ccf796b739b": {
+   "source": "N-PG-06",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+   "checked_at": "2026-12-18T02:50:30Z",
+   "quote": "Azure Database for PostgreSQL allows you to stop and start the server on demand to lower your TCO."
+  },
+  "12cb29308d9c3bd8": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "The to_tsvector function internally calls a parser which breaks the document text into tokens and assigns a type to each token."
+  },
+  "13fee3ae41af8828": {
+   "source": "Q-DUP",
+   "url": "https://learn.microsoft.com/en-ie/answers/questions/2259924/azure-ai-search-vector-index-showing-search-answers-are-in-triplicate",
+   "checked_at": "2026-12-18T02:57:07Z",
+   "quote": "the document index count is over 2000 but the blob storage is only 46 pdfs"
+  },
+  "140b7dc26920edd6": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "The choices of parser, dictionaries and which types of tokens to index are determined by the selected text search configuration"
+  },
+  "1424af3706d30163": {
+   "source": "A4",
+   "url": "https://learn.microsoft.com/azure/search/semantic-search-overview",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "This secondary ranking uses multilingual, deep learning models adapted from Microsoft Bing to promote the most semantically relevant results."
+  },
+  "14a43f10b17f93c0": {
+   "source": "N-HZ-01",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
+   "checked_at": "2026-12-18T02:49:48Z",
+   "quote": "Cast it to vector (or vector(<dimensions>)) for pgvector storage, distance operators, or pgvector/pg_diskann helper functions."
+  },
+  "14abf71df43b2c32": {
+   "source": "M2",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Global types: May be processed in any Azure region"
+  },
+  "14e96e66cf9ac5ba": {
+   "source": "A4",
+   "url": "https://learn.microsoft.com/azure/search/semantic-search-overview",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "Semantic ranker takes a query and results, then sends them to language understanding models hosted by Microsoft."
+  },
+  "14f7f2094fd96d0e": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "Returns only documents whose synchronized permission metadata grants the caller access."
+  },
+  "150ec868b9750c65": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Advanced filtering on HorizonDB pushes those metadata predicates into the DiskANN index itself"
+  },
+  "15b6ffa07aae337a": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Maximum characters extracted from a source file 1 3 4 256,000 512,000 4 mil 8 mil 16 mil N/A 4 mil 4 mil 16 mil"
+  },
+  "15d865b362254e5f": {
+   "source": "A11",
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-query",
+   "checked_at": "2026-12-18T02:42:43Z",
+   "quote": "You can use the Azure portal, REST APIs, or the Azure SDKs to formulate a vector query."
+  },
+  "16c8abe5e7d83131": {
+   "source": "A11",
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
+   "checked_at": "2026-12-18T02:42:43Z",
+   "quote": "Foundry IQ (Azure AI Search) uses HNSW for its ANN algorithm."
+  },
+  "1779fa387f914c63": {
+   "source": "B-COMP",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-cut-vector-costs-up-to-92-5-with-new-compression-techniques/4404866",
+   "checked_at": "2026-12-18T02:44:10Z",
+   "quote": "No Compression 0.40219 1.00 SQ (w/rescoring) + preserveOriginals 0.40249 1.00 SQ (wo/rescoring) + preserveOriginals 0.40188 1.00 SQ (wo/rescoring) + discardOriginals 0.39999 0.99 BQ (w/rescoring) + preserveOriginals 0.40259"
+  },
+  "17f0e35389979eb7": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "You can deploy up to five read replicas, which can optionally be in different Azure regions."
+  },
+  "1828393054e3118b": {
+   "source": "F-HZ-COMPUTE",
+   "url": "https://learn.microsoft.com/fabric/database/horizondb/control-compute-usage",
+   "checked_at": "2026-12-20T03:47:40Z",
+   "quote": "Where scale to zero is enabled, an idle database can pause automatically."
+  },
+  "184033070c342613": {
+   "source": "N-PG-01",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "By using the second key, you encrypt the copies of the backups that are asynchronously copied over the paired region of your server."
+  },
+  "186ed59551de3068": {
+   "source": "A4",
+   "url": "https://learn.microsoft.com/azure/search/semantic-search-overview",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "For each document in the search result, the summarization model accepts up to 2,000 tokens, where a token is approximately 10 characters."
+  },
+  "199c4b13865dc7b6": {
+   "source": "A-SEC",
+   "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "The principal is just a string, used in a filter expression, to include or exclude a document from the search results."
+  },
+  "1b950d3a6dda92e9": {
+   "source": "A18",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options",
+   "checked_at": "2026-12-18T02:42:46Z",
+   "quote": "Rescoring of binary quantized vectors can use either the original full-precision vectors, or the dot product of the binary embedding"
+  },
+  "1c1e893ce60a23f3": {
+   "source": "A-ADLS",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "This supported subset doesn't provide full parity with every Storage authorization policy."
+  },
+  "1c239dd81fa0a021": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "tables can have row security policies that restrict, on a per-user basis, which rows can be returned by normal queries or inserted, updated, or deleted by data modification commands."
+  },
+  "1d8cdfb1ece31ce6": {
+   "source": "A2",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-quantization",
+   "checked_at": "2026-12-18T02:42:39Z",
+   "quote": "truncationDimension taps inherent capabilities of the text-embedding-3 models"
+  },
+  "1e7a51dbf03c4005": {
+   "source": "CS-BILH",
+   "url": "https://www.microsoft.com/en/customers/story/22488-beth-israel-lahey-health-azure-open-ai-service",
+   "checked_at": "2026-12-18T02:44:46Z",
+   "quote": "Using Azure OpenAI Service, Azure AI Search, and Azure AI Document Intelligence, BILH's Innovation Lab team built an app so staff could request immediate document guidance in natural language."
+  },
+  "1f9b41e2ed66b8a6": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "l_value_ib: Size of the search list during index build. The default value is 100."
+  },
+  "1ff12ef15a0a2d78": {
+   "source": "B-COMP",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-cut-vector-costs-up-to-92-5-with-new-compression-techniques/4404866",
+   "checked_at": "2026-12-18T02:44:10Z",
+   "quote": "Embeddings: Generated using OpenAI text-embedding-3-large with 3072 dimensions"
+  },
+  "200e6b80131b9136": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "All nodes in the cluster share a single copy of your data."
+  },
+  "2085420a2a73fc92": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Connection Pooling (PgBouncer) Not available You can use an external connection pooler."
+  },
+  "20fd171bca47545f": {
+   "source": "F-HZ-COMPUTE",
+   "url": "https://learn.microsoft.com/fabric/database/horizondb/control-compute-usage",
+   "checked_at": "2026-12-20T03:47:40Z",
+   "quote": "A connection through the same endpoint resumes a paused database."
+  },
+  "21afda7b07171fcd": {
+   "source": "A18",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options",
+   "checked_at": "2026-12-18T02:42:46Z",
+   "quote": "Rescoring of scalar quantized vectors requires retention of the original full-precision vectors."
+  },
+  "227f1aa91da680d2": {
+   "source": "A3",
+   "url": "https://learn.microsoft.com/azure/search/hybrid-search-ranking",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "RRF works by taking the search results from multiple methods, assigning a reciprocal rank score to each document in the results, and then combining the scores to create a new ranking."
+  },
+  "231d45c85ef4725a": {
+   "source": "A-DEL",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-delete-documents",
+   "checked_at": "2026-12-18T02:42:51Z",
+   "quote": "Use the Documents - Index REST API with a delete @search.action to remove it from the search index."
+  },
+  "23548b24bf3fabee": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "supporting up to 30 read replica servers with the primary server allowing up to five read replicas"
+  },
+  "2368e8460c9b7154": {
+   "source": "H8",
+   "url": "https://azure.microsoft.com/pricing/details/horizondb/",
+   "checked_at": "2026-12-18T02:43:37Z",
+   "quote": "Pricing is per vCore and based on the compute you provision for both the primary instance and high availability replicas-ensuring consistent performance across all nodes."
+  },
+  "23a1a94a08dc2744": {
+   "source": "P-STOP",
+   "url": "https://learn.microsoft.com/azure/postgresql/configure-maintain/how-to-stop-server",
+   "checked_at": "2026-12-18T02:43:11Z",
+   "quote": "Use the az postgres flexible-server stop command to stop the compute of a started server."
+  },
+  "23e9658d9d13868e": {
+   "source": "U-PGV-UNDER1",
+   "url": "https://hasanyahsi.com/notes/pgvector-hnsw-filtered-query-underreturn/",
+   "checked_at": "2026-12-18T02:44:39Z",
+   "quote": "On a PostgreSQL 17 document retrieval table holding roughly 480,000 embedded chunks"
+  },
+  "2435d77af6b86aa5": {
+   "source": "N-PG-05",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+   "checked_at": "2026-12-18T02:50:29Z",
+   "quote": "PgBouncer in Azure Database for PostgreSQL provides support for both public and private connections."
+  },
+  "24910d8bddff701b": {
+   "source": "A-SCHUNK",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-semantic-chunking",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "By using the Document Layout skill, you can chunk content based on document structure, capturing headings and chunking the content body based on semantic coherence, such as paragraphs and sentences."
+  },
+  "252f44cb4d14fce7": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "ADLS user and group ACLs are indexed snapshots: ACL-only changes use default-enabled, roughly daily automatic refresh on eligible normal runs, or an explicit permissions resync."
+  },
+  "25ec4ca7e9f19daa": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "A cluster can have one writer node and up to 15 reader nodes in total, across all its pools."
+  },
+  "28188615b89628bc": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Spherical quantization must be enabled to use high-dimensional support."
+  },
+  "28292ef9472853a7": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Optionally, a skillset sends that content to downstream services, where an individual skill's input limit can be smaller than what the indexer extracts."
+  },
+  "28ff73ba4dc88b22": {
+   "source": "M2",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography and might be processed between regions within that geography for operational purposes."
+  },
+  "293662de1c4430a2": {
+   "source": "A13",
+   "url": "https://learn.microsoft.com/azure/search/search-normalizers",
+   "checked_at": "2026-12-18T02:42:44Z",
+   "quote": "In Foundry IQ (Azure AI Search), a normalizer is a component that pre-processes text for keyword matching over fields marked as \"filterable\", \"facetable\", or \"sortable\"."
+  },
+  "295dda373c56f7ad": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Use the bit type to store binary vectors"
+  },
+  "297dcd9c7fdc494b": {
+   "source": "N-HZ-05",
+   "url": "https://learn.microsoft.com/azure/horizondb/security/security-overview",
+   "checked_at": "2026-12-18T02:49:51Z",
+   "quote": "Define PostgreSQL row-level security policies when authorization depends on row ownership, tenant boundaries, or classified data access."
+  },
+  "2a279f1312fc7309": {
+   "source": "A-SECBUILTIN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
+   "checked_at": "2026-12-19T07:30:45Z",
+   "quote": "Semantic ranking: Requests made to the models that support semantic ranking."
+  },
+  "2a757ec0844054ba": {
+   "source": "H-EXTC",
+   "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-considerations",
+   "checked_at": "2026-12-18T02:43:38Z",
+   "quote": "The extensions anon, Apache AGE, dblink, orafce, postgres_fdw, and timescaledb aren't supported for all Azure HorizonDB instance versions when you use the in-place major version update feature."
+  },
+  "2aeda4e39b74637b": {
+   "source": "C3",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "Azure Cosmos DB for NoSQL now supports hybrid search capability that combines vector search with full-text search scoring by using the Reciprocal Rank Fusion (RRF) function."
+  },
+  "2b21010e308a144b": {
+   "source": "CH-1",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents",
+   "checked_at": "2026-12-18T02:42:52Z",
+   "quote": "We recommend starting with a chunk size of 512 tokens (approximately 2,000 characters) and an initial overlap of 25%, which equals 128 tokens."
+  },
+  "2b2566280be9a996": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Global types: Might be processed in any Azure region where the model is deployed"
+  },
+  "2cc0073dc9982aa4": {
+   "source": "N-AS-01",
+   "url": "https://learn.microsoft.com/azure/search/query-lucene-syntax",
+   "checked_at": "2026-12-18T02:48:50Z",
+   "quote": "Fuzzy search can only be applied to terms, not quotation-enclosed phrases"
+  },
+  "2cd234d3046f569c": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "When you restore a geo-redundant backup, you create a new server in the paired region."
+  },
+  "2cdf20a5f3c0abdd": {
+   "source": "A-LAYOUT",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "No same-region requirement."
+  },
+  "2cf3de6efbc45484": {
+   "source": "N-PG-07",
+   "url": "https://www.postgresql.org/docs/current/textsearch-dictionaries.html",
+   "checked_at": "2026-12-18T02:50:31Z",
+   "quote": "This dictionary template is used to create dictionaries that replace a word with a synonym."
+  },
+  "2d214462ca4d0b9c": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "An HNSW index creates a multilayer graph."
+  },
+  "2d6a5ab675a308cf": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "Azure doesn't promote read replicas automatically, even if there's a region failure."
+  },
+  "2d7cf84b69d09863": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Add reader nodes to horizontally scale reads across nodes."
+  },
+  "2da041af6467785f": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "Vectors indexed with the flat index type can be at most 505 dimensions. Vectors indexed with the quantizedFlat or DiskANN index type can be at most 4,096 dimensions."
+  },
+  "2de0cfc6b71b39a8": {
+   "source": "S1",
+   "url": "https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "By default, the base type is float32."
+  },
+  "2e0fd42f773c3ae4": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "SELECT FROM items ORDER BY embedding <-> '[3,1,2]' LIMIT 5;"
+  },
+  "2e774a106a0aeba0": {
+   "source": "A3",
+   "url": "https://learn.microsoft.com/azure/search/hybrid-search-ranking",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "RRF is used when two or more queries execute in parallel, such as hybrid queries and multiple vector queries."
+  },
+  "2f2a6b9223f939c3": {
+   "source": "N-PG-05",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+   "checked_at": "2026-12-18T02:50:29Z",
+   "quote": "PgBouncer is an optional feature that you can enable on a per-database-server basis."
+  },
+  "2f3d070809c64fe7": {
+   "source": "N-IN-02",
+   "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+   "checked_at": "2026-12-18T02:50:01Z",
+   "quote": "A transaction is said to be atomic: from the point of view of other transactions, it either happens completely or not at all."
+  },
+  "3025d33e119e93f5": {
+   "source": "U-KOANALYZER",
+   "url": "https://caldova-kr.github.io/devguidesample/services/azure-ai-search/korean-analyzer-comparison/",
+   "checked_at": "2026-12-18T02:44:37Z",
+   "quote": "ko.lucene은 온누리상품권(붙여쓴 복합명사) 쿼리에서 띄어쓴 문서(id 4)를 놓친다"
+  },
+  "3138b7775bb8d367": {
+   "source": "S1",
+   "url": "https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "The vector data type stores vector data optimized for operations such as similarity search and machine learning applications."
+  },
+  "31710c556964c3a4": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "an index can be created without any data in the table since there isn't a training step like IVFFlat."
+  },
+  "31853670fca4fa61": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "Cascading read replicas are supported on intermediate replicas with PostgreSQL version 14 and above."
+  },
+  "31dcb055db0d5bac": {
+   "source": "M-DIRECT",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+   "checked_at": "2026-12-20T05:27:55Z",
+   "quote": "Cohere models sold by Azure"
+  },
+  "3203321c8de008f4": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Split a long text column into overlapping chunks."
+  },
+  "329462e2a0ae7bd0": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "The ai.search() function in the azure_ai extension provides one SQL interface for vector, full-text, and hybrid search over a PostgreSQL table."
+  },
+  "32999e42c8b429aa": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "The quantizedFlat index stores quantized (compressed) vectors on the index."
+  },
+  "32a304a23c9f65f0": {
+   "source": "N-HZ-04",
+   "url": "https://learn.microsoft.com/azure/horizondb/security/security-data-encryption",
+   "checked_at": "2026-12-18T02:49:50Z",
+   "quote": "Azure HorizonDB supports two modes of data encryption at rest: service-managed keys (SMK) and customer-managed keys (CMK) (preview)."
+  },
+  "32a88f46b4f592ec": {
+   "source": "A12",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-analyzers",
+   "checked_at": "2026-12-18T02:42:44Z",
+   "quote": "To change the analyzer of an existing field, you'll have to drop and recreate the entire index (you can't rebuild individual fields)."
+  },
+  "3316bfb3deff8cc8": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "In the Dedicated pricing model, you select a service tier and configure the replicas and partitions for your service."
+  },
+  "336fe370f5f9f1ad": {
+   "source": "H12",
+   "url": "https://learn.microsoft.com/azure/horizondb/backup-restore/concepts-backup-restore",
+   "checked_at": "2026-12-18T02:43:38Z",
+   "quote": "A cluster can use geo-redundant backups or customer-managed keys (CMK), but not both."
+  },
+  "33accaf25054e8a2": {
+   "source": "P1",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-by-engine",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "pg_trgm provides text similarity measurement and index searching based on trigrams."
+  },
+  "33cd79f13e55bc9f": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "text-embedding-3-large 1 ✅ ✅ ✅ ✅ ✅ text-embedding-3-small 1 ✅ ✅ - - - text-embedding-ada-002 2 ✅ ✅ - - ✅"
+  },
+  "33ead126007dd7d8": {
+   "source": "A-PROJ",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-define-index-projections",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "If the source content no longer exists (for example, if text is shortened to have fewer chunks), the corresponding child document in the search index is deleted."
+  },
+  "342af4d9cadd559e": {
+   "source": "P9-SRC",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/src/hnsw.c",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "HNSW_ITERATIVE_SCAN_OFF, false},"
+  },
+  "3461f4335741fc04": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "diskANN Creates an index based on DiskANN for fast and efficient approximate search."
+  },
+  "3506f8a822e6ee87": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "During preview, doc_id is a batch-local row number, not the source table's primary key, and it can repeat across incremental runs."
+  },
+  "3590c55e0f208645": {
+   "source": "N-IN-05",
+   "url": "https://www.postgresql.org/docs/17/intro-whatis.html",
+   "checked_at": "2026-12-18T02:50:04Z",
+   "quote": "PostgreSQL is an object-relational database management system (ORDBMS)"
+  },
+  "3592a0eadf920465": {
+   "source": "H12",
+   "url": "https://learn.microsoft.com/azure/horizondb/backup-restore/concepts-backup-restore",
+   "checked_at": "2026-12-18T02:43:38Z",
+   "quote": "You must enable geo-redundant backup when you create the cluster; you can't enable it on an existing cluster."
+  },
+  "35d66af32a7ae343": {
+   "source": "A6",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "More frequent updates preclude the use of indexers, requiring that you implement a 'push model' that simultaneously pushes data to both Foundry IQ and your external data source for data synchronization."
+  },
+  "36a435855e336859": {
+   "source": "A-BLOBRBAC",
+   "url": "https://learn.microsoft.com/azure/search/search-blob-indexer-role-based-access",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "Standard Blob ingestion doesn't evaluate ADLS file or directory ACLs."
+  },
+  "36bfe8a86532ae3a": {
+   "source": "B-RANK",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729",
+   "checked_at": "2026-12-18T02:44:15Z",
+   "quote": "Table 1: Summary Metrics across benchmarks. Beir and Miracl use NDCG@10, Internal use NDCG@3."
+  },
+  "38ea2cdfa27d7b08": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL."
+  },
+  "397270e1bfbb908e": {
+   "source": "A-ATTACH",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-attach-cognitive-services",
+   "checked_at": "2026-12-20T03:45:58Z",
+   "quote": "For skills whose enrichment operations run on Foundry IQ's internally provisioned resources, keyless and key-based connections to the attached Foundry resource handle billing, not enrichment processing."
+  },
+  "3b18e9dd702df599": {
+   "source": "A18",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options",
+   "checked_at": "2026-12-18T02:42:46Z",
+   "quote": "Otherwise, the vector data is lost without an error or warning."
+  },
+  "3be8b076b32e4300": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Pipeline-only step."
+  },
+  "3f3a8fe11e41ebbe": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "No synchronous equivalent"
+  },
+  "3f4467ec7f15afaa": {
+   "source": "CH-3",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-textsplit",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "unit (preview) Only applies if textSplitMode is set to pages. Specifies whether to chunk by characters (default) or azureOpenAITokens."
+  },
+  "414eb40bc050c851": {
+   "source": "A-BLOBDEL",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-index-azure-blob-changed-deleted",
+   "checked_at": "2026-12-18T02:42:50Z",
+   "quote": "Blobs must be in an Azure Blob Storage container, including ADLS Gen2 Blob container."
+  },
+  "41e40b2e4757e13d": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "With DiskANN and product quantization, you can index vectors up to 16,000 dimensions."
+  },
+  "421aa5df5fefc352": {
+   "source": "P10",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-optimize-performance-pgvector",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "l_value_ib: The size of the search list during index build (Defaults to 50)"
+  },
+  "433d47f90c3c452a": {
+   "source": "PRICE",
+   "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
+   "checked_at": "2026-12-18T02:44:07Z",
+   "quote": "\"serviceFamily\":\"Web\",\"unitOfMeasure\":\"1 Hour\",\"type\":\"Consumption\""
+  },
+  "445bb6a236afe417": {
+   "source": "N-HZ-10",
+   "url": "https://learn.microsoft.com/azure/horizondb/migrate/how-to-migrate-dump-restore",
+   "checked_at": "2026-12-18T02:49:56Z",
+   "quote": "Use pg_dump to extract a PostgreSQL database into a dump file."
+  },
+  "44f6cb35f0b676c9": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "After enforcement starts, indexing requests that write permission fields through unsupported mappings or options fail with an HTTP 400 error."
+  },
+  "4530ca155207e414": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Maximum indexes 3 5 or 15 1 50 200 200 1,000 per partition or 3,000 per service 10 10 10,000"
+  },
+  "45657795a96cf4f2": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "It accepts in-place inserts and updates, scales to millions of vectors"
+  },
+  "456dd136f0a5f445": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "This function is useful when searching for exact lexeme sequences, since the FOLLOWED BY operators check lexeme order not just the presence of all the lexemes."
+  },
+  "458263e5aa1c0859": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Model Version australiaeast japaneast japanwest koreacentral southeastasia southindia"
+  },
+  "45cb10c043dfca63": {
+   "source": "A-SEC",
+   "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "Set the field's filterable attribute set to true."
+  },
+  "464c948a5ec243f9": {
+   "source": "A-PROJ",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-define-index-projections",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "If a parent document is completely deleted from the datasource, the corresponding child documents only get deleted if the deletion is detected by a dataDeletionDetectionPolicy defined on the datasource definition."
+  },
+  "46b7825d67ca1a34": {
+   "source": "N-PG-07",
+   "url": "https://www.postgresql.org/docs/current/textsearch-dictionaries.html",
+   "checked_at": "2026-12-18T02:50:31Z",
+   "quote": "Phrases are not supported (use the thesaurus template (Section 12.6.4) for that)."
+  },
+  "47429e468a3744d8": {
+   "source": "N-IN-08",
+   "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference",
+   "checked_at": "2026-12-18T02:50:57Z",
+   "quote": "All tools and applications that communicate with a SQL Server database do so by sending T-SQL commands."
+  },
+  "478c7e323434ceb1": {
+   "source": "N-PG-01",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "If your server has geo-redundant backups enabled, you need to create a second key store."
+  },
+  "47e5f51d77d819ab": {
+   "source": "H-BENCH",
+   "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/azure-horizondb-data-transactions-and-ai-in-one-postgres-database/4573614",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "DiskANN Spherical Quantization (SQ) versus HNSW at one and ten million vectors"
+  },
+  "48d40d4cedcc9f9f": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "It is important to note that the ranking functions do not use any global information, so it is impossible to produce a fair normalization to 1% or 100% as sometimes desired."
+  },
+  "48dffbfc39e58874": {
+   "source": "N-PG-05",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+   "checked_at": "2026-12-18T02:50:29Z",
+   "quote": "It's supported on General Purpose and Memory Optimized compute tiers in both public access and private access networks."
+  },
+  "48e88c1dfc88698e": {
+   "source": "M2",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Data Zone types: The service processes data only within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC))."
+  },
+  "4a0e6b618ea3c2a2": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "No native phrase queries. BM25 indexes store term statistics, not term positions."
+  },
+  "4a61fc4ee68268aa": {
+   "source": "B-RANK",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729",
+   "checked_at": "2026-12-18T02:44:15Z",
+   "quote": "The reported metric is the average across ar, bn, de, en, es, fa, fi, fr, hi, id, ja, ko, ru, sw, te, th, yo, zh languages."
+  },
+  "4b203d271919b3ef": {
+   "source": "A-ADLS",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "Foundry IQ (Azure AI Search) ingests supported ACL entries and container RBAC scopes alongside document content."
+  },
+  "4bcf4b04e4b5d9ba": {
+   "source": "N-IN-05",
+   "url": "https://www.postgresql.org/docs/17/intro-whatis.html",
+   "checked_at": "2026-12-18T02:50:04Z",
+   "quote": "It supports a large part of the SQL standard and offers many modern features:"
+  },
+  "4dc5794344d92159": {
+   "source": "H7",
+   "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "vector is a vector data type and ivfflat and hnsw access methods."
+  },
+  "4f2d2f23917269d3": {
+   "source": "CS-LICNAV",
+   "url": "https://www.microsoft.com/en/customers/story/27634-microsoft-azure-ai-search",
+   "checked_at": "2026-12-18T02:44:43Z",
+   "quote": "This included the semantic ranker that improves search relevance by reviewing the content and pulling the most semantically relevant chunks to the top."
+  },
+  "4f8955467477ef2d": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "When filtering less than 2% of the dataset, prefiltering was about seven times slower."
+  },
+  "4fe48c8d95fc7e3b": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "diskann.iterative_search: Controls the search behavior."
+  },
+  "5034d83fe1f0ac36": {
+   "source": "A-SEC",
+   "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "Your application must authenticate users, obtain trusted principal and grant values, apply filters to every query, and prevent bypasses."
+  },
+  "50dd826bd8ba640e": {
+   "source": "F-HZ-COMPUTE",
+   "url": "https://learn.microsoft.com/fabric/database/horizondb/control-compute-usage",
+   "checked_at": "2026-12-20T03:47:40Z",
+   "quote": "Fabric HorizonDB is in public preview."
+  },
+  "51657cb870bb6847": {
+   "source": "P6",
+   "url": "https://learn.microsoft.com/azure/postgresql/high-availability/concepts-high-availability",
+   "checked_at": "2026-12-18T02:43:05Z",
+   "quote": "Azure Database for PostgreSQL supports both zone-redundant and zonal models for high availability configurations."
+  },
+  "519f2a0220d07fbe": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Use together with Postgres [full-text search](https://www.postgresql.org/docs/current/textsearch-intro.html) for hybrid search."
+  },
+  "51fa02bef2124611": {
+   "source": "PRICE",
+   "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
+   "checked_at": "2026-12-18T02:44:07Z",
+   "quote": "\"meterName\":\"Standard S1 Unit\",\"productId\":\"DZH318Z0BQKZ\",\"skuId\":\"DZH318Z0BQKZ/003B\",\"productName\":\"Azure AI Search\",\"skuName\":\"Standard S1\",\"serviceName\":\"Azure Cognitive Search\""
+  },
+  "539fa64bcd8a1802": {
+   "source": "PRICE",
+   "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
+   "checked_at": "2026-12-18T02:44:07Z",
+   "quote": "\"armRegionName\":\"koreacentral\",\"location\":\"KR Central\""
+  },
+  "53ca12e230991bb0": {
+   "source": "A-SCHUNK",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-semantic-chunking",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "\"retrievable\": true, \"stored\": true, \"sortable\": false, \"facetable\": false, \"key\": false, \"dimensions\": 1536, \"stored\": false"
+  },
+  "543593ff0a38b104": {
+   "source": "CH-3",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-textsplit",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "One of the following language codes: am, bs, cs, da, de, en, es, et, fr, he, hi, hr, hu, fi, id, is, it, ja, ko, lv, no, nl, pl, pt-PT, pt-BR, ru, sk, sl, sr, sv, tr, ur, zh-Hans."
+  },
+  "54713edc95bbcabb": {
+   "source": "A18",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options",
+   "checked_at": "2026-12-18T02:42:46Z",
+   "quote": "If your indexing strategy uses partial document updates, such as merge or mergeOrUpload on an existing document, setting \"stored\": false prevents Foundry IQ from preserving the existing vector when the vector field is omitted from the update request."
+  },
+  "54a1e70d20d87bc3": {
+   "source": "PRICE",
+   "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
+   "checked_at": "2026-12-18T02:44:07Z",
+   "quote": "\"currencyCode\":\"USD\",\"tierMinimumUnits\":0.0,\"retailPrice\":0.336,\"unitPrice\":0.336,\"armRegionName\":\"koreacentral\""
+  },
+  "55857ae3322fdec8": {
+   "source": "A12",
+   "url": "https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/analyze?view=rest-searchservice-2025-09-01",
+   "checked_at": "2026-12-18T02:42:44Z",
+   "quote": "\"startOffset\": 0, \"endOffset\": 4, \"position\": 0"
+  },
+  "5586e9f3496f6c32": {
+   "source": "A11",
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
+   "checked_at": "2026-12-18T02:42:43Z",
+   "quote": "Hierarchical Navigable Small World (HNSW), which performs an Approximate Nearest Neighbor (ANN) search."
+  },
+  "55ee8a62259bb9a4": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Read pools Not available Only one compute pool per cluster is supported."
+  },
+  "560feb6404a5888a": {
+   "source": "N-AS-04",
+   "url": "https://learn.microsoft.com/azure/search/service-create-private-endpoint",
+   "checked_at": "2026-12-18T02:48:53Z",
+   "quote": "Private endpoints for Foundry IQ allow a client on a virtual network to securely access data in a search index over a Private Link."
+  },
+  "563120799d62aabd": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Maximum dimensions per vector field 4096 4096 4096 4096 4096 4096"
+  },
+  "568762743db70567": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "1. Create the index after the table has some data"
+  },
+  "5731eb796ba89cbe": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "Your Azure Database for PostgreSQL flexible server has a feature that performs an in-place major version upgrade of the server."
+  },
+  "57b1afc733b5a169": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "The pg_diskann extension adds support for using DiskANN for efficient vector indexing and searching."
+  },
+  "590f60a9f64cc0e0": {
+   "source": "N-HZ-01",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
+   "checked_at": "2026-12-18T02:49:48Z",
+   "quote": "text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002."
+  },
+  "593ca6d4bd76e4aa": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "In-place upgrades to a later major version aren't supported."
+  },
+  "5975593dd137f081": {
+   "source": "P9-SRC",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/src/hnsw.c",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "NULL, &hnsw_iterative_scan, HNSW_ITERATIVE_SCAN_OFF, hnsw_iterative_scan_options, PGC_USERSET, 0, NULL, NULL, NULL);"
+  },
+  "5a6e9717dc2762b0": {
+   "source": "C2",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:43Z",
+   "quote": "Currently supported languages are: en-US (English) de-DE (German) es-ES (Spanish) fr-FR (French) it-IT (Italian) pt-PT (Portuguese) pt-BR (Brazilian Portuguese)"
+  },
+  "5acc7bcaa8fcd2ff": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "traditional indexing methods like HNSW in pgvector are limited to vectors with up to 2,000 dimensions"
+  },
+  "5b288a69be454b78": {
+   "source": "Q-DUP",
+   "url": "https://learn.microsoft.com/en-ie/answers/questions/2259924/azure-ai-search-vector-index-showing-search-answers-are-in-triplicate",
+   "checked_at": "2026-12-18T02:57:07Z",
+   "quote": "Azure AI Search Does Not Automatically Delete Indexed Documents When a Blob is Deleted"
+  },
+  "5b5f0cd9aceedf57": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "In the Serverless pricing model, there's no compute charge when idle. You pay only for indexed storage while the service isn't processing requests."
+  },
+  "5b8c68b05830d3ff": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Maximum vector index size per index (Serverless): 3 GB"
+  },
+  "5c541f546983b18e": {
+   "source": "N-AS-02",
+   "url": "https://learn.microsoft.com/azure/search/query-simple-syntax",
+   "checked_at": "2026-12-18T02:48:51Z",
+   "quote": "its implementation in Foundry IQ excludes fuzzy search. If you need fuzzy search, consider the alternative full Lucene query syntax instead."
+  },
+  "5d660ed3d06e98b1": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "The pg_textsearch extension adds BM25-ranked full-text search to Azure HorizonDB."
+  },
+  "5d72526b7a0bb726": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "Starting March 8, 2027, Foundry IQ applies permission ingestion protections to indexers whose data source was created or last updated with REST API versions 2025-05-01-preview through 2026-08-01-preview."
+  },
+  "5da3b49a8df0e379": {
+   "source": "U-STOREDFALSE",
+   "url": "https://m365.fm/community/u/mirko-p/blog/keep-vector-index-up-to-date-azure-ai-search/",
+   "checked_at": "2026-12-18T02:44:38Z",
+   "quote": "One trap: if a vector field has stored set to false, include the vector in every partial update, even when it didn't change, or it gets dropped."
+  },
+  "5dafa5065255c59a": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Starting in pg_diskann v0.6 and later, DiskANN supports indexing vectors with up to 16,000 dimensions"
+  },
+  "5db8b4f3f55dae99": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Reciprocal Rank Fusion"
+  },
+  "5e0fe7772477d0ad": {
+   "source": "C3",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "Best Matching 25 (BM25) is effective for straightforward keyword searches, providing a robust baseline for search relevance."
+  },
+  "5e6a4347e803a981": {
+   "source": "N-IN-04",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+   "checked_at": "2026-12-18T02:50:02Z",
+   "quote": "The service supports various major community versions of PostgreSQL."
+  },
+  "5efd66a0b8e585e2": {
+   "source": "A-REST",
+   "url": "https://learn.microsoft.com/rest/api/searchservice/search-service-api-versions",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "All new features are introduced in preview APIs before transitioning to a stable version."
+  },
+  "5f50f91194291c86": {
+   "source": "N-HZ-05",
+   "url": "https://learn.microsoft.com/azure/horizondb/security/security-overview",
+   "checked_at": "2026-12-18T02:49:51Z",
+   "quote": "Azure HorizonDB is a cloud-native, fully managed, PostgreSQL-compatible database service for mission-critical workloads."
+  },
+  "5f95c274caeede72": {
+   "source": "A-LAYOUT",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "The Document Layout skill uses the layout model from Azure Document Intelligence in Foundry Tools to analyze a document, detect its structure and characteristics, and produce a syntactical representation in Markdown or text format."
+  },
+  "5fef2ba8b4d41135": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Provisioned Compute in core hours"
+  },
+  "619deb5a1f9bef2f": {
+   "source": "M2",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography"
+  },
+  "61fcf42ac95e2f98": {
+   "source": "N-HZ-01",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
+   "checked_at": "2026-12-18T02:49:48Z",
+   "quote": "Model names containing cohere use the Cohere serverless rerank API."
+  },
+  "627a660e08db142a": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "text inside quote marks will be converted to terms separated by <-> operators, as if processed by phraseto_tsquery."
+  },
+  "63c7a688ee655245": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "When row security is enabled on a table (with ALTER TABLE ... ENABLE ROW LEVEL SECURITY), all normal access to the table for selecting rows or modifying rows must be allowed by a row security policy."
+  },
+  "63f9773fe9a201f2": {
+   "source": "H7",
+   "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "17 1.5.1 18 (Preview) 1.5.1"
+  },
+  "64759f0619274e01": {
+   "source": "B-RANK",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729",
+   "checked_at": "2026-12-18T02:44:15Z",
+   "quote": "For ANN vector retrieval, each document was indexed using text-embedding-ada-002 or text-embedding-3-large (chunks were 1024 tokens, which was sufficient for 99.3% of documents)."
+  },
+  "647c68ff69419a59": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "To extract from long documents at chunk granularity instead"
+  },
+  "64dd8a1f59d7cb6f": {
+   "source": "N-IN-06",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-query-overview",
+   "checked_at": "2026-12-18T02:50:05Z",
+   "quote": "Filter expressions are constructed using OData syntax and passed in a filter parameter in all filterable fields in your index."
+  },
+  "6502cfd0a0281338": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "In-place major version upgrade Not available You select the PostgreSQL major version when you create the cluster. In-place upgrades to a later major version aren't supported."
+  },
+  "662e9f66d5781ee2": {
+   "source": "H6",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "AI Model Management provisions three default AI models, one for each core AI task:"
+  },
+  "6651be400591c55b": {
+   "source": "C-SL",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/serverless",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "The Azure Cosmos DB serverless option best fits scenarios in which you expect intermittent and unpredictable traffic and long idle times."
+  },
+  "6693566c6fa6edd4": {
+   "source": "P1",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-by-engine",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "vector is a vector data type and ivfflat and hnsw access methods. 0.8.7"
+  },
+  "66c249ec0452b445": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "The diskANN index is a separate index defined specifically for vectors using DiskANN, a suite of high performance vector indexing algorithms developed by Microsoft Research."
+  },
+  "6711298f45d99bf4": {
+   "source": "N-HZ-06",
+   "url": "https://learn.microsoft.com/azure/horizondb/configure-maintain/concepts-compute-replicas",
+   "checked_at": "2026-12-18T02:49:52Z",
+   "quote": "Compute nodes are provisioned with 8 GB of memory and 32 GB of local NVMe SSD cache per vCore."
+  },
+  "6744d1331515ac6d": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Row security policies can be specific to commands, or to roles, or to both."
+  },
+  "67e653007c9c7904": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Standard/Regional types: Processed in the region associated with your deployment (not available for batch deployments)"
+  },
+  "67e7b6ca87b1e6ae": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Predicate is evaluated inside the index walk. The index keeps fetching matching candidates until LIMIT is satisfied."
+  },
+  "69745d98346d8ef1": {
+   "source": "A-SECBUILTIN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
+   "checked_at": "2026-12-19T07:30:45Z",
+   "quote": "Object names (indexes, fields, indexers) might also be processed outside your selected region."
+  },
+  "698f10ccceb21ae9": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Indexes build significantly faster when the graph fits into maintenance_work_mem"
+  },
+  "6a3d870079be2d70": {
+   "source": "N-AS-05",
+   "url": "https://learn.microsoft.com/azure/search/search-security-overview",
+   "checked_at": "2026-12-18T02:48:54Z",
+   "quote": "You can configure customer-managed keys (CMK) to manage your own encryption keys."
+  },
+  "6a6e97be2ab9b7d9": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "Because Foundry IQ isn't a primary data storage solution, it doesn't provide self-service backup and restore options."
+  },
+  "6a8c90d5cfb9765b": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "Inverted File (IVF) indexing is a method that organizes vectors into clusters."
+  },
+  "6a939600d1240503": {
+   "source": "P1",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-by-engine",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "dict_xsyn provides a text search dictionary template for extended synonym processing."
+  },
+  "6c88a40600d571cf": {
+   "source": "A10",
+   "url": "https://learn.microsoft.com/azure/search/search-region-support",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Korea Central ✅ ✅ ✅ ✅ ✅ ✅ ✅"
+  },
+  "6c8cc27ee63362cc": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "sq_bits: Number of bits per dimension for spherical quantization. The default value is 4. Lower values yield higher compression."
+  },
+  "6cbf79014049370f": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "While the data on the replica eventually becomes consistent with the primary, there might be a delay, which typically ranges from a few seconds to minutes"
+  },
+  "6ce0603408e88a10": {
+   "source": "Q-NORI",
+   "url": "https://learn.microsoft.com/en-sg/answers/questions/2338173/can-i-use-a-custom-analyzer-like-elasticsearch-s-n",
+   "checked_at": "2026-12-18T02:57:28Z",
+   "quote": "Concatenate tokens into a single string or store them in a custom field and use the keyword analyzer in Azure Search to preserve them as-is."
+  },
+  "6cff1320deaee70c": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Predicates must reference columns of the same table as the indexed vector."
+  },
+  "6d8364c40adcbefa": {
+   "source": "A-BLOBRBAC",
+   "url": "https://learn.microsoft.com/azure/search/search-blob-indexer-role-based-access",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "RBAC scope is set at the container level and flows to all blobs (documents) through permission inheritance."
+  },
+  "6d87d10a618413d7": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "Geo-replication in Azure Database for PostgreSQL isn't supported during in-place upgrades."
+  },
+  "6d9c84b05f65a2c4": {
+   "source": "A4",
+   "url": "https://learn.microsoft.com/azure/search/semantic-search-overview",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "Even if results include more than 50 results, only the top 50 results progress to semantic ranking."
+  },
+  "6da4f48e710d7406": {
+   "source": "H-DATAPREP",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-data-preparation",
+   "checked_at": "2026-12-20T03:45:58Z",
+   "quote": "A common starting point is 512-2,000 characters."
+  },
+  "6e9cda15a0f4d8b1": {
+   "source": "M-PARTNERS",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners",
+   "checked_at": "2026-12-20T05:27:55Z",
+   "quote": "Foundry Models from partners and community available for deployment (for example, Cohere models) require Azure Marketplace."
+  },
+  "6ed7143e057f0ad1": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "tables can have row security policies that restrict, on a per-user basis, which rows can be returned by normal queries"
+  },
+  "6f95714ea51bd791": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Prefiltering guarantees that k results are returned if they exist in the index."
+  },
+  "6fab3ecfe447def8": {
+   "source": "H-WAF",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-horizondb",
+   "checked_at": "2026-12-20T09:59:34Z",
+   "quote": "Stop development and test pools when they aren't in use, for example outside working hours."
+  },
+  "6fafd37932ffb534": {
+   "source": "CH-2",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-services-blog/azure-cognitive-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167",
+   "checked_at": "2026-12-18T02:42:58Z",
+   "quote": "512 tokens with 25% overlapping chunks 43.9"
+  },
+  "6fc82c7baef5cf24": {
+   "source": "N-IN-03",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+   "checked_at": "2026-12-18T02:50:02Z",
+   "quote": "You can access Foundry IQ through the Azure portal, REST APIs, and Azure SDKs for .NET, Java, JavaScript, and Python."
+  },
+  "704ac0ae6780f53b": {
+   "source": "H-REL",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-horizondb",
+   "checked_at": "2026-12-18T13:30:47Z",
+   "quote": "Each pool has one writer node, which accepts writes and reads, and can have up to 15 reader nodes, which serve reads and act as failover candidates for the writer node."
+  },
+  "70d0fb4a59816bab": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "Foundry IQ doesn't automatically replicate indexes or fail over between regions."
+  },
+  "70f519264002a8af": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "In Foundry IQ (Azure AI Search), you can use a filter expression to add inclusion or exclusion criteria to a vector query. You can also specify a filtering mode that applies the filter:"
+  },
+  "7112afb663c0adcf": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Maximum source-file size, MB 2 4 16 16 128 256 256 N/A 256 256 256"
+  },
+  "720f4d0c7a6a863e": {
+   "source": "A-SP",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-sharepoint-access-control-lists",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "Until the relevant update is processed, queries can use stale indexed ACLs."
+  },
+  "72347460db805aec": {
+   "source": "A5",
+   "url": "https://learn.microsoft.com/azure/search/index-add-language-analyzers",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "Korean ko.microsoft ko.lucene"
+  },
+  "7299c80807bc35f6": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "HNSW No Yes1 Yes Yes5 Yes No"
+  },
+  "7363d2ee921a9949": {
+   "source": "P1",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-by-engine",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "The following extensions and modules are available for the Azure Database for the PostgreSQL service."
+  },
+  "73a7a7a1a8bf397b": {
+   "source": "M-DIRECT",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+   "checked_at": "2026-12-20T05:27:55Z",
+   "quote": "Cohere-rerank-v4.0-fast text classification (rerank)"
+  },
+  "73d35b4fb5535d5d": {
+   "source": "P3",
+   "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/diskann-on-azure-database-for-postgresql-%E2%80%93-now-generally-available/4414723",
+   "checked_at": "2026-12-18T02:43:05Z",
+   "quote": "Also, compared to standard HSNW, pg_diskann delivers up to 10x lower latency @ 95% recall"
+  },
+  "741d8bb4135feb35": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "However, you need at least three replicas to receive a read-write SLA."
+  },
+  "7429fef458828e72": {
+   "source": "H6",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "In addition to Managed Models, you can register your own Microsoft Foundry models."
+  },
+  "7497ff7dbb37f2de": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "DiskANN supports indexing vectors with up to 16,000 dimensions, significantly expanding the scope for high-accuracy AI workloads."
+  },
+  "749fb5bad71944d4": {
+   "source": "A-LAYOUT",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "The Document Layout skill calls v4.0 (2024-11-30) of the Azure Document Intelligence REST API."
+  },
+  "765e1149b2539607": {
+   "source": "A-ADLS",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "Use supported named users and named groups allowlists instead, without implicit blocklists."
+  },
+  "77285ac3e094f95a": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "product_quantized: Enables product quantization for more efficient search. The default value is false."
+  },
+  "7742fb5e483128b0": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "Don't select: JSON parsing (json). JSON array parsing (jsonArray) or parsing multiple JSON documents into separate records. JSON Lines parsing (jsonLines). CSV or delimited-text parsing (delimitedText). Plain-text-specific parsing (text). Markdown-specific parsing (markdown)."
+  },
+  "777f79f1d3c38caf": {
+   "source": "A-SP",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-sharepoint-access-control-lists",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "Indexed permission filtering isn't a live evaluation of the complete SharePoint access and policy model."
+  },
+  "789734ff20230273": {
+   "source": "A-CU",
+   "url": "https://learn.microsoft.com/azure/ai-services/content-understanding/language-region-support",
+   "checked_at": "2026-12-18T02:42:52Z",
+   "quote": "Identifier Region australiaeast Australia East canadacentral Canada Central eastus East US eastus2 East US 2 japaneast Japan East"
+  },
+  "796cac9ad2b7f32c": {
+   "source": "CH-5",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-truncate-dimensions",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "A text-embedding-3 model, such as text-embedding-3-small or text-embedding-3-large."
+  },
+  "799ebbecad09903d": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Data Zone Standard"
+  },
+  "79c87b3933ef5e3d": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "Vectors indexed with the flat index type can be at most 505 dimensions."
+  },
+  "79d4478727986b57": {
+   "source": "N-AS-03",
+   "url": "https://learn.microsoft.com/azure/search/search-security-manage-encryption-keys",
+   "checked_at": "2026-12-18T02:48:52Z",
+   "quote": "Encryption with a CMK is irreversible."
+  },
+  "7a070602e5be9d3e": {
+   "source": "H4",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-search-overview",
+   "checked_at": "2026-12-18T02:43:15Z",
+   "quote": "Azure HorizonDB offers full-text search through pg_textsearch, which provides BM25 ranking, fuzzy matching, phrase proximity search, and CJK language analyzer support."
+  },
+  "7a1ea235d8b9a22f": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "No built-in fuzzy or typo operator. Use PostgreSQL features such as pg_trgm when you need typo-tolerant matching."
+  },
+  "7af3f3336f305de9": {
+   "source": "A-BLOBDEL",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-index-azure-blob-changed-deleted",
+   "checked_at": "2026-12-18T02:42:50Z",
+   "quote": "Neither native blob soft delete nor soft delete via custom metadata applies when using one-to-many indexing scenarios."
+  },
+  "7b8ed24705528d51": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "while retaining full PostgreSQL compatibility so existing applications can easily migrate to Azure HorizonDB."
+  },
+  "7e22decad6b6e61e": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "Query-time enforcement uses stored permission metadata, but freshness depends on the type of permission."
+  },
+  "7e538d4d43c9f6e5": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Before query execution, known as prefiltering."
+  },
+  "7e869d032afa4f85": {
+   "source": "U-STOREDFALSE",
+   "url": "https://m365.fm/community/u/mirko-p/blog/keep-vector-index-up-to-date-azure-ai-search/",
+   "checked_at": "2026-12-18T02:44:38Z",
+   "quote": "If your vector fields are not stored, include the vector in the partial update; otherwise, it's dropped on reindexing."
+  },
+  "80534e6f7bf32ad3": {
+   "source": "N-PG-01",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "If your server has geo-redundant backups enabled, you can configure the key used for encryption of geo-redundant backups, and the identity used to access that key."
+  },
+  "81c013b79dc19528": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "A node is a server that runs the PostgreSQL database engine and processes your queries and transactions."
+  },
+  "81ea798637c6db2f": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "- halfvec - up to 4,000 dimensions"
+  },
+  "82670e26c4641283": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "Native DiskANN vector indexing is in preview."
+  },
+  "8397f0542a8d5175": {
+   "source": "A6",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "You can run indexers on demand or on a recurring data refresh schedule that runs as often as every five minutes."
+  },
+  "83aba8db1b3253e6": {
+   "source": "A15",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-index-size",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "To obtain the vector index size, multiply this raw_size by the algorithm overhead and deleted document ratio."
+  },
+  "8475e1a72abaec02": {
+   "source": "N-AS-01",
+   "url": "https://learn.microsoft.com/azure/search/query-lucene-syntax",
+   "checked_at": "2026-12-18T02:48:50Z",
+   "quote": "but you can append the tilde to each term individually in a multi-part name or phrase"
+  },
+  "85e77a5e21462395": {
+   "source": "A-DIPRIV",
+   "url": "https://learn.microsoft.com/azure/foundry/responsible-ai/document-intelligence/data-privacy-security",
+   "checked_at": "2026-12-20T03:45:59Z",
+   "quote": "The incoming data is processed in the same region where the Document Intelligence resource was created."
+  },
+  "863042ec652f467f": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Availability for other Foundry Models sold by Azure"
+  },
+  "86b21ab2892e12cc": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "Azure DocumentDB natively supports hybrid search that combines full-text and vector search with reciprocal rank fusion."
+  },
+  "86c4114c871f5c90": {
+   "source": "U-KOANALYZER",
+   "url": "https://caldova-kr.github.io/devguidesample/services/azure-ai-search/korean-analyzer-comparison/",
+   "checked_at": "2026-12-18T02:44:37Z",
+   "quote": "완벽(전체 5쿼리) 5/5 4/5"
+  },
+  "878e15c9f3216523": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "Compute usage: Measured in Compute Units per hour (CU/h) and charged based on the work performed (queries, indexing, and other operations)."
+  },
+  "882856f498332540": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "With approximate indexes, filtering is applied after the index is scanned."
+  },
+  "8840f76dada21b39": {
+   "source": "A-LAYOUT",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "Create a Foundry IQ service and Microsoft Foundry resource in the same region."
+  },
+  "88508a52bd4c6d27": {
+   "source": "A15",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-index-size",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "raw size = (number of documents) (dimensions of vector field) (size of data type)"
+  },
+  "8969d507983e0897": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "flat Stores vectors on the same index as other indexed properties. 505 quantizedFlat Quantizes (compresses) vectors before storing on the index. This can improve latency and throughput at the cost of a small amount of accuracy. 4096 diskANN Creates an index based on DiskANN for fast and efficient approximate search. 4096"
+  },
+  "8a192371bf0ba70f": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "sq_bits: Set to 4 for dimensions up to 4,000, or 1 for dimensions up to 16,000."
+  },
+  "8ae3d64ef3959a24": {
+   "source": "P7",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
+   "checked_at": "2026-12-18T02:43:06Z",
+   "quote": "It defaults to the cross encoder Cohere-rerank-v3.5."
+  },
+  "8b23932628280cd9": {
+   "source": "A6",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "An indexer in Foundry IQ (Azure AI Search) is a crawler that extracts textual data from cloud data sources and populates a search index using field-to-field mappings between source data and a search index."
+  },
+  "8b417ce9e62aac62": {
+   "source": "N-PG-02",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "Only AMD SEV-SNP processors are supported."
+  },
+  "8b6d43ef7cb3ef3c": {
+   "source": "B-COMP",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-cut-vector-costs-up-to-92-5-with-new-compression-techniques/4404866",
+   "checked_at": "2026-12-18T02:44:10Z",
+   "quote": "Configurations with rescoring use oversampling=10. The dataset used is mteb/msmarco with 8.8M vectors."
+  },
+  "8c05ba6c1d68d72c": {
+   "source": "C-RR",
+   "url": "https://devblogs.microsoft.com/cosmosdb/improve-search-relevance-with-semantic-reranking-and-bm25-score-projection-in-azure-cosmos-db/",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "Score projection exposes ranking scores in the query output so applications can inspect and use relevance directly, instead of only receiving pre-sorted results."
+  },
+  "8c3bfe22025484b0": {
+   "source": "H-POOLSTOP",
+   "url": "https://learn.microsoft.com/en-us/rest/api/horizondb/pools/stop?view=rest-horizondb-2026-10-01-preview",
+   "checked_at": "2026-12-20T09:59:34Z",
+   "quote": "Stops a running HorizonDB pool and deallocates compute. Power operations are supported only at pool scope in this API version; there is no cluster-level stop action."
+  },
+  "8c4e0ce57cfb47e6": {
+   "source": "A-SECBUILTIN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
+   "checked_at": "2026-12-19T07:30:45Z",
+   "quote": "Built-in skills processing: Same-region requests directed to an internally hosted Microsoft Foundry resource used exclusively for built-in skills processing by Foundry IQ."
+  },
+  "8c79ccc7db17ac3f": {
+   "source": "A-SEC",
+   "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "For search solutions that can't use the built-in access control list (ACL) support for document-level authorization, Foundry IQ (Azure AI Search) supports creating a filter that trims search results based on a string containing a group or user identity."
+  },
+  "8d14f5acca1b06ce": {
+   "source": "CH-6",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-openai",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Invokes the Azure OpenAI API to create embeddings using the provided deployment over the given input."
+  },
+  "8f453246eb94b3c8": {
+   "source": "A-ERRWARN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings",
+   "checked_at": "2026-12-18T13:30:44Z",
+   "quote": "Text that was truncated won't be indexed."
+  },
+  "8ff7b6f1c9a3062a": {
+   "source": "P9-SQL",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/sql/vector.sql",
+   "checked_at": "2026-12-20T03:46:07Z",
+   "quote": "STORAGE = external"
+  },
+  "90c0b6769bd55f74": {
+   "source": "A-LAYOUT",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "Supported regions vary by modality and how the skill connects to the Azure Document Intelligence layout model."
+  },
+  "914691f247f5ccc7": {
+   "source": "C-SD",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/sharded-diskann",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "Sharded DiskANN is a feature that allows a user to manually shard (or partition) a DiskANN vector index into smaller or more manageable indexes that are more efficient to search through."
+  },
+  "91482c57b44745c4": {
+   "source": "PG-TOAST",
+   "url": "https://www.postgresql.org/docs/17/storage-toast.html",
+   "checked_at": "2026-12-20T03:45:57Z",
+   "quote": "During an UPDATE operation, values of unchanged fields are normally preserved as-is; so an UPDATE of a row with out-of-line values incurs no TOAST costs if none of the out-of-line values change."
+  },
+  "92200b2f58375043": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "You can also deploy read replicas in a different region and promote them to a read-write server if disaster recovery is needed."
+  },
+  "929940f6f43564ed": {
+   "source": "B-COMP",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-cut-vector-costs-up-to-92-5-with-new-compression-techniques/4404866",
+   "checked_at": "2026-12-18T02:44:10Z",
+   "quote": "No Compression 109.13 112.29 $1,000 - S1 4 SQ (wo/rescoring) 27.65 139.45 $250 75% S1 1 SQ (w/ rescoring) 27.65 139.45 $250 75% S1 1 BQ (w/ rescoring) 3.88"
+  },
+  "93343b0abfc15dc5": {
+   "source": "P7",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
+   "checked_at": "2026-12-18T02:43:06Z",
+   "quote": "azure_ai.extract(): Extracts structured features or entities from text."
+  },
+  "936c8ebfc2dbc2ef": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "Serverless doesn't support private indexer execution or outbound shared private links."
+  },
+  "93c20f1cb3bfe1d6": {
+   "source": "S2",
+   "url": "https://devblogs.microsoft.com/azure-sql/diskann-vector-index-search-are-now-generally-available-in-azure-sql/",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "A DiskANN vector index provides an approximate nearest-neighbor search path designed to identify relevant candidates efficiently as the dataset grows."
+  },
+  "967d31650906edc8": {
+   "source": "A3",
+   "url": "https://learn.microsoft.com/azure/search/hybrid-search-ranking",
+   "checked_at": "2026-12-18T02:42:40Z",
+   "quote": "Reciprocal Rank Fusion (RRF) is an algorithm that evaluates search scores from multiple previously ranked results to produce a single, unified result set."
+  },
+  "969fc1f3a422f4e6": {
+   "source": "N-AS-03",
+   "url": "https://learn.microsoft.com/azure/search/search-security-manage-encryption-keys",
+   "checked_at": "2026-12-18T02:48:52Z",
+   "quote": "After encryption with CMK, an index is only accessible if the Foundry IQ service has access to the key."
+  },
+  "96c502d46083c9a5": {
+   "source": "N-PG-06",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+   "checked_at": "2026-12-18T02:50:30Z",
+   "quote": "The compute tier billing stops immediately when you stop the server."
+  },
+  "995665c38eda2b98": {
+   "source": "CH-5",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-truncate-dimensions",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "Exercise the ability to use fewer dimensions on text-embedding-3 models."
+  },
+  "995aad3ce4103bad": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Azure HorizonDB is currently available in the following Azure regions:"
+  },
+  "99ca85c9fd063b6f": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "If no policy exists for the table, a default-deny policy is used, meaning that no rows are visible or can be modified."
+  },
+  "9a21d37785dbb1a5": {
+   "source": "P-IGN26",
+   "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/more-power-more-resilience-better-value-azure-database-for-postgresql-at-ignite-/4573613",
+   "checked_at": "2026-12-20T12:25:16Z",
+   "quote": "Key extensions, including pgvector, azure_ai, DiskANN, PostGIS, and pg_duckdb, are available alongside PostgreSQL 19."
+  },
+  "9a2c1e0d3c10f810": {
+   "source": "N-PG-02",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "Intel TDX processors aren't currently supported for Azure Database for PostgreSQL flexible server."
+  },
+  "9a629e7d2fe352e5": {
+   "source": "N-HZ-01",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
+   "checked_at": "2026-12-18T02:49:48Z",
+   "quote": "Use the same model and dimensions for stored embeddings and queries."
+  },
+  "9b398554aaedb088": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Cohere-rerank-v4.0-fast 1 ✅ ✅ ✅ ✅ ✅"
+  },
+  "9c745ddfaf0f9d20": {
+   "source": "N-HZ-05",
+   "url": "https://learn.microsoft.com/azure/horizondb/security/security-overview",
+   "checked_at": "2026-12-18T02:49:51Z",
+   "quote": "Use row-level security for tenant or row-scoped access"
+  },
+  "9d4d986c60793c7c": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "The pg_diskann extension adds support for using DiskANN for efficient vector indexing and searching."
+  },
+  "9d5a0044641b4052": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "You can deploy multiple Foundry IQ services in different regions to improve resilience to region-wide failures."
+  },
+  "9daade8195d08c82": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "text-embedding-3-small 1 ✅ ✅ ✅ ✅ ✅"
+  },
+  "9e13582700f87473": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "You can perform a point-in-time recovery (PITR) to a time before the upgrade to restore the previous version on a new server."
+  },
+  "9e82efe636efa487": {
+   "source": "H-BENCH",
+   "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/azure-horizondb-data-transactions-and-ai-in-one-postgres-database/4573614",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "Our latest benchmarks used VectorDBBench with Cohere datasets of 768-dimensional vectors, cosine distance, and top-100 retrieval, comparing the two at matched recall."
+  },
+  "9f23142680c4ab43": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Don't treat an outer search filter as a replacement for database access controls."
+  },
+  "a01f7b55a75cd611": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "During a region outage, you must perform a forced promotion, which results in the permanent loss of any unreplicated data."
+  },
+  "a05fab6369d7704a": {
+   "source": "N-PG-02",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "Confidential Computing is only available in the following regions: UAE North region, and West Europe."
+  },
+  "a206073af709b87b": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "Replication lag is typically at least several minutes, but it can be longer."
+  },
+  "a22f1498816b4d55": {
+   "source": "A18",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options",
+   "checked_at": "2026-12-18T02:42:46Z",
+   "quote": "When stored is false, retrievable must be false and can't be changed."
+  },
+  "a34d61143167be28": {
+   "source": "CS-LICNAV",
+   "url": "https://www.microsoft.com/en/customers/story/27634-microsoft-azure-ai-search",
+   "checked_at": "2026-12-18T02:44:43Z",
+   "quote": "Each remaining piece was optimized for Azure AI Search-based consumption-headers were updated, tables restructured, and metadata tagged to enhance searchability."
+  },
+  "a4304b517af31d3e": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "SharePoint supports userIds and groupIds. Blob supports rbacScope. ADLS Gen2 supports userIds, groupIds, and rbacScope."
+  },
+  "a5e21636031790f2": {
+   "source": "A11",
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
+   "checked_at": "2026-12-18T02:42:43Z",
+   "quote": "Exhaustive K-Nearest Neighbors (KNN), which performs a brute-force scan of the entire vector space."
+  },
+  "a622b625f1077857": {
+   "source": "A-SECBUILTIN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
+   "checked_at": "2026-12-19T07:30:45Z",
+   "quote": "Foundry IQ stores and processes your data within that geography, but Microsoft might replicate data to other regions within the same geography for high availability."
+  },
+  "a662746d25fcccbe": {
+   "source": "A-SECBUILTIN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
+   "checked_at": "2026-12-19T07:30:45Z",
+   "quote": "Data stays in your geography unless you configure features that write to Azure Storage (enrichment cache, debug sessions, knowledge stores) in a different region."
+  },
+  "a8a3d32b87de285b": {
+   "source": "TC-SELFRAG",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-a-self-updating-rag-system-handling-document-uploads-updates-and-deleti/4564036",
+   "checked_at": "2026-12-18T02:57:09Z",
+   "quote": "deleting the original PDF from storage does not automatically delete the corresponding records from Azure AI Search."
+  },
+  "a8bfb65c16abe753": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "An IVFFlat index divides vectors into lists, and then searches a subset of those lists that are closest to the query vector."
+  },
+  "aa323003a0100541": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Specify the number of probes (1 by default)"
+  },
+  "aa6b7fddf54fc093": {
+   "source": "N-IN-08",
+   "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference",
+   "checked_at": "2026-12-18T02:50:57Z",
+   "quote": "T-SQL is central to using Microsoft SQL products and services."
+  },
+  "aadb7cbc8ec4303d": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "For the small and medium workloads, we used a Standard 2 (S2) service with one partition and one replica."
+  },
+  "ab07ef86a1d7e8dc": {
+   "source": "PG-XSYN",
+   "url": "https://www.postgresql.org/docs/17/dict-xsyn.html",
+   "checked_at": "2026-12-19T07:30:47Z",
+   "quote": "This file must be stored in $SHAREDIR/tsearch_data/ (where $SHAREDIR means the PostgreSQL installation's shared-data directory)."
+  },
+  "ab6b15ed177c938b": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "Each document in your database can contain not only traditional schema-free data"
+  },
+  "ac0a5642209a16bb": {
+   "source": "N-AS-01",
+   "url": "https://learn.microsoft.com/azure/search/query-lucene-syntax",
+   "checked_at": "2026-12-18T02:48:50Z",
+   "quote": "terms in queries using wildcards or fuzzy search aren't analyzed at all"
+  },
+  "ac2873e080367a8d": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "The maximum supported dimensions depend on the sq_bits setting:"
+  },
+  "acbf6c2bd0f56463": {
+   "source": "H-WAF",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-horizondb",
+   "checked_at": "2026-12-20T09:59:34Z",
+   "quote": "Stopping a pool deallocates its compute, so you don't pay for compute while it's stopped."
+  },
+  "ad4cf27ce13b748a": {
+   "source": "P-SECAC",
+   "url": "https://learn.microsoft.com/azure/postgresql/security/security-access-control",
+   "checked_at": "2026-12-20T03:46:07Z",
+   "quote": "Since this service is a managed PaaS service, only Microsoft is part of the superuser role."
+  },
+  "ad954d29c5f9103b": {
+   "source": "A10",
+   "url": "https://learn.microsoft.com/azure/search/search-region-support",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Region AI enrichment Agentic retrieval Microsoft Retriever 1 Auto initial pass Semantic ranker Serverless Availability zones Query rewrite"
+  },
+  "ae05bf0283680ef0": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "After February 10, 2025 3 15 160 512 1,024 2,048 4,096 N/A"
+  },
+  "af4696a9859c3012": {
+   "source": "C-SL",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/serverless",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "A serverless account can run only in a single Azure region. It isn't possible to add more Azure regions to a serverless account after you create the account."
+  },
+  "af69ad27cb2edcca": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "- vector - up to 2,000 dimensions"
+  },
+  "af76c3af19521a27": {
+   "source": "N-PG-02",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "Point-in-time restore (PITR) from nonconfidential compute versions to confidential ones isn't allowed."
+  },
+  "b05f65fc8e15d685": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Don't store search-result ctid values for later joins or use them as application keys. Return the table's primary key, such as id, to your application."
+  },
+  "b0ae9977a187cfed": {
+   "source": "A11",
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-query",
+   "checked_at": "2026-12-18T02:42:43Z",
+   "quote": "vectorQueries.exhaustive (optional) invokes exhaustive KNN at query time, even if the field is indexed for HNSW."
+  },
+  "b112f1407187c22b": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "In Azure regions with pairs, you can configure geo-redundant backup storage at server creation time to replicate backups to the Azure paired region for extra protection against region failures."
+  },
+  "b15680d31084d7ca": {
+   "source": "U-PGV-UNDER1",
+   "url": "https://hasanyahsi.com/notes/pgvector-hnsw-filtered-query-underreturn/",
+   "checked_at": "2026-12-18T02:44:39Z",
+   "quote": "pgvector 0.8.0 added iterative HNSW index scans that keep expanding discarded graph neighborhoods until LIMIT is satisfied or max_scan_tuples is reached."
+  },
+  "b18f30e03413ff05": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "The semantic reranker for Azure Cosmos DB for NoSQL is in preview. It can rerank vector, full-text, or hybrid query results through supported Azure Cosmos DB SDKs."
+  },
+  "b1bc0817080660f1": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "SET diskann.enable_filter_hook = 'true';"
+  },
+  "b1efcfd5820f888c": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/hybrid-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Use explicit SQL when you need control over candidate limits, retrieval predicates, or fusion logic. The following query combines BM25, vector search, and RRF in a single statement:"
+  },
+  "b23a5002da742615": {
+   "source": "H8",
+   "url": "https://azure.microsoft.com/pricing/details/horizondb/",
+   "checked_at": "2026-12-18T02:43:37Z",
+   "quote": "You are charged for the storage allocated for the data and logs."
+  },
+  "b2a1c6247e1ad0f2": {
+   "source": "N-AS-03",
+   "url": "https://learn.microsoft.com/azure/search/search-security-manage-encryption-keys",
+   "checked_at": "2026-12-18T02:48:52Z",
+   "quote": "you can configure a customer-managed key at the service level on the Foundry IQ service itself"
+  },
+  "b3238eedd95644c9": {
+   "source": "CH-6",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-openai",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "integer DEFAULT NULL The number of dimensions the resulting output embeddings should have. Only supported in text-embedding-3 and later models."
+  },
+  "b328dcc3d5be81f5": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "Region support: You can create cross-region read replicas in any region that supports Azure Database for PostgreSQL."
+  },
+  "b3fa604184c36116": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "The natively integrated vector database enables you to efficiently store, index, and query high-dimensional vector data stored directly in Azure DocumentDB, along with the original data from which the vector data is created."
+  },
+  "b57450ca97352f09": {
+   "source": "N-PG-02",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "Remote attestation Yes No"
+  },
+  "b60bf0b9394d6951": {
+   "source": "N-PG-01",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "For Data encryption key, select the Customer-managed key radio button."
+  },
+  "b6c9ee2b531a2fb5": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "you can use the index-backup-restore sample for .NET or Python to back up your index definition and its documents to a series of JSON files"
+  },
+  "b7d45eb40f488f04": {
+   "source": "Q-NORI",
+   "url": "https://learn.microsoft.com/en-sg/answers/questions/2338173/can-i-use-a-custom-analyzer-like-elasticsearch-s-n",
+   "checked_at": "2026-12-18T02:57:28Z",
+   "quote": "Preprocess Korean text outside Azure AI Search using Nori or another advanced Korean tokenizer (e.g., Open Korean Text Processor)."
+  },
+  "b857f9ca8c9cc081": {
+   "source": "P7",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
+   "checked_at": "2026-12-18T02:43:06Z",
+   "quote": "It supports cross-encoder and GPT models."
+  },
+  "b8c474aa5a05430d": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "After May 17, 2024 4 5 35 150 300 150 300"
+  },
+  "b8c5b8db9f2b02db": {
+   "source": "P7",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
+   "checked_at": "2026-12-18T02:43:06Z",
+   "quote": "azure_ai.rank(): Reranks a list of documents based on relevance to a given query."
+  },
+  "b9778e65c5817211": {
+   "source": "S2",
+   "url": "https://devblogs.microsoft.com/azure-sql/diskann-vector-index-search-are-now-generally-available-in-azure-sql/",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "Today, we are announcing the general availability of DiskANN Vector Index & Search across Azure SQL Database, Azure SQL Managed Instance with the always-up-to-date update policy, and SQL database in Microsoft Fabric."
+  },
+  "b97c691576e97dbe": {
+   "source": "A-ERRWARN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings",
+   "checked_at": "2026-12-18T13:30:44Z",
+   "quote": "Warning: Truncated extracted text to X characters"
+  },
+  "b9cc260036e188c0": {
+   "source": "N-PG-01",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "If your server has geo-redundant backups enabled, you need one key on each of the key stores."
+  },
+  "ba1ee4b1a5ca6751": {
+   "source": "A-SEC",
+   "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "Other fields in the same document should provide the content that's accessible to that group or user."
+  },
+  "ba29fe1c770588d3": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "relaxed_order (default): Lets diskann iteratively search the graph in batches of diskann.l_value_is, until the desired number of tuples, possibly limited by LIMIT clause, are yielded."
+  },
+  "ba2c5b24a8eed149": {
+   "source": "N-IN-01",
+   "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+   "checked_at": "2026-12-18T02:50:00Z",
+   "quote": "B-trees can handle equality and range queries on data that can be sorted into some ordering."
+  },
+  "ba482aa24422b0d0": {
+   "source": "PRESS-INFOQ",
+   "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/",
+   "checked_at": "2026-12-18T02:44:51Z",
+   "quote": "Not all of it is generally available: AI Model Management and knowledge graphs are in public preview"
+  },
+  "ba49e8e09e00aae9": {
+   "source": "PG-DICT",
+   "url": "https://www.postgresql.org/docs/17/textsearch-dictionaries.html",
+   "checked_at": "2026-12-20T03:46:04Z",
+   "quote": "copy files to the $SHAREDIR/tsearch_data directory"
+  },
+  "ba6c4b009f3e18aa": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "In-place major version upgrades don't support all PostgreSQL extensions."
+  },
+  "bb061a35d75f90e4": {
+   "source": "N-AS-06",
+   "url": "https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview",
+   "checked_at": "2026-12-18T02:49:02Z",
+   "quote": "Document Intelligence is generally available in many of the 60+ Azure global infrastructure regions."
+  },
+  "bbecd0a760ab6b77": {
+   "source": "A12",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-analyzers",
+   "checked_at": "2026-12-18T02:42:44Z",
+   "quote": "To inspect tokenizer output, we recommend using the Analyze API as an investigation tool. The response consists of tokens, as generated by a specific analyzer."
+  },
+  "bc838b5509bb9b4b": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/hybrid-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Both pg_textsearch and DiskANN apply inserts and updates in place."
+  },
+  "be4533c12c368183": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "The function returns TABLE(ctid tid, match_type text, score real)."
+  },
+  "be460d7e8272e147": {
+   "source": "P3",
+   "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/diskann-on-azure-database-for-postgresql-%E2%80%93-now-generally-available/4414723",
+   "checked_at": "2026-12-18T02:43:05Z",
+   "quote": "In our internal testing, we use pg_diskann on Azure Postgres to build an index of 35 million 768D vectors and ran benchmarking queries on an 8-core 32GB machine."
+  },
+  "beeda8fe46c2aabd": {
+   "source": "A-SEC",
+   "url": "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "There's no authentication or authorization through the security principal."
+  },
+  "bf222f99b63f4178": {
+   "source": "CH-5",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-truncate-dimensions",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "In Foundry IQ, MRL support is only offered together with another method of quantization."
+  },
+  "bfa68b88d8fa8743": {
+   "source": "A-SP",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-sharepoint-access-control-lists",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "Source permission changes reach the index through permission synchronization, not through queries."
+  },
+  "c0cc8979f55c5ec0": {
+   "source": "C1",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/vector-search",
+   "checked_at": "2026-12-18T02:43:42Z",
+   "quote": "Azure Cosmos DB for NoSQL now offers efficient vector indexing and search."
+  },
+  "c12e3efbc1668a63": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "You can also use this service to conveniently scale MongoDB applications that are already in production."
+  },
+  "c199e252bd6918fc": {
+   "source": "A-SCHUNK",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-semantic-chunking",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "Chunk and Vectorize by Document Layout (Document Layout Skill)"
+  },
+  "c31749efca77e676": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Use together with Postgres"
+  },
+  "c366155c3e0f199a": {
+   "source": "N-PG-08",
+   "url": "https://www.postgresql.org/docs/current/pgtrgm.html",
+   "checked_at": "2026-12-18T02:50:32Z",
+   "quote": "The threshold must be between 0 and 1 (default is 0.3)."
+  },
+  "c3823792228440e3": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment."
+  },
+  "c4902657e1a1715b": {
+   "source": "A-SPL",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-indexer-howto-access-private",
+   "checked_at": "2026-12-19T07:30:48Z",
+   "quote": "Shared private link is a premium feature billed by usage."
+  },
+  "c4e15a65585a3fab": {
+   "source": "A7",
+   "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "For SharePoint, incremental processing covers detected item-level changes and supported non-root folder permission changes, including unchanged descendants."
+  },
+  "c57b4c8546a48673": {
+   "source": "N-IN-04",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/overview",
+   "checked_at": "2026-12-18T02:50:02Z",
+   "quote": "Korea Central ✅ (v3/v4/v5/v6)"
+  },
+  "c58f23d04166094b": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "to combine results."
+  },
+  "c690d1e3ed9c2ae7": {
+   "source": "A13",
+   "url": "https://learn.microsoft.com/azure/search/search-normalizers",
+   "checked_at": "2026-12-18T02:42:44Z",
+   "quote": "A normalizer, which is invoked during indexing and query execution, adds light transformations that smooth out minor differences in text for filter, facet, and sort scenarios."
+  },
+  "c742a5eb813ef463": {
+   "source": "A-SPL",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-indexer-howto-access-private",
+   "checked_at": "2026-12-19T07:30:48Z",
+   "quote": "For both skillset rows, the region and creation-date requirements apply only to Basic and S1."
+  },
+  "c757e701194f9667": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "If you use the Dedicated pricing model, configure at least two replicas for read-only workloads, or at least three replicas for read-write workloads."
+  },
+  "c7d5e8eb5ca2fe33": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "HNSW in pgvector supports indexing up to 2,000 dimensions for vector columns and 4,000 dimensions for halfvec columns."
+  },
+  "c7e4597e9e113a13": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Reader nodes in the read-write pool also act as failover target. If the writer node becomes unavailable, Azure HorizonDB promotes one of them to be the new writer node."
+  },
+  "c7e83c8fc1f65594": {
+   "source": "N-IN-02",
+   "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+   "checked_at": "2026-12-18T02:50:01Z",
+   "quote": "Grouping the updates into a transaction gives us this guarantee."
+  },
+  "c815dff307c5a6a4": {
+   "source": "S2",
+   "url": "https://devblogs.microsoft.com/azure-sql/diskann-vector-index-search-are-now-generally-available-in-azure-sql/",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "September 29th, 2026"
+  },
+  "c85e84bf408bd290": {
+   "source": "B-RANK",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729",
+   "checked_at": "2026-12-18T02:44:15Z",
+   "quote": "Hybrid + SR (new) 56.3 79.3 69.4"
+  },
+  "c8aa8f13d24239dc": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "Ranks vectors based on the frequency of their matching lexemes."
+  },
+  "c8d22b9a98b89f72": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "You can replicate from the primary server to up to five replicas."
+  },
+  "c90cf8878b8337da": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "After an in-place major version upgrade is successful, there are no automated ways to revert to the earlier version."
+  },
+  "ca458b6d30f72580": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "To ingest from blob storage or external systems, land the content in a staging table first"
+  },
+  "cad2714d779b7ea2": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "An example of hybrid search for SQL Database and SQL Server is available."
+  },
+  "cc03c937fdb88a81": {
+   "source": "CS-BILH",
+   "url": "https://www.microsoft.com/en/customers/story/22488-beth-israel-lahey-health-azure-open-ai-service",
+   "checked_at": "2026-12-18T02:44:46Z",
+   "quote": "Azure AI Search helped us provide both vector and hybrid search, which significantly improved the usability of the service and provided the right context for searches."
+  },
+  "cc0f568e36761547": {
+   "source": "A-LARGE",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-large-index",
+   "checked_at": "2026-12-18T02:42:51Z",
+   "quote": "207 Multi-Status: This error means that some documents succeeded, but at least one failed."
+  },
+  "cc9c7b0ae4b1fac9": {
+   "source": "N-PG-01",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption",
+   "checked_at": "2026-12-18T02:50:27Z",
+   "quote": "You must deploy the key store that keeps the data encryption key in the same region as your server."
+  },
+  "ccdb09f74115ec19": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "phraseto_tsquery behaves much like plainto_tsquery, except that it inserts the <-> (FOLLOWED BY) operator between surviving words instead of the & (AND) operator."
+  },
+  "cce2d2d26dbe7834": {
+   "source": "U-PGV-UNDER2",
+   "url": "https://ehsan.tatasadi.com/en/articles/pgvector-where-filter-fewer-rows",
+   "checked_at": "2026-12-18T02:44:41Z",
+   "quote": "I asked PostgreSQL for the ten nearest vectors in one category. Five hundred two rows were in that category, and it returned zero rows."
+  },
+  "cdb787092ea3af06": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "- <-> - L2 distance"
+  },
+  "cfb0e14da34547fe": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Predicate is evaluated inside the index walk."
+  },
+  "cfb4122a1f5d292a": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "CREATE INDEX ON items USING hnsw (embedding vector_l2_ops);"
+  },
+  "cfd134053aff893a": {
+   "source": "H6",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "default-reranker Cohere-rerank-v4.0-fast Reranking"
+  },
+  "d01ad9afc4982eb1": {
+   "source": "A-ADLS",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access",
+   "checked_at": "2026-12-18T02:42:47Z",
+   "quote": "Foundry IQ doesn't support implicit blocklists: source ACL configurations that grant access broadly through Other while excluding named users or groups."
+  },
+  "d03c05a12ccea359": {
+   "source": "Q-NORI",
+   "url": "https://learn.microsoft.com/en-sg/answers/questions/2338173/can-i-use-a-custom-analyzer-like-elasticsearch-s-n",
+   "checked_at": "2026-12-18T02:57:28Z",
+   "quote": "Currently, Azure AI Search does not support custom analyzers like Elasticsearch's Nori."
+  },
+  "d057f6bbae9d79ef": {
+   "source": "A-BLOBRBAC",
+   "url": "https://learn.microsoft.com/azure/search/search-blob-indexer-role-based-access",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "Foundry IQ (Azure AI Search) ingests container resource scopes from Azure Blob Storage and filters query results by the delegated user's supported Blob-read authorization."
+  },
+  "d06914335fe6f672": {
+   "source": "TC-SELFRAG",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-a-self-updating-rag-system-handling-document-uploads-updates-and-deleti/4564036",
+   "checked_at": "2026-12-18T02:57:09Z",
+   "quote": "Physical cleanup and retrieval eligibility are separate responsibilities."
+  },
+  "d1bc526955710ef7": {
+   "source": "P7",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
+   "checked_at": "2026-12-18T02:43:06Z",
+   "quote": "AI functions in the azure_ai extension (Preview)"
+  },
+  "d1ca4188ddf8a93f": {
+   "source": "CH-2",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-services-blog/azure-cognitive-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167",
+   "checked_at": "2026-12-18T02:42:58Z",
+   "quote": "Sep 18, 2023"
+  },
+  "d203b2db64b950dd": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "The chunk step also doesn't retain other source columns or preexisting source metadata in the sink."
+  },
+  "d34174a28e102f0f": {
+   "source": "A10",
+   "url": "https://learn.microsoft.com/azure/search/search-region-support",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Confidential computing disables or restricts certain features, including agentic retrieval, semantic ranker, query rewrite, and skillset execution."
+  },
+  "d3c092f455e3fdc1": {
+   "source": "B-COMP",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-cut-vector-costs-up-to-92-5-with-new-compression-techniques/4404866",
+   "checked_at": "2026-12-18T02:44:10Z",
+   "quote": "BQ (w/rescoring) + preserveOriginals 1.22 2.23 2.59"
+  },
+  "d4357a1328df10b3": {
+   "source": "N-PG-08",
+   "url": "https://www.postgresql.org/docs/current/pgtrgm.html",
+   "checked_at": "2026-12-18T02:50:32Z",
+   "quote": "This sets the minimum similarity between two words for them to be considered similar enough to be misspellings of each other, for example."
+  },
+  "d4c06c01183efb6c": {
+   "source": "A-SECBUILTIN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-security-built-in",
+   "checked_at": "2026-12-19T07:30:45Z",
+   "quote": "Microsoft manages infrastructure security, patching, and service updates."
+  },
+  "d4ea83e107cd95d5": {
+   "source": "A10",
+   "url": "https://learn.microsoft.com/azure/search/search-region-support",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Deploys your Foundry IQ service on confidential VMs to process data in a hardware-based trusted execution environment."
+  },
+  "d589779441e1e445": {
+   "source": "H6",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "default-embedding text-embedding-3-small Embedding"
+  },
+  "d67ff6887d8efd65": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Filters apply to filterable nonvector fields, either string or numeric, to include or exclude search documents based on filter criteria."
+  },
+  "d74fb484ede1a339": {
+   "source": "C-RR",
+   "url": "https://devblogs.microsoft.com/cosmosdb/improve-search-relevance-with-semantic-reranking-and-bm25-score-projection-in-azure-cosmos-db/",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "Semantic reranker uses an AI model to score and reorder candidate results against a user query or task context."
+  },
+  "d7842e50bfb1eb49": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "With approximate indexes, queries with filtering can return less results since filtering is applied after the index is scanned."
+  },
+  "d7ae023bfe6097ea": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "Foundry IQ doesn't provide advance notification or allow scheduling of maintenance at specific times."
+  },
+  "d897aa421d3021b0": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "Indexed storage: Charged per GB per month based on the size of your indexes."
+  },
+  "d928dea0175609a1": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "No, but like other index types, you'll likely see better performance if they do."
+  },
+  "d98e373396d8ba2f": {
+   "source": "A-CU",
+   "url": "https://learn.microsoft.com/azure/ai-services/content-understanding/language-region-support",
+   "checked_at": "2026-12-18T02:42:52Z",
+   "quote": "Content Understanding is available in the following regions. All data at rest is stored in the selected region."
+  },
+  "d9c3a0b4d255b897": {
+   "source": "A-PROJ",
+   "url": "https://learn.microsoft.com/azure/search/search-how-to-define-index-projections",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "Don't create a field mapping for the parent key field."
+  },
+  "d9eee2bf3f67d0ba": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "To use the pg_diskann extension on your Azure Database for PostgreSQL flexible server, you need to allow the extension at the server level."
+  },
+  "da42c3c1c19ef2ab": {
+   "source": "C3",
+   "url": "https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "Currently, vector policies and vector indexes are immutable after creation. To make changes, create a new collection."
+  },
+  "da6ec54f76740784": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Join the returned ctid to the source table's ctid in the same statement to retrieve document fields"
+  },
+  "da9a0b9b66823b82": {
+   "source": "N-AS-03",
+   "url": "https://learn.microsoft.com/azure/search/search-security-manage-encryption-keys",
+   "checked_at": "2026-12-18T02:48:52Z",
+   "quote": "Purge protection isn't enabled by default, but it's required for encryption with a CMK in Foundry IQ."
+  },
+  "da9a98df3b888816": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "ai.chunk_step(input text, method text DEFAULT 'recursive', chunk_size integer DEFAULT 512,"
+  },
+  "dacfb41d68752c11": {
+   "source": "A15",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-index-size",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "one document would consume 1,536 Edm.Single (floats), or 6,144 bytes since each Edm.Single is 4 bytes."
+  },
+  "dba56112bd2ea3c9": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "You can use [Reciprocal Rank Fusion](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py) or a [cross-encoder](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/cross_encoder.py) to combine results."
+  },
+  "dca83a3bdae0e030": {
+   "source": "CH-4",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-azure-openai-embedding",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "The maximum size of a text input should be 8,000 tokens. If input exceeds the maximum allowed, the model throws an invalid request error."
+  },
+  "dcd81fd7d008e90f": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "Medium (1 million documents, 25-GB index, 1,536 dimensions)"
+  },
+  "ddcbfcf47f87ef75": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "Document length normalization. A short product title that mentions \"wireless headphones\" outranks a 10,000-word blog post that happens to mention the same phrase once."
+  },
+  "deae0b3e6c92c8fe": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "ts_rank([ weights float4[], ] vector tsvector, query tsquery [, normalization integer ]) returns float4"
+  },
+  "dee8dcb763f509eb": {
+   "source": "PRICE",
+   "url": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27",
+   "checked_at": "2026-12-18T02:44:07Z",
+   "quote": "\"productName\":\"Azure AI Search\",\"skuName\":\"Serverless Storage\",\"serviceName\":\"Azure Cognitive Search\""
+  },
+  "df69e5d3590b3f81": {
+   "source": "P11",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas",
+   "checked_at": "2026-12-18T02:43:10Z",
+   "quote": "Replicas are updated asynchronously by using the PostgreSQL engine's native physical replication technology."
+  },
+  "df6abf74c8df6509": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "doc_id is a generated batch identifier, not the source document ID."
+  },
+  "dfa55a74392e7c58": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "Supported indexing methods: IVFFLAT, HNSW, and DiskANN."
+  },
+  "e085d88401cadd35": {
+   "source": "P7",
+   "url": "https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions",
+   "checked_at": "2026-12-18T02:43:06Z",
+   "quote": "To use the .rank() function with chat completion models like gpt-4.1, deploy the desired model on Azure OpenAI, configure the azure_ai extension with the model's endpoint details, and specify the model name when invoking the function."
+  },
+  "e0bc4333fce9cb1c": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "DiskANN uses spherical quantization (SQ) to reduce memory usage and improve performance."
+  },
+  "e1d831fa6efeec00": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Choose an appropriate number of lists - a good place to start is rows / 1000 for up to 1M rows and sqrt(rows) for over 1M rows"
+  },
+  "e22427174bb08947": {
+   "source": "A-ERRWARN",
+   "url": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-common-errors-warnings",
+   "checked_at": "2026-12-18T13:30:44Z",
+   "quote": "This limit depends on the pricing tier: 32,000 characters for Free tier, 64,000 for Basic, 4 million for Standard, 8 million for Standard S2, and 16 million for Standard S3."
+  },
+  "e2bff5d73a38494d": {
+   "source": "A14",
+   "url": "https://learn.microsoft.com/azure/search/search-synonyms",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "A synonym map applies to string fields."
+  },
+  "e2d26485419ba7af": {
+   "source": "H7",
+   "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "pg_textsearch adds BM25-ranked full-text search to PostgreSQL."
+  },
+  "e31f2113ae76b71d": {
+   "source": "P2",
+   "url": "https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann",
+   "checked_at": "2026-12-18T02:43:01Z",
+   "quote": "DiskANN uses product quantization (PQ) to dramatically reduce the memory footprint of the vectors."
+  },
+  "e3e7ea1f72d96feb": {
+   "source": "A9",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-filters",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "After query execution, known as postfiltering."
+  },
+  "e41373e4fb8d4384": {
+   "source": "D1",
+   "url": "https://learn.microsoft.com/azure/documentdb/vector-search",
+   "checked_at": "2026-12-18T02:43:45Z",
+   "quote": "Using HNSW or IVF with half-precision allows indexing of vectors up to 4,000 dimensions."
+  },
+  "e4ccb15d35bbf1c2": {
+   "source": "N-AS-01",
+   "url": "https://learn.microsoft.com/azure/search/query-lucene-syntax",
+   "checked_at": "2026-12-18T02:48:50Z",
+   "quote": "Use quotation marks when the words must be next to each other and in a specific order."
+  },
+  "e62a8af9223277cb": {
+   "source": "N-PG-03",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade",
+   "checked_at": "2026-12-18T02:50:28Z",
+   "quote": "In-place upgrades retain the server name and other settings of the current server after the upgrade of a major version."
+  },
+  "e6545e71bb8f7354": {
+   "source": "A-DIPRIV",
+   "url": "https://learn.microsoft.com/azure/foundry/responsible-ai/document-intelligence/data-privacy-security",
+   "checked_at": "2026-12-20T03:45:59Z",
+   "quote": "the data and extracted results are stored temporarily in Azure Storage in the same region."
+  },
+  "e6ee5b2bbc5b6c67": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "Create the DiskANN index with SQ enabled. Use sq_bits = 4 because 3,072 dimensions fit within the 4,000-dimension limit:"
+  },
+  "e6ff790feddaba50": {
+   "source": "A-DIPRIV",
+   "url": "https://learn.microsoft.com/azure/foundry/responsible-ai/document-intelligence/data-privacy-security",
+   "checked_at": "2026-12-20T03:45:59Z",
+   "quote": "The service stores submitted input data and analyze results for 24 hours after an analysis operation completes."
+  },
+  "e75fb52be1b009f4": {
+   "source": "A10",
+   "url": "https://learn.microsoft.com/azure/search/search-region-support",
+   "checked_at": "2026-12-18T02:42:42Z",
+   "quote": "You can create a Foundry IQ service in any of the following Azure public regions."
+  },
+  "e7ab15770aaeb5ab": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "text-embedding-3-small 1 ✅ ✅ - - -"
+  },
+  "e7ab70003b68975c": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Reader nodes in another region aren't supported. For disaster recovery, use geo-redundant backup and restore to the paired region."
+  },
+  "e7b5e1b1ce13b82d": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Each vector takes 4 dimensions + 8 bytes of storage."
+  },
+  "e813980439afe76a": {
+   "source": "N-HZ-01",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
+   "checked_at": "2026-12-18T02:49:48Z",
+   "quote": "Requested embedding dimensions, when supported by the model."
+  },
+  "e87d34b1270feda1": {
+   "source": "A-SP",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-sharepoint-access-control-lists",
+   "checked_at": "2026-12-18T02:42:48Z",
+   "quote": "SharePoint permission metadata ingestion uses a Foundry IQ (Azure AI Search) indexer to store supported access control lists (ACLs) alongside indexed SharePoint content."
+  },
+  "e8a6d4acefb09d4a": {
+   "source": "H5",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/full-text-search",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "Term frequency saturation. Repeated occurrences of a keyword have diminishing returns, so a keyword-stuffed document can't dominate results."
+  },
+  "e8c0a96768a51a35": {
+   "source": "S1",
+   "url": "https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type",
+   "checked_at": "2026-12-18T02:43:46Z",
+   "quote": "float16 supports up to 3,996 dimensions."
+  },
+  "e96971dbeb9b79df": {
+   "source": "N-PG-04",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/network/concepts-networking-private",
+   "checked_at": "2026-12-18T02:50:29Z",
+   "quote": "You can deploy an Azure Database for PostgreSQL flexible server into your Azure virtual network by using virtual network injection."
+  },
+  "ea6506cea2063439": {
+   "source": "H7",
+   "url": "https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "The pg_trgm extension provides text similarity measurement and index searching based on trigrams."
+  },
+  "eaa651f1a69affed": {
+   "source": "C-RR",
+   "url": "https://devblogs.microsoft.com/cosmosdb/improve-search-relevance-with-semantic-reranking-and-bm25-score-projection-in-azure-cosmos-db/",
+   "checked_at": "2026-12-18T02:43:44Z",
+   "quote": "At Ignite 2026 on November 17, we are announcing two generally available capabilities in Azure Cosmos DB to help you build better search experiences:"
+  },
+  "eb1832da322516b6": {
+   "source": "PG-TRGM",
+   "url": "https://www.postgresql.org/docs/17/pgtrgm.html",
+   "checked_at": "2026-12-19T07:30:52Z",
+   "quote": "The pg_trgm module provides functions and operators for determining the similarity of alphanumeric text based on trigram matching"
+  },
+  "eb87c4637a930528": {
+   "source": "A6",
+   "url": "https://learn.microsoft.com/azure/search/search-indexer-overview",
+   "checked_at": "2026-12-18T02:42:41Z",
+   "quote": "For other data sources like Azure SQL or Azure Cosmos DB, change detection must be enabled."
+  },
+  "eb9af21950616bb3": {
+   "source": "A2",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-quantization",
+   "checked_at": "2026-12-18T02:42:39Z",
+   "quote": "Foundry IQ (Azure AI Search) supports scalar and binary quantization for reducing the size of vectors in a search index."
+  },
+  "ec0e44aeda76b6f8": {
+   "source": "G1",
+   "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search",
+   "checked_at": "2026-12-18T02:43:41Z",
+   "quote": "DiskANN Yes Yes1 Yes2 No No Yes3"
+  },
+  "ec578fa21f23745a": {
+   "source": "PG-XSYN",
+   "url": "https://www.postgresql.org/docs/17/dict-xsyn.html",
+   "checked_at": "2026-12-19T07:30:47Z",
+   "quote": "rules is the base name of the file containing the list of synonyms."
+  },
+  "ec72c49bcbdbcfb6": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "ai.chunk_step() materializes doc_id, chunk_index, and chunk_text."
+  },
+  "edf574211b9ef2c5": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "you pay only for the storage that you use."
+  },
+  "edfe20633e852e50": {
+   "source": "A-CU",
+   "url": "https://learn.microsoft.com/azure/ai-services/content-understanding/language-region-support",
+   "checked_at": "2026-12-18T02:42:52Z",
+   "quote": "northeurope North Europe southcentralus South Central US southeastasia Southeast Asia swedencentral Sweden Central uksouth UK South westeurope West Europe westus West US"
+  },
+  "ee20010cc048a1df": {
+   "source": "B-RANK",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729",
+   "checked_at": "2026-12-18T02:44:15Z",
+   "quote": "Hybrid 53.0 70.5 48.5 58.2"
+  },
+  "ef28413480d9ff5e": {
+   "source": "H11",
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "ctid identifies a physical row version, not a durable document identifier. It can change after an update or table rewrite."
+  },
+  "ef2dfad72eb0b9e6": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Virtual network injection Not available Azure Private Link is supported. Virtual network integration isn't supported."
+  },
+  "ef75465920364596": {
+   "source": "P-STOP",
+   "url": "https://learn.microsoft.com/azure/postgresql/configure-maintain/how-to-stop-server",
+   "checked_at": "2026-12-18T02:43:11Z",
+   "quote": "Server will be automatically started after 7 days if you do not perform a manual start operation"
+  },
+  "efa9e98e2ee9f880": {
+   "source": "H12",
+   "url": "https://learn.microsoft.com/azure/horizondb/backup-restore/concepts-backup-restore",
+   "checked_at": "2026-12-18T02:43:38Z",
+   "quote": "When you configure a cluster with geo-redundant backup, backup data and write-ahead log (WAL) records are replicated asynchronously to the paired region."
+  },
+  "efc2334edef57b8f": {
+   "source": "H3",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann",
+   "checked_at": "2026-12-18T13:30:49Z",
+   "quote": "The system evaluates joins after the vector search completes."
+  },
+  "f04852936fad605b": {
+   "source": "N-HZ-01",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-functions",
+   "checked_at": "2026-12-18T02:49:48Z",
+   "quote": "Ranking accepts chat models for LLM-based ranking as well as supported dedicated rerankers."
+  },
+  "f20157a8d7ec5577": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "To specify which rows are visible or modifiable according to a policy, an expression is required that returns a Boolean result. This expression will be evaluated for each row prior to any conditions or functions coming from the user's query."
+  },
+  "f2fea10a3ba5b7f6": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Australia East, India South Central, Indonesia Central, Japan East, Korea Central"
+  },
+  "f37a6c9c135eb98b": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Each half vector takes 2 dimensions + 8 bytes of storage."
+  },
+  "f404df0077c9ad4a": {
+   "source": "N-HZ-02",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Sources are HorizonDB tables."
+  },
+  "f45ee1fd52348635": {
+   "source": "H12",
+   "url": "https://learn.microsoft.com/azure/horizondb/backup-restore/concepts-backup-restore",
+   "checked_at": "2026-12-18T02:43:38Z",
+   "quote": "Point-in-time restore to the paired region isn't supported."
+  },
+  "f639b6f07e94c0e7": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "Service upgrades: With two or more replicas, your service remains available during a service upgrade while one replica is updated."
+  },
+  "f6b0372d2d6f6554": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "The other replicas are used for read operations."
+  },
+  "f728df8b93092b93": {
+   "source": "P9",
+   "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+   "checked_at": "2026-12-19T07:34:09Z",
+   "quote": "Specify the max number of tuples to visit (20,000 by default)"
+  },
+  "f94799f2c2ea9f20": {
+   "source": "PG-TSCTL",
+   "url": "https://www.postgresql.org/docs/17/textsearch-controls.html",
+   "checked_at": "2026-12-19T07:30:50Z",
+   "quote": "PostgreSQL provides two predefined ranking functions, which take into account lexical, proximity, and structural information; that is, they consider how often the query terms appear in the document, how close together the terms are in the document, and how important is the part of the document where they occur."
+  },
+  "f9ad8c6ba2be2e56": {
+   "source": "P3",
+   "url": "https://techcommunity.microsoft.com/blog/adforpostgresql/diskann-on-azure-database-for-postgresql-%E2%80%93-now-generally-available/4414723",
+   "checked_at": "2026-12-18T02:43:05Z",
+   "quote": "The results were: 32x lower memory footprint than using pgvector's HNSW"
+  },
+  "f9b00cc52ab82e20": {
+   "source": "H6",
+   "url": "https://learn.microsoft.com/azure/horizondb/ai/ai-model-management",
+   "checked_at": "2026-12-18T02:43:16Z",
+   "quote": "AI Model Management is currently in public preview."
+  },
+  "f9c076aed0267561": {
+   "source": "A-LAYOUT",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout",
+   "checked_at": "2026-12-18T02:42:49Z",
+   "quote": "The region must support both Foundry IQ and Azure Document Intelligence."
+  },
+  "faf9cd8e08a5dcca": {
+   "source": "N-HZ-11",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/version-policy",
+   "checked_at": "2026-12-18T02:51:17Z",
+   "quote": "An Azure HorizonDB cluster automatically upgrades minor versions to the Azure preferred PostgreSQL version during periodic maintenance."
+  },
+  "fb8e7427a7f49bde": {
+   "source": "N-PG-08",
+   "url": "https://www.postgresql.org/docs/current/pgtrgm.html",
+   "checked_at": "2026-12-18T02:50:32Z",
+   "quote": "The pg_trgm module provides functions and operators for determining the similarity of alphanumeric text based on trigram matching, as well as index operator classes that support fast searching for similar strings."
+  },
+  "fc2c264ed55caf1a": {
+   "source": "H1",
+   "url": "https://learn.microsoft.com/azure/horizondb/overview/overview",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Azure HorizonDB acknowledges a transaction to your application only after WAL storage durably stores the transaction's WAL."
+  },
+  "fcb3b6ae0584be22": {
+   "source": "A17",
+   "url": "https://learn.microsoft.com/azure/reliability/reliability-foundry-iq",
+   "checked_at": "2026-12-18T13:30:48Z",
+   "quote": "Standard and Storage Optimized services support up to 12 replicas."
+  },
+  "fcca954a39842327": {
+   "source": "A16",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "Indexer runs that end in an error are billed."
+  },
+  "fd07e7202fdf8cb2": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "Policy expressions are run as part of the query and with the privileges of the user running the query"
+  },
+  "fd0c18fbb4d14968": {
+   "source": "A14",
+   "url": "https://learn.microsoft.com/azure/search/search-synonyms",
+   "checked_at": "2026-12-18T02:42:45Z",
+   "quote": "On a Foundry IQ service, a synonym map associates equivalent terms, expanding the scope of a query without the user having to actually provide the term."
+  },
+  "fd479eaba60c4191": {
+   "source": "N-PG-05",
+   "url": "https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer",
+   "checked_at": "2026-12-18T02:50:29Z",
+   "quote": "The PgBouncer feature currently doesn't support the Burstable server compute tier."
+  },
+  "fe0ad0d2ccf0794b": {
+   "source": "A-NSP",
+   "url": "https://learn.microsoft.com/azure/search/search-security-network-security-perimeter",
+   "checked_at": "2026-12-20T03:46:39Z",
+   "quote": "A network security perimeter is a logical network boundary around your platform as a service (PaaS) resources that you deploy outside of a virtual network."
+  },
+  "fe330f3af5fe6aec": {
+   "source": "N-AS-01",
+   "url": "https://learn.microsoft.com/azure/search/query-lucene-syntax",
+   "checked_at": "2026-12-18T02:48:50Z",
+   "quote": "To do a fuzzy search, use the tilde ~ symbol at the end of a single word"
+  },
+  "fe8c5a9ff1bfc2ce": {
+   "source": "PG-RLS",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "checked_at": "2026-12-18T02:43:12Z",
+   "quote": "By default, tables do not have any policies, so that if a user has access privileges to a table according to the SQL privilege system, all rows within it are equally available for querying or updating."
+  },
+  "fe9ff70f715bde51": {
+   "source": "A1",
+   "url": "https://learn.microsoft.com/azure/search/search-limits-quotas-capacity",
+   "checked_at": "2026-12-18T13:30:50Z",
+   "quote": "Maximum index size 5 N/A N/A N/A 1.88 TB 2.34 TB 100 GB N/A N/A 10 GB"
+  },
+  "feaf3a7b4eaeae47": {
+   "source": "A13",
+   "url": "https://learn.microsoft.com/azure/search/search-normalizers",
+   "checked_at": "2026-12-18T02:42:44Z",
+   "quote": "uppercase Transforms characters to uppercase."
+  },
+  "fec9248e0fd284ba": {
+   "source": "CH-4",
+   "url": "https://learn.microsoft.com/azure/search/cognitive-search-skill-azure-openai-embedding",
+   "checked_at": "2026-12-18T02:42:59Z",
+   "quote": "Consider using the Text Split skill if you need data chunking."
+  },
+  "ff7229fb2dcedc04": {
+   "source": "M1",
+   "url": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+   "checked_at": "2026-12-18T02:43:00Z",
+   "quote": "Model Version australiaeast japaneast koreacentral southeastasia southindia"
+  },
+  "ff8e064ff4fb0e51": {
+   "source": "CS-LICNAV",
+   "url": "https://www.microsoft.com/en/customers/story/27634-microsoft-azure-ai-search",
+   "checked_at": "2026-12-18T02:44:43Z",
+   "quote": "This process was combined with content tagging in Azure OpenAI and filtering in AI Search to better match content to questions."
+  }
+ }
+}

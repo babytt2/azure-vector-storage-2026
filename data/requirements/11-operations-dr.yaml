@@ -1,0 +1,552 @@
+category: operations-dr
+requirements:
+- id: OPS-01
+  title: 읽기·쓰기 SLA를 충족하는 고가용성 구성
+  question: 검색 서비스에 읽기·쓰기 SLA가 필요합니다. 최소 구성은 무엇이고 비용에 어떻게 반영되나요?
+  stage: gate
+  tags:
+  - HA
+  - SLA
+  - 복제본
+  - 대기서버
+  - 가용성
+  poc:
+  - OPS
+  - S-3
+  note: 개발용 1노드 구성과 운영 HA 구성을 섞어 비교하지 않습니다. 이 가이드에는 SLA % 수치를 적지 않으며, AI Search와 HorizonDB의 수치는 Learn 본문에서 찾지 못했습니다. 판정은 문서에 HA와 SLA 구성 조건이 있는지만 본 것이고, 실제 가용성이나 SLA 충족은 검증하지 않았습니다.
+  services:
+    ai-search:
+      status: supported
+      how: Dedicated SLA의 복제본 조건을 맞춥니다. 읽기 SLA는 복제본 2개, 읽기·쓰기 SLA는 3개 이상이 필요합니다.
+      constraints:
+      - 예를 들어 S1 1파티션은 복제본 1개일 때 월 $245.28, 3개일 때 월 $735.84입니다. 검색 단위 비용만 계산했으며, Korea Central 정가 $0.336/SU·시간에 730시간을 곱했습니다.
+      evidence:
+      - source: A17
+        type: official-doc
+        claim: SLA를 받으려면 읽기 전용은 복제본 2개, 읽기·쓰기는 3개 이상이 필요합니다.
+        quotes:
+        - If you use the Dedicated pricing model, configure at least two replicas for read-only workloads, or at least three replicas for read-write workloads.
+        - However, you need at least three replicas to receive a read-write SLA.
+      - source: PRICE
+        type: official-doc
+        claim: Korea Central의 S1 정가는 $0.336/SU·시간(USD)입니다.
+        quotes:
+        - '"currencyCode":"USD","tierMinimumUnits":0.0,"retailPrice":0.336,"unitPrice":0.336,"armRegionName":"koreacentral"'
+        - '"meterName":"Standard S1 Unit","productId":"DZH318Z0BQKZ","skuId":"DZH318Z0BQKZ/003B","productName":"Azure AI Search","skuName":"Standard S1","serviceName":"Azure Cognitive Search"'
+        - '"serviceFamily":"Web","unitOfMeasure":"1 Hour","type":"Consumption"'
+      - type: project-calculation
+        claim: $0.336 × 730시간 × SU 수로 계산합니다.
+    postgresql-flexible:
+      status: supported
+      how: HA 대기 서버를 구성하고 그 비용을 반영합니다.
+      evidence:
+      - source: P6
+        type: official-doc
+        claim: 물리적으로 분리된 대기 서버로 고가용성을 제공합니다.
+        quotes:
+        - Azure Database for PostgreSQL supports high availability by provisioning physically separated primary and standby replicas.
+        - Azure Database for PostgreSQL supports both zone-redundant and zonal models for high availability configurations.
+    horizondb:
+      status: supported
+      how: 쓰기 노드와 읽기 노드로 구성하고, HA 노드의 컴퓨트 비용을 반영합니다.
+      constraints:
+      - Learn 본문에서 공식 SLA % 수치를 찾지 못했습니다.
+      evidence:
+      - source: H-REL
+        type: official-doc
+        claim: 풀마다 쓰기 노드 1개와, 장애 조치 후보가 되는 읽기 노드를 최대 15개까지 둘 수 있습니다.
+        quotes:
+        - Each pool has one writer node, which accepts writes and reads, and can have up to 15 reader nodes, which serve reads and act as failover candidates for the writer node.
+      - source: H1
+        type: official-doc
+        claim: 클러스터는 쓰기 노드 하나와 읽기 노드로 구성되며, 읽기 노드가 장애 조치 대상이 됩니다.
+        quotes:
+        - A cluster can have one writer node and up to 15 reader nodes in total, across all its pools.
+        - Reader nodes in the read-write pool also act as failover target. If the writer node becomes unavailable, Azure HorizonDB promotes one of them to be the new writer node.
+      - source: H8
+        type: official-doc
+        claim: vCore와 저장 용량으로 과금하며, HA 노드의 컴퓨트도 과금에 포함됩니다.
+        quotes:
+        - Pricing is per vCore and based on the compute you provision for both the primary instance and high availability replicas—ensuring consistent performance across all nodes.
+        - You are charged for the storage allocated for the data and logs.
+- id: OPS-02
+  title: 리전 간 DR(자동 복제 또는 셀프서비스 복원)
+  question: 리전 장애가 나면 다른 리전으로 복구할 수 있어야 합니다.
+  stage: gate
+  tags:
+  - DR
+  - 리전간복제
+  - 백업
+  - 복원
+  - RTO
+  - 재색인
+  poc:
+  - S-3
+  - OPS
+  services:
+    ai-search:
+      status: workaround
+      how: 원본을 보관해 두고, 다른 리전의 검색 서비스로 재색인한 뒤 전환하는 경로를 둡니다. 실질 RTO는 전체 재색인에 걸리는 시간으로 측정합니다.
+      constraints:
+      - 리전 간 자동 복제나 셀프서비스 복원 기능이 없습니다.
+      evidence:
+      - source: A17
+        type: official-doc
+        claim: 리전 간 자동 복제와 셀프서비스 복원을 제공하지 않습니다.
+        quotes:
+        - Foundry IQ doesn't automatically replicate indexes or fail over between regions.
+        - Because Foundry IQ isn't a primary data storage solution, it doesn't provide self-service backup and restore options.
+    postgresql-flexible:
+      status: supported
+      how: 신뢰성 문서와 읽기 복제본 문서에서 두 가지 DR 수단을 확인했습니다. 하나는 비동기로 복제하고 수동으로 승격하는 교차 리전 읽기 복제본입니다. 다른 하나는 페어 리전에 새 서버를 만드는 지역 중복 백업 복원입니다. 두 수단 모두 Flexible Server에서 셀프서비스로 실행합니다.
+      constraints:
+      - 교차 리전 복제는 비동기이며, 복제 지연은 보통 수 분 이상이고 더 길어질 수도 있습니다.
+      - Azure는 리전 장애가 나도 읽기 복제본을 자동으로 승격하지 않으므로 운영자가 직접 승격해야 합니다.
+      - 리전 장애 때 강제 승격하면 아직 복제되지 않은 데이터를 영구히 잃을 수 있습니다.
+      - 주 서버에 직접 연결되는 읽기 복제본은 최대 5개입니다. PostgreSQL 14 이상에서는 계단식 복제본을 포함해 최대 30개까지 둘 수 있습니다.
+      - 지역 중복 백업은 페어가 있는 리전에서 페어 리전으로 비동기 복제되며, 복원하면 페어 리전에 새 서버가 만들어집니다.
+      evidence:
+      - source: P11
+        type: official-doc
+        claim: 읽기 복제본 수 한도
+        quotes:
+        - You can replicate from the primary server to up to five replicas.
+        - supporting up to 30 read replica servers with the primary server allowing up to five read replicas
+      - source: P11
+        type: official-doc
+        claim: 교차 리전 읽기 복제본은 비동기로 복제되며, 리전 장애에는 수동 승격으로 대응합니다. 지역 중복 백업은 페어 리전에 복제되고, 복원하면 새 서버가 만들어집니다.
+        quotes:
+        - You can deploy up to five read replicas, which can optionally be in different Azure regions.
+        - 'Region support: You can create cross-region read replicas in any region that supports Azure Database for PostgreSQL.'
+        - Replication lag is typically at least several minutes, but it can be longer.
+        - Azure doesn't promote read replicas automatically, even if there's a region failure.
+        - During a region outage, you must perform a forced promotion, which results in the permanent loss of any unreplicated data.
+        - In Azure regions with pairs, you can configure geo-redundant backup storage at server creation time to replicate backups to the Azure paired region for extra protection against region failures.
+        - When you restore a geo-redundant backup, you create a new server in the paired region.
+      - source: P11
+        type: official-doc
+        claim: 읽기 복제본은 다른 리전에 배치한 뒤 재해 복구 시 읽기-쓰기 서버로 승격할 수 있으며, 계단식 복제는 PostgreSQL 14 이상에서 지원됩니다.
+        quotes:
+        - You can also deploy read replicas in a different region and promote them to a read-write server if disaster recovery is needed.
+        - supporting up to 30 read replica servers with the primary server allowing up to five read replicas
+        - Cascading read replicas are supported on intermediate replicas with PostgreSQL version 14 and above.
+    horizondb:
+      status: partial
+      how: 지역 중복 백업을 사용합니다.
+      constraints:
+      - 다른 리전에 읽기 노드를 둘 수 없습니다.
+      - 지역 중복 백업은 CMK와 함께 켤 수 없습니다. 이 제약은 고객 관리형 키와 지역 중복 백업 동시 사용 요건에서 다룹니다.
+      evidence:
+      - source: H-REL
+        type: official-doc
+        claim: 페어 리전에 있는 클러스터는 리전 전체 장애가 나면 지역 중복 백업으로 다른 리전에 새 클러스터를 만들어 복구할 수 있습니다.
+        quotes:
+        - For clusters in paired regions, you can configure geo-redundant backups to recover to a new cluster in any region where Azure HorizonDB is available after a region-wide failure.
+      - source: H1
+        type: official-doc
+        claim: 다른 리전에 읽기 노드를 둘 수 없습니다.
+        quotes:
+        - Reader nodes in another region aren't supported. For disaster recovery, use geo-redundant backup and restore to the paired region.
+      - source: H12
+        type: official-doc
+        claim: 지역 중복 백업은 페어 리전으로 비동기 복제되며, 이를 이용해 geo-restore할 수 있습니다.
+        quotes:
+        - When you configure a cluster with geo-redundant backup, backup data and write-ahead log (WAL) records are replicated asynchronously to the paired region.
+        - Point-in-time restore to the paired region isn't supported.
+- id: OPS-03
+  title: 고객 관리형 키(CMK)와 지역 중복 백업 동시 사용
+  question: 금융·공공 기준에 맞추려면 CMK 암호화와 DR용 지역 중복 백업을 함께 켜야 합니다.
+  stage: gate
+  tags:
+  - CMK
+  - 암호화
+  - 지역중복백업
+  - geo-redundant
+  - 규제
+  poc:
+  - OPS
+  services:
+    ai-search:
+      status: partial
+      how: AI Search는 CMK 암호화를 공식 지원합니다. 그러나 자체 백업과 복원 기능, 리전 간 자동 복제와 장애 조치는 없습니다. 백업은 샘플 스크립트로 하고, 다중 리전은 사용자가 직접 구성해야 합니다. CMK와 리전 간 DR 백업을 함께 쓰는 구성은 문서에서 찾지 못했습니다.
+      constraints:
+      - CMK 암호화는 되돌릴 수 없으며, 서비스가 키에 접근할 수 없게 되면 인덱스를 사용할 수 없습니다.
+      - CMK를 쓰려면 purge protection을 켜야 합니다.
+      - 자체 백업과 복원 기능이 없어 index-backup-restore 샘플로 사용자가 직접 백업합니다.
+      - 리전 간 인덱스 자동 복제와 장애 조치가 없으므로 다중 리전 구성과 동기화는 사용자가 맡습니다.
+      evidence:
+      - source: N-AS-05
+        type: official-doc
+        claim: 고객 관리형 키(CMK)를 구성해 자체 암호화 키로 데이터를 보호할 수 있습니다.
+        quotes:
+        - You can configure customer-managed keys (CMK) to manage your own encryption keys.
+      - source: N-AS-03
+        type: official-doc
+        claim: 2026-03-01-preview API부터는 서비스 수준에서도 CMK를 구성할 수 있습니다.
+        quotes:
+        - you can configure a customer-managed key at the service level on the Foundry IQ service itself
+      - source: N-AS-03
+        type: official-doc
+        claim: CMK 암호화는 되돌릴 수 없습니다.
+        quotes:
+        - Encryption with a CMK is irreversible.
+      - source: N-AS-03
+        type: official-doc
+        claim: CMK로 암호화한 인덱스는 서비스가 키에 접근할 수 있을 때만 사용할 수 있습니다.
+        quotes:
+        - After encryption with CMK, an index is only accessible if the Foundry IQ service has access to the key.
+      - source: N-AS-03
+        type: official-doc
+        claim: CMK를 쓰려면 key vault에 purge protection을 켜야 합니다.
+        quotes:
+        - Purge protection isn't enabled by default, but it's required for encryption with a CMK in Foundry IQ.
+      - source: A17
+        type: official-doc
+        claim: 자체 백업과 복원 기능은 제공하지 않습니다.
+        quotes:
+        - Because Foundry IQ isn't a primary data storage solution, it doesn't provide self-service backup and restore options.
+      - source: A17
+        type: official-doc
+        claim: index-backup-restore 샘플로 인덱스 정의와 문서를 JSON 파일로 백업할 수 있으며, 복원 절차는 실제로 쓰기 전에 시험해야 합니다.
+        quotes:
+        - you can use the index-backup-restore sample for .NET or Python to back up your index definition and its documents to a series of JSON files
+      - source: A17
+        type: official-doc
+        claim: 인덱스는 리전 간에 자동으로 복제되거나 장애 조치되지 않습니다.
+        quotes:
+        - Foundry IQ doesn't automatically replicate indexes or fail over between regions.
+      - source: A17
+        type: official-doc
+        claim: 리전 간 복구는 사용자가 여러 리전에 서비스를 배포해 구성해야 합니다.
+        quotes:
+        - You can deploy multiple Foundry IQ services in different regions to improve resilience to region-wide failures.
+    postgresql-flexible:
+      status: supported
+      how: Azure 데이터 암호화 문서에서 고객 관리형 키(CMK)를 설정하면서 지역 중복 백업을 함께 켜는 절차와 키 요구사항을 확인했습니다. 문서는 두 기능을 함께 구성할 수 있다고 명시합니다.
+      constraints:
+      - 지역 중복 백업을 켜면 주 리전과 페어 리전에 키 저장소와 키가 각각 필요합니다.
+      - 백업 복사본은 페어 리전 키로 암호화됩니다.
+      - 데이터 암호화 키 저장소는 서버와 같은 리전에 있어야 합니다.
+      - 프로비저닝할 때 Data encryption key에서 Customer-managed key를 선택합니다.
+      evidence:
+      - source: N-PG-01
+        type: official-doc
+        claim: CMK 암호화와 지역 중복 백업을 함께 구성할 수 있으며, 백업용 두 번째 키 저장소와 ID를 페어 리전에 둡니다.
+        quotes:
+        - If your server has geo-redundant backups enabled, you need one key on each of the key stores.
+        - By using the second key, you encrypt the copies of the backups that are asynchronously copied over the paired region of your server.
+        - If your server has geo-redundant backups enabled, you need to create a second key store.
+        - You must deploy the key store that keeps the data encryption key in the same region as your server.
+        - For Data encryption key, select the Customer-managed key radio button.
+        - If your server has geo-redundant backups enabled, you can configure the key used for encryption of geo-redundant backups, and the identity used to access that key.
+    horizondb:
+      status: not-supported
+      how: 별도의 복제와 백업 아키텍처가 필요합니다.
+      constraints:
+      - CMK와 지역 중복 백업은 클러스터를 만들 때만 선택할 수 있고, 둘을 함께 켤 수 없습니다.
+      evidence:
+      - source: H12
+        type: official-doc
+        claim: CMK와 지역 중복 백업은 함께 쓸 수 없고, 지역 중복 백업은 클러스터를 만들 때만 켤 수 있습니다.
+        quotes:
+        - A cluster can use geo-redundant backups or customer-managed keys (CMK), but not both.
+        - You must enable geo-redundant backup when you create the cluster; you can't enable it on an existing cluster.
+- id: OPS-04
+  title: 읽기 확장(읽기 노드·복제본 추가)
+  question: 읽기 요청이 많아 읽기 노드를 늘려야 합니다.
+  stage: gate
+  tags:
+  - 읽기확장
+  - read-replica
+  - reader
+  - 공유스토리지
+  - read-pool
+  poc:
+  - OPS
+  - S-3
+  note: 노드별 연결 수와 요청량, 커밋 직후 읽기 지연, 재연결 시간을 측정합니다. 읽기 노드 수만 보고 결정하지 않습니다.
+  services:
+    ai-search:
+      status: supported
+      how: 복제본을 추가합니다.
+      evidence:
+      - source: A17
+        type: official-doc
+        claim: Dedicated 요금 모델에서는 복제본 수를 구성하며, 추가 복제본은 읽기에 쓰입니다.
+        quotes:
+        - In the Dedicated pricing model, you select a service tier and configure the replicas and partitions for your service.
+        - Standard and Storage Optimized services support up to 12 replicas.
+        - The other replicas are used for read operations.
+    postgresql-flexible:
+      status: supported
+      how: 읽기 복제본을 추가하고 복제 지연을 측정합니다. 주 서버에 직접 연결되는 복제본은 최대 5개이고, PG14 이상에서는 계단식 복제본을 포함해 총 30개까지 둘 수 있습니다.
+      evidence:
+      - source: P11
+        type: official-doc
+        claim: 주 서버 직속 복제본은 5개, 계단식 복제본을 포함하면 총 30개까지입니다.
+        quotes:
+        - supporting up to 30 read replica servers with the primary server allowing up to five read replicas
+        - Cascading read replicas are supported on intermediate replicas with PostgreSQL version 14 and above.
+    horizondb:
+      status: supported
+      how: 공유 스토리지 위에 읽기 노드를 최대 15개까지 추가합니다. 읽기 엔드포인트가 하나인 구성을 기준으로 설계합니다.
+      constraints:
+      - 같은 문서 페이지에 다중 read pool 설명과 미지원 표기가 함께 나옵니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: 읽기 노드는 최대 15개입니다.
+        quotes:
+        - A cluster can have one writer node and up to 15 reader nodes in total, across all its pools.
+        - Add reader nodes to horizontally scale reads across nodes.
+      - source: H1
+        type: official-doc
+        claim: Limitations 표는 클러스터당 컴퓨트 풀을 하나만 지원한다고 표시합니다.
+        quotes:
+        - Read pools | Not available | Only one compute pool per cluster is supported.
+- id: OPS-05
+  title: 메이저 버전 in-place 업그레이드
+  question: PostgreSQL 메이저 버전을 같은 서버에서 올려야 합니다.
+  stage: gate
+  tags:
+  - 업그레이드
+  - 메이저버전
+  - in-place
+  - 블루그린
+  poc:
+  - KC-2
+  services:
+    ai-search:
+      status: supported
+      how: AI Search에는 고객이 고르는 엔진 메이저 버전이 없고, Microsoft가 패치와 서비스 업데이트를 적용합니다. 같은 서비스를 계속 쓰므로 버전을 올리려고 서비스를 옮길 필요가 없습니다. 고객이 할 일은 REST API 버전을 바꿀 때 코드를 맞추는 것입니다.
+      constraints:
+      - 유지 관리 시점을 미리 알 수 없고 예약할 수도 없습니다.
+      - 복제본이 2개 이상이어야 업데이트 중에도 서비스가 계속됩니다.
+      - 새 기능은 Preview API 버전에 먼저 나오므로, API 버전 전환은 고객 코드의 책임입니다.
+      evidence:
+      - source: A17
+        type: official-doc
+        claim: 서비스 업그레이드 중에도 복제본이 2개 이상이면 서비스가 계속 사용 가능합니다. 사용자가 고르는 메이저 버전 업그레이드에 대한 설명은 아닙니다.
+        quotes:
+        - 'Service upgrades: With two or more replicas, your service remains available during a service upgrade while one replica is updated.'
+      - source: A-SECBUILTIN
+        type: official-doc
+        claim: 인프라 보안, 패치, 서비스 업데이트는 Microsoft가 관리합니다.
+        quotes:
+        - Microsoft manages infrastructure security, patching, and service updates.
+      - source: A17
+        type: official-doc
+        claim: 유지 관리는 미리 알리지 않으며 시각을 예약할 수 없습니다.
+        quotes:
+        - Foundry IQ doesn't provide advance notification or allow scheduling of maintenance at specific times.
+      - source: A-REST
+        type: official-doc
+        claim: 새 기능은 Preview API 버전에 먼저 나온 뒤 stable 버전으로 옮겨집니다.
+        quotes:
+        - All new features are introduced in preview APIs before transitioning to a stable version.
+      - type: design-interpretation
+        claim: 고객이 관리하는 엔진 버전이 없고 서비스 업데이트를 Microsoft가 적용하므로, 같은 서비스에서 버전을 올려야 한다는 요건의 목적은 충족된다고 해석합니다.
+    postgresql-flexible:
+      status: supported
+      how: 메이저 버전 업그레이드 문서에서 in-place 업그레이드 기능을 확인했습니다. 서버 이름이 유지된다는 점과 되돌리기, 복제본, 확장에 대한 제약도 함께 확인했습니다.
+      constraints:
+      - 업그레이드가 성공한 뒤 자동으로 되돌리는 방법은 없습니다. 이전 버전이 필요하면 업그레이드 전 시점으로 PITR 복원해 새 서버로 받아야 합니다.
+      - in-place 업그레이드 중에는 지역 복제(Geo-replication)가 지원되지 않으므로, 기본 서버를 업그레이드하기 전에 읽기 복제본을 삭제해야 합니다.
+      - in-place 업그레이드는 모든 PostgreSQL 확장을 지원하지는 않으며, 사전 검사에서 차단될 수 있습니다.
+      evidence:
+      - source: N-PG-03
+        type: official-doc
+        claim: Flexible Server는 같은 서버에서 메이저 버전을 in-place로 올릴 수 있으며 서버 이름과 설정을 유지합니다. 되돌리기와 복제본, 확장에 제약이 있습니다.
+        quotes:
+        - Your Azure Database for PostgreSQL flexible server has a feature that performs an in-place major version upgrade of the server.
+        - In-place upgrades retain the server name and other settings of the current server after the upgrade of a major version.
+        - After an in-place major version upgrade is successful, there are no automated ways to revert to the earlier version.
+        - You can perform a point-in-time recovery (PITR) to a time before the upgrade to restore the previous version on a new server.
+        - Geo-replication in Azure Database for PostgreSQL isn't supported during in-place upgrades.
+        - You must delete the read replica (including any cascading read replica) before upgrading the primary server.
+        - In-place major version upgrades don't support all PostgreSQL extensions.
+    horizondb:
+      status: not-supported
+      how: 메이저 버전은 클러스터를 만들 때 정합니다. 실제로 PG17 클러스터의 버전을 18로 바꾸는 요청은 변경할 수 없는 속성이라는 오류로 거부됐습니다. 버전을 올리려면 새 클러스터를 만들어 pg_dump와 pg_restore 등으로 데이터를 옮깁니다.
+      constraints:
+      - 개요의 제한 표는 in-place 메이저 업그레이드를 지원하지 않는다고 쓰고, 확장 고려사항 문서는 그 기능이 있는 것처럼 설명합니다. 실제 API는 개요와 같게 동작했습니다.
+      - 마이너 버전은 정기 유지 관리 중 자동으로 올라갑니다.
+      - GA 이후 API 버전에서 업그레이드 기능이 추가되면 다시 확인합니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: Limitations 표는 in-place 메이저 버전 업그레이드를 Not available로 표시합니다.
+        quotes:
+        - In-place major version upgrade | Not available | You select the PostgreSQL major version when you create the cluster. In-place upgrades to a later major version aren't supported.
+      - source: H-EXTC
+        type: official-doc
+        claim: in-place major version update를 쓸 때의 확장 주의사항을 설명합니다.
+        quotes:
+        - The extensions anon, Apache AGE, dblink, orafce, postgres_fdw, and timescaledb aren't supported for all Azure HorizonDB instance versions when you use the in-place major version update feature.
+      - source: H1
+        type: official-doc
+        claim: Limitations 표는 in-place 메이저 버전 업그레이드를 미지원으로 표시하고 설명합니다.
+        quotes:
+        - In-place upgrades to a later major version aren't supported.
+      - source: N-HZ-11
+        type: official-doc
+        claim: 버전 정책 문서는 마이너 버전의 자동 업그레이드를 설명하며 메이저 업그레이드 절차는 제시하지 않습니다.
+        quotes:
+        - An Azure HorizonDB cluster automatically upgrades minor versions to the Azure preferred PostgreSQL version during periodic maintenance.
+      - source: N-HZ-10
+        type: official-doc
+        claim: 문서화된 이전 경로는 pg_dump로 덤프를 만들고 pg_restore로 복원하는 방식입니다.
+        quotes:
+        - Use pg_dump to extract a PostgreSQL database into a dump file.
+      - type: poc-measured
+        finding: OBS-43
+        claim: ARM으로 postgreSqlVersion 18을 요청하자 ImmutablePropertyOnUpdate 오류로 거부됐고, CLI 도움말도 이 API 버전이 in-place 메이저 버전 업그레이드를 지원하지 않는다고 적었습니다.
+- id: OPS-06
+  title: 유휴 시간 비용 최소화(자동 정지·재개)
+  question: 업무 시간 외에는 거의 쓰지 않습니다. 유휴 시간의 비용을 0에 가깝게 줄일 수 있나요?
+  stage: sizing
+  tags:
+  - 유휴비용
+  - 자동정지
+  - auto-pause
+  - serverless
+  - 정지시작
+  poc:
+  - OPS
+  services:
+    ai-search:
+      status: partial
+      how: Serverless를 검토합니다. Serverless는 유휴 상태에서 컴퓨트 요금이 없고, 요청을 처리하지 않는 동안에는 색인 저장량만 과금됩니다.
+      constraints:
+      - 저장 요금은 유휴 상태에서도 계속 발생합니다.
+      - 오류로 끝난 인덱서 실행도 과금됩니다.
+      evidence:
+      - source: A16
+        type: official-doc
+        claim: Serverless는 CU 시간과 저장량으로 과금하며, 미리 확보해 두는 유휴 용량이 없습니다.
+        quotes:
+        - In the Serverless pricing model, there's no compute charge when idle. You pay only for indexed storage while the service isn't processing requests.
+        - Indexer runs that end in an error are billed.
+        - 'Compute usage: Measured in Compute Units per hour (CU/h) and charged based on the work performed (queries, indexing, and other operations).'
+        - 'Indexed storage: Charged per GB per month based on the size of your indexes.'
+        - The Serverless pricing model charges based on usage, with no pre-provisioned or idle capacity.
+    postgresql-flexible:
+      status: workaround
+      how: 업무 시간이 고정된 개발 DB라면 정지와 시작을 예약해 둡니다.
+      constraints:
+      - 정지는 사용자가 직접 실행하는 작업이며, 시작하지 않으면 7일 후 자동으로 시작됩니다. 요청이 들어올 때 자동으로 재개되는 방식이 아닙니다.
+      evidence:
+      - source: P-STOP
+        type: official-doc
+        claim: 서버는 명령으로 정지하며, 수동으로 시작하지 않으면 7일 후 자동으로 시작됩니다.
+        quotes:
+        - Server will be automatically started after 7 days if you do not perform a manual start operation
+        - Use the az postgres flexible-server stop command to stop the compute of a started server.
+    horizondb:
+      status: workaround
+      how: 풀을 정지하면 컴퓨트가 할당 해제되어 정지 중에는 컴퓨트 요금이 없습니다. 업무 시간이 고정되어 있다면 풀의 정지와 시작을 예약합니다. 정지와 시작은 풀 단위 작업이며 클러스터 단위 정지는 없습니다.
+      constraints:
+      - 정지와 시작은 ARM의 풀 작업으로 실행하며, 측정에서는 정지와 시작에 각각 약 4분이 걸렸습니다.
+      - Fabric HorizonDB(Public Preview)의 자동 일시중지는 다른 제품의 기능이므로 GA 후 재확인합니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: 과금 항목은 Provisioned Compute(코어 시간)이며, 이 문서에는 정지나 재개 기능이 나오지 않습니다.
+        quotes:
+        - Provisioned Compute in core hours
+      - source: H-WAF
+        type: official-doc
+        claim: 풀을 정지하면 컴퓨트가 할당 해제되어 정지 중에는 컴퓨트 요금이 없고, 쓰지 않는 개발·시험 풀은 업무 시간 외에 정지하라고 권장합니다.
+        quotes:
+        - Stopping a pool deallocates its compute, so you don't pay for compute while it's stopped.
+        - Stop development and test pools when they aren't in use, for example outside working hours.
+      - source: H-POOLSTOP
+        type: official-doc
+        claim: 정지와 시작은 풀 단위 작업이며, 이 API 버전에는 클러스터 단위 정지·시작이 없습니다.
+        quotes:
+        - Stops a running HorizonDB pool and deallocates compute. Power operations are supported only at pool scope in this API version; there is no cluster-level stop action.
+      - source: H-POOLSTART
+        type: official-doc
+        claim: 시작도 풀 단위 작업이며 클러스터 단위 시작은 없습니다.
+        quotes:
+        - Starts a stopped HorizonDB pool. Power operations are supported only at pool scope in this API version; there is no cluster-level start action.
+      - source: F-HZ-COMPUTE
+        type: official-doc
+        claim: Fabric HorizonDB는 Public Preview이며, scale to zero를 켜면 유휴 시 자동 일시중지되고 같은 엔드포인트로 연결하면 재개됩니다. Azure HorizonDB와는 다른 제품입니다.
+        quotes:
+        - Fabric HorizonDB is in public preview.
+        - Where scale to zero is enabled, an idle database can pause automatically.
+        - A connection through the same endpoint resumes a paused database.
+- id: OPS-07
+  title: VNet 주입·내장 연결 풀러(PgBouncer)
+  question: DB를 고객 VNet에 직접 주입하고 내장 PgBouncer를 써야 합니다.
+  stage: gate
+  tags:
+  - VNet주입
+  - 네트워크
+  - PgBouncer
+  - 연결풀
+  poc:
+  - KC-2
+  services:
+    ai-search:
+      status: not-supported
+      how: AI Search는 고객 VNet 밖에서 운영되는 PaaS이며, VNet 주입과 내장 연결 풀러 개념이 없습니다. 들어오는 연결은 프라이빗 엔드포인트로, 검색 서비스가 원본에 나가는 연결은 공유 사설 링크로 격리합니다.
+      constraints:
+      - 프라이빗 엔드포인트는 VNet의 클라이언트가 Private Link로 접근하는 방식이며 VNet 주입과 다릅니다.
+      - 인덱서가 VNet 안의 원본을 읽으려면 공유 사설 링크와 대상 리소스의 연결 승인이 필요합니다.
+      evidence:
+      - source: N-AS-04
+        type: official-doc
+        claim: 프라이빗 엔드포인트로 VNet의 클라이언트가 Private Link를 통해 검색 서비스에 접근합니다. 이는 서비스의 VNet 주입과 같은 기능이 아닙니다.
+        quotes:
+        - Private endpoints for Foundry IQ allow a client on a virtual network to securely access data in a search index over a Private Link.
+      - source: N-AS-04
+        type: official-doc
+        claim: 검색 서비스의 프라이빗 엔드포인트는 들어오는 클라이언트 연결만 제어합니다.
+        quotes:
+        - This private endpoint controls inbound client connections only.
+      - source: A-NSP
+        type: official-doc
+        claim: 네트워크 보안 경계 문서는 AI Search를 가상 네트워크 밖에 배포하는 PaaS 리소스로 설명합니다.
+        quotes:
+        - A network security perimeter is a logical network boundary around your platform as a service (PaaS) resources that you deploy outside of a virtual network.
+      - type: poc-measured
+        finding: OBS-44
+        claim: 서비스를 만드는 CLI 인자와 서비스의 네트워크 규칙 항목에는 VNet이나 서브넷 설정이 없었습니다. 네트워크 규칙은 IP 규칙과 우회(bypass) 설정뿐이었습니다.
+      - type: design-interpretation
+        claim: VNet 밖에 배포하는 PaaS이고 VNet이나 서브넷을 지정하는 설정이 없으므로 VNet 주입은 지원하지 않는다고 판단합니다.
+    postgresql-flexible:
+      status: supported
+      how: VNet 주입(프라이빗 액세스) 문서와 내장 PgBouncer 문서에서 두 기능의 지원 조건을 확인했습니다. 두 기능은 함께 쓸 수 있으며, PgBouncer는 Burstable 계층에서 지원되지 않습니다.
+      constraints:
+      - PgBouncer는 General Purpose와 Memory Optimized 계층에서 지원되며 Burstable 계층에서는 지원되지 않습니다.
+      - PgBouncer는 선택 기능이며 서버마다 켭니다.
+      - VNet 주입으로 고객 가상 네트워크에 Flexible Server를 배포할 수 있습니다.
+      - PgBouncer는 공개 연결과 비공개 연결을 모두 지원합니다.
+      evidence:
+      - source: N-PG-04
+        type: official-doc
+        claim: Flexible Server를 고객 Azure 가상 네트워크에 VNet 주입 방식으로 배포합니다.
+        quotes:
+        - You can deploy an Azure Database for PostgreSQL flexible server into your Azure virtual network by using virtual network injection.
+      - source: N-PG-05
+        type: official-doc
+        claim: 내장 PgBouncer는 선택 기능입니다. General Purpose와 Memory Optimized 계층에서 공개 네트워크와 비공개 네트워크 모두 지원하며, Burstable에서는 지원하지 않습니다.
+        quotes:
+        - PgBouncer is an optional feature that you can enable on a per-database-server basis.
+        - It's supported on General Purpose and Memory Optimized compute tiers in both public access and private access networks.
+        - The PgBouncer feature currently doesn't support the Burstable server compute tier.
+        - PgBouncer in Azure Database for PostgreSQL provides support for both public and private connections.
+    horizondb:
+      status: not-supported
+      how: VNet 주입 대신 프라이빗 엔드포인트(Private Link)로 연결하고, 연결 풀은 앱 쪽 외부 연결 풀러로 둡니다.
+      constraints:
+      - VNet 주입과 내장 PgBouncer를 지원하지 않습니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: VNet 주입과 내장 PgBouncer를 지원하지 않습니다.
+        quotes:
+        - Virtual network injection | Not available | Azure Private Link is supported. Virtual network integration isn't supported.
+        - Connection Pooling (PgBouncer) | Not available | You can use an external connection pooler.

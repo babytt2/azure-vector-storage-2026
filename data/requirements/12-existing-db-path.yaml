@@ -1,0 +1,313 @@
+category: existing-db-path
+requirements:
+- id: DB-01
+  title: 기존 Cosmos DB for NoSQL 문서·파티션 키 유지
+  question: 이미 Cosmos DB for NoSQL을 쓰고 있습니다. 데이터 모델을 바꾸지 않고 벡터 검색을 추가할 수 있나요?
+  stage: gate
+  tags:
+  - Cosmos-DB
+  - NoSQL
+  - 파티션키
+  - 기존API
+  poc:
+  - ANN
+  - FLT
+  note: Cosmos DB for NoSQL은 이 가이드의 벡터 저장소 비교 대상이 아니며, 대화 이력과 상태 저장 역할로만 다룹니다. 기존 Cosmos 앱의 데이터 모델을 반드시 유지해야 한다면 비교 대상 3개 서비스는 모두 해당하지 않으므로, 이 가이드 범위 밖에서 별도로 검토합니다.
+  services:
+    ai-search:
+      status: not-supported
+      how: API와 데이터 모델이 다릅니다. 검색용 사본을 두어 병행할 수 있습니다.
+      evidence:
+      - type: design-interpretation
+        claim: 기존 API와 데이터 모델을 유지하는 요건은 해당 서비스 자체만 충족합니다.
+      - source: N-IN-03
+        type: official-doc
+        claim: AI Search는 Portal, REST API, SDK로 접근하는 별도 서비스입니다.
+        quotes:
+        - You can access Foundry IQ through the Azure portal, REST APIs, and Azure SDKs for .NET, Java, JavaScript, and Python.
+      - source: C1
+        type: official-doc
+        claim: Cosmos DB for NoSQL은 NoSQL API와 스키마리스 문서 모델을 사용합니다.
+        quotes:
+        - Azure Cosmos DB for NoSQL now offers efficient vector indexing and search.
+        - Each document in your database can contain not only traditional schema-free data
+      - source: A6
+        type: official-doc
+        claim: AI Search 인덱서는 Azure Cosmos DB를 데이터 원본으로 읽어 변경을 감지합니다. 검색용 사본을 병행하는 방식의 근거입니다.
+        quotes:
+        - For other data sources like Azure SQL or Azure Cosmos DB, change detection must be enabled.
+    postgresql-flexible:
+      status: not-supported
+      how: API와 데이터 모델이 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: 기존 API와 데이터 모델을 유지하는 요건은 해당 서비스 자체만 충족합니다.
+      - source: N-IN-05
+        type: official-doc
+        claim: PostgreSQL은 SQL을 쓰는 객체관계형 DBMS로, Cosmos DB for NoSQL의 문서 모델 및 API와 다릅니다.
+        quotes:
+        - PostgreSQL is an object-relational database management system (ORDBMS)
+        - 'It supports a large part of the SQL standard and offers many modern features:'
+      - source: C1
+        type: official-doc
+        claim: Cosmos DB for NoSQL은 NoSQL 문서 모델을 사용합니다.
+        quotes:
+        - Azure Cosmos DB for NoSQL now offers efficient vector indexing and search.
+    horizondb:
+      status: not-supported
+      how: API와 데이터 모델이 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: 기존 API와 데이터 모델을 유지하는 요건은 해당 서비스 자체만 충족합니다.
+      - source: H1
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 기반 데이터베이스 서비스로, Cosmos DB for NoSQL의 문서 모델과 다릅니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL.
+      - source: C1
+        type: official-doc
+        claim: Cosmos DB for NoSQL의 문서는 스키마가 없는 데이터 모델을 씁니다.
+        quotes:
+        - Each document in your database can contain not only traditional schema-free data
+    cosmos-db-nosql:
+      status: partial
+      how: 벡터 정책(flat, quantizedFlat, diskANN)과 BM25+vector RRF를 씁니다. 벡터 정책과 벡터 인덱스는 만든 뒤 바꿀 수 없으므로, 기존 컨테이너에 적용할 수 있는지 먼저 확인합니다. 적용할 수 없으면 같은 파티션 키로 새 컨테이너를 만들어 데이터를 옮겨야 합니다.
+      constraints:
+      - 전문 검색 언어 목록에 한국어가 없습니다.
+      - 벡터 정책과 벡터 인덱스는 현재 생성 후 변경할 수 없습니다. 바꾸려면 새 컬렉션을 만들어야 합니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: Cosmos DB 벡터 검색
+        quotes:
+        - Azure Cosmos DB for NoSQL now offers efficient vector indexing and search.
+        - In the integrated vector database in Azure Cosmos DB for NoSQL, embeddings can be stored, indexed, and queried alongside the original data.
+      - source: C3
+        type: official-doc
+        claim: 하이브리드 검색
+        quotes:
+        - Currently, vector policies and vector indexes are immutable after creation. To make changes, create a new collection.
+        - Azure Cosmos DB for NoSQL now supports hybrid search capability that combines vector search with full-text search scoring by using the Reciprocal Rank Fusion (RRF) function.
+- id: DB-02
+  title: 기존 MongoDB 호환 앱 유지
+  question: MongoDB 호환 앱을 그대로 두고 벡터 검색만 추가해야 합니다.
+  stage: gate
+  tags:
+  - MongoDB
+  - DocumentDB
+  - vCore
+  - 기존API
+  poc:
+  - ANN
+  services:
+    ai-search:
+      status: not-supported
+      how: API가 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: MongoDB 호환 API가 아닙니다.
+      - source: N-IN-03
+        type: official-doc
+        claim: AI Search는 자체 REST API와 SDK로 접근합니다.
+        quotes:
+        - You can access Foundry IQ through the Azure portal, REST APIs, and Azure SDKs for .NET, Java, JavaScript, and Python.
+      - source: D1
+        type: official-doc
+        claim: MongoDB 호환 API를 쓰는 앱은 Azure DocumentDB로 대응합니다. AI Search가 이 API를 제공하지 않는다는 점과 대비되는 근거입니다.
+        quotes:
+        - You can also use this service to conveniently scale MongoDB applications that are already in production.
+    postgresql-flexible:
+      status: not-supported
+      how: API가 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: MongoDB 호환 API가 아닙니다.
+      - source: N-IN-05
+        type: official-doc
+        claim: PostgreSQL은 SQL 언어를 쓰는 객체관계형 DBMS입니다.
+        quotes:
+        - PostgreSQL is an object-relational database management system (ORDBMS)
+        - 'It supports a large part of the SQL standard and offers many modern features:'
+      - source: D1
+        type: official-doc
+        claim: MongoDB 호환 앱은 Azure DocumentDB가 제공하는 MongoDB 호환 서비스로 대응합니다.
+        quotes:
+        - You can also use this service to conveniently scale MongoDB applications that are already in production.
+    horizondb:
+      status: not-supported
+      how: API가 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: MongoDB 호환 API가 아닙니다.
+      - source: H1
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 기반 서비스입니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL.
+      - source: D1
+        type: official-doc
+        claim: MongoDB 호환 앱은 Azure DocumentDB로 대응합니다.
+        quotes:
+        - You can also use this service to conveniently scale MongoDB applications that are already in production.
+    documentdb:
+      status: supported
+      how: Azure DocumentDB의 IVF·HNSW·DiskANN 인덱스를 사용합니다.
+      evidence:
+      - source: D1
+        type: official-doc
+        claim: Azure DocumentDB 벡터 검색과 인덱스 유형
+        quotes:
+        - The natively integrated vector database enables you to efficiently store, index, and query high-dimensional vector data stored directly in Azure DocumentDB, along with the original data from which the vector data is created.
+- id: DB-03
+  title: 기존 SQL Server(T-SQL) 앱 유지
+  question: SQL Server 기반 앱을 유지하면서 벡터 검색을 추가해야 합니다.
+  stage: gate
+  tags:
+  - Azure-SQL
+  - T-SQL
+  - SQL-Server
+  - DiskANN
+  - 기존API
+  poc:
+  - ANN
+  services:
+    ai-search:
+      status: not-supported
+      how: API가 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: T-SQL 엔진이 아닙니다.
+      - source: N-IN-03
+        type: official-doc
+        claim: AI Search는 Portal, REST API, SDK로 접근한다고 설명됩니다.
+        quotes:
+        - You can access Foundry IQ through the Azure portal, REST APIs, and Azure SDKs for .NET, Java, JavaScript, and Python.
+      - source: N-IN-08
+        type: official-doc
+        claim: T-SQL은 SQL Server 데이터베이스와 통신할 때 쓰는 명령 언어입니다.
+        quotes:
+        - All tools and applications that communicate with a SQL Server database do so by sending T-SQL commands.
+    postgresql-flexible:
+      status: not-supported
+      how: SQL 방언이 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: T-SQL 엔진이 아닙니다.
+      - source: N-IN-08
+        type: official-doc
+        claim: T-SQL은 Microsoft SQL 제품이 쓰는 언어입니다.
+        quotes:
+        - T-SQL is central to using Microsoft SQL products and services.
+      - source: N-IN-05
+        type: official-doc
+        claim: PostgreSQL은 자체 SQL 구현을 쓰며, T-SQL 명령을 받는 SQL Server와 다른 제품입니다.
+        quotes:
+        - PostgreSQL is an object-relational database management system (ORDBMS)
+    horizondb:
+      status: not-supported
+      how: SQL 방언이 다릅니다.
+      evidence:
+      - type: design-interpretation
+        claim: T-SQL 엔진이 아닙니다.
+      - source: N-IN-08
+        type: official-doc
+        claim: T-SQL은 Microsoft SQL 제품의 언어입니다.
+        quotes:
+        - T-SQL is central to using Microsoft SQL products and services.
+      - source: H1
+        type: official-doc
+        claim: HorizonDB는 PostgreSQL 기반 서비스이므로 T-SQL이 아닌 PostgreSQL SQL을 씁니다.
+        quotes:
+        - Azure HorizonDB is a cloud-native, fully managed, AI-ready database service built on PostgreSQL.
+    azure-sql-database:
+      status: supported
+      how: vector 자료형과 DiskANN 인덱스(GA 2026-09-29)를 사용합니다.
+      constraints:
+      - float32 최대 1,998, float16 최대 3,996차원입니다.
+      evidence:
+      - source: S1
+        type: official-doc
+        claim: vector 자료형
+        quotes:
+        - The vector data type stores vector data optimized for operations such as similarity search and machine learning applications.
+      - source: S2
+        type: official-doc
+        claim: DiskANN GA
+        quotes:
+        - Today, we are announcing the general availability of DiskANN Vector Index & Search across Azure SQL Database, Azure SQL Managed Instance with the always-up-to-date update policy, and SQL database in Microsoft Fabric.
+- id: DB-04
+  title: 기존 PostgreSQL + pgvector SQL 유지
+  question: PostgreSQL과 pgvector의 SQL, 거리 연산자를 그대로 유지해야 합니다.
+  stage: gate
+  tags:
+  - PostgreSQL
+  - pgvector
+  - 거리연산자
+  - vector_cosine_ops
+  - 기존API
+  poc:
+  - ANN
+  - TX
+  - PORT
+  note: 거리 연산자와 연산자 클래스를 짝지어 실행 계획을 확인합니다. cosine은 '<=>'와 vector_cosine_ops, L2는 '<->'와 vector_l2_ops, 음의 내적은 '<#>'와 vector_ip_ops를 짝지어 씁니다.
+  services:
+    ai-search:
+      status: not-supported
+      how: SQL 인터페이스가 아닙니다.
+      evidence:
+      - type: design-interpretation
+        claim: PostgreSQL SQL을 받지 않는 검색 서비스입니다.
+      - source: A11
+        type: official-doc
+        claim: 벡터 쿼리 구성 수단으로 Portal, REST API, SDK를 명시합니다.
+        quotes:
+        - You can use the Azure portal, REST APIs, or the Azure SDKs to formulate a vector query.
+      - source: N-IN-06
+        type: official-doc
+        claim: AI Search 필터 식은 OData 구문으로 작성해 filter 파라미터로 넘깁니다. SQL이 아닙니다.
+        quotes:
+        - Filter expressions are constructed using OData syntax and passed in a filter parameter in all filterable fields in your index.
+    postgresql-flexible:
+      status: supported
+      how: PostgreSQL 버전과 확장 버전을 맞춘 대상에서 SQL을 재생하고, 인덱스는 대상에서 다시 만듭니다.
+      constraints:
+      - 확장 허용 목록과 버전을 대조합니다. vector 확장은 0.8.7입니다.
+      evidence:
+      - source: P1
+        type: official-doc
+        claim: 공식 확장 목록의 vector 버전은 0.8.7입니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods. 0.8.7
+      - source: P9
+        type: official-doc
+        claim: pgvector의 거리 연산자와 연산자 클래스입니다.
+        quotes:
+        - '- `<->` - L2 distance'
+        - CREATE INDEX ON items USING hnsw (embedding vector_l2_ops);
+    horizondb:
+      status: supported
+      how: 실제 확장 버전과 실행 계획을 확인한 뒤 SQL을 재생합니다.
+      evidence:
+      - source: H7
+        type: official-doc
+        claim: 확장 버전 표에 pgvector가 있습니다.
+        quotes:
+        - vector is a vector data type and ivfflat and hnsw access methods.
+    cosmos-db-nosql:
+      status: out-of-scope
+      how: 주 검토 대상이 아닌 기존 DB 경로 서비스이며 이 칸은 조사하지 않았습니다(범위 밖). 다른 API입니다.
+      evidence:
+      - type: design-interpretation
+        claim: PostgreSQL이 아님
+    azure-sql-database:
+      status: out-of-scope
+      how: 주 검토 대상이 아닌 기존 DB 경로 서비스이며 이 칸은 조사하지 않았습니다(범위 밖). 다른 SQL 방언입니다.
+      evidence:
+      - type: design-interpretation
+        claim: PostgreSQL이 아님
+    documentdb:
+      status: out-of-scope
+      how: 주 검토 대상이 아닌 기존 DB 경로 서비스이며 이 칸은 조사하지 않았습니다(범위 밖). MongoDB 호환 API입니다.
+      evidence:
+      - type: design-interpretation
+        claim: PostgreSQL SQL 인터페이스가 아님

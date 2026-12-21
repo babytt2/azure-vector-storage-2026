@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/verification.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cells",
+    "doc_notes"
+  ],
+  "properties": {
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement",
+          "service",
+          "findings",
+          "shows"
+        ],
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "^[A-Z]+-\\d{2}$"
+          },
+          "service": {
+            "enum": [
+              "ai-search",
+              "postgresql-flexible",
+              "horizondb"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^OBS-\\d{2}$"
+            }
+          },
+          "shows": {
+            "type": "string",
+            "minLength": 4
+          }
+        }
+      }
+    },
+    "doc_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement",
+          "service",
+          "note"
+        ],
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "^[A-Z]+-\\d{2}$"
+          },
+          "service": {
+            "enum": [
+              "ai-search",
+              "postgresql-flexible",
+              "horizondb"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 4
+          }
+        }
+      }
+    }
+  }
+}

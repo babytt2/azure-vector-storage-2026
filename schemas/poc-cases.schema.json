@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/poc-cases.schema.json",
+  "type": "object",
+  "required": [
+    "fixture",
+    "datasets",
+    "record_fields",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "fixture": {
+      "type": "string"
+    },
+    "record_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "group",
+          "id",
+          "method",
+          "pass_criteria",
+          "purpose",
+          "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]+(-\\d+)?$"
+          },
+          "group": {
+            "enum": [
+              "smoke",
+              "functional",
+              "scale"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "fixture_section": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "pass_criteria": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

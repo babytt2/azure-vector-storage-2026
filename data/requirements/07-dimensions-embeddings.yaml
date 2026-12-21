@@ -1,0 +1,244 @@
+category: dimensions-embeddings
+requirements:
+- id: DIM-01
+  title: 3,072차원 벡터 인덱싱(정밀도 변경 허용)
+  question: text-embedding-3-large의 3,072차원 벡터를 차원을 줄이지 않고 인덱싱할 수 있나요? half 정밀도나 양자화는 허용합니다.
+  stage: gate
+  tags:
+  - '3072'
+  - text-embedding-3-large
+  - halfvec
+  - 양자화
+  - 차원한도
+  poc:
+  - ANN
+  - CAP
+  - F-5
+  note: 벡터를 저장할 수 있는지와 인덱스를 만들 수 있는지는 나누어 봅니다. 차원 수가 같아도 정밀도가 달라지므로, 원본 벡터로 재정렬하기 전후에 빠지는 결과를 측정합니다.
+  services:
+    ai-search:
+      status: supported
+      how: 문서상 필드당 한도는 4,096차원입니다. 3,072차원 float32 필드에 HNSW 인덱스를 만들 수 있음은 실측으로 확인했습니다. 원본 정밀도로 시작하고 압축은 측정한 뒤 적용합니다.
+      evidence:
+      - source: A1
+        type: official-doc
+        claim: 벡터 필드 하나에 최대 4,096차원까지 쓸 수 있습니다.
+        quotes:
+        - Maximum dimensions per vector field | 4096 | 4096 | 4096 | 4096 | 4096 | 4096
+    postgresql-flexible:
+      status: workaround
+      how: 원본은 vector 타입으로 두고 halfvec으로 변환하는 식 인덱스를 만듭니다. halfvec 인덱스는 차원 수 4,000까지 인덱싱할 수 있습니다. Preview를 허용한다면 pg_diskann PQ도 쓸 수 있습니다.
+      constraints:
+      - vector 타입의 HNSW와 IVFFlat 인덱스는 2,000차원까지입니다.
+      - pg_diskann PQ(최대 16,000차원)는 Preview입니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: vector 인덱스는 2,000차원, halfvec 인덱스는 4,000차원까지입니다.
+        quotes:
+        - '- `vector` - up to 2,000 dimensions'
+        - '- `halfvec` - up to 4,000 dimensions'
+      - source: P2
+        type: official-doc
+        claim: PQ를 쓰면 최대 16,000차원까지 인덱싱하며, 이 기능은 Preview입니다.
+        quotes:
+        - Starting in pg_diskann v0.6 and later, DiskANN supports indexing vectors with up to 16,000 dimensions
+        - Turn on Product Quantization to leverage high-dimensional support.
+        - Scale efficiently with Quantization (Preview)
+    horizondb:
+      status: supported
+      how: DiskANN에서 `sq_bits=4`로 최대 4,000차원, `sq_bits=1`로 최대 16,000차원까지 인덱싱합니다.
+      constraints:
+      - 양자화와 거리 연산자 때문에 생기는 손실은 같은 원본 벡터를 기준으로 측정합니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: 최대 차원은 sq_bits=4이면 4,000, sq_bits=1이면 16,000차원입니다.
+        quotes:
+        - 'sq_bits: Set to 4 for dimensions up to 4,000, or 1 for dimensions up to 16,000.'
+        - 'The maximum supported dimensions depend on the sq_bits setting:'
+    cosmos-db-nosql:
+      status: supported
+      how: 최대 4,096차원(flat 제외)입니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: 최대 4,096차원, flat은 505
+        quotes:
+        - Vectors indexed with the flat index type can be at most 505 dimensions. Vectors indexed with the quantizedFlat or DiskANN index type can be at most 4,096 dimensions.
+    azure-sql-database:
+      status: supported
+      how: float16 vector(최대 3,996차원)를 씁니다.
+      evidence:
+      - source: S1
+        type: official-doc
+        claim: float32 1,998, float16 3,996차원
+        quotes:
+        - float32 supports up to 1,998 dimensions.
+        - float16 supports up to 3,996 dimensions.
+    documentdb:
+      status: supported
+      how: HNSW·IVF half(최대 4,000) 또는 DiskANN+PQ(최대 16,000)를 씁니다.
+      evidence:
+      - source: D1
+        type: official-doc
+        claim: DiskANN+PQ 16,000, HNSW·IVF half 4,000, 무압축 2,000
+        quotes:
+        - With DiskANN and product quantization, you can index vectors up to 16,000 dimensions.
+        - Using HNSW or IVF with half-precision allows indexing of vectors up to 4,000 dimensions.
+        - Without any compression, the default maximum vector dimension for indexing is 2,000.
+- id: DIM-02
+  title: 3,072차원 + 원본 float32 정밀도 인덱스 필수
+  question: 3,072차원을 유지하면서 인덱스도 원본 float32 정밀도로 만들 수 있나요? half 정밀도와 양자화는 허용하지 않습니다.
+  stage: gate
+  tags:
+  - '3072'
+  - float32
+  - 원본정밀도
+  - 비압축
+  poc:
+  - F-5
+  - ANN
+  services:
+    ai-search:
+      status: supported
+      how: 압축하지 않은 float32 HNSW 필드를 씁니다. 필드당 최대 4,096차원입니다.
+      evidence:
+      - source: A1
+        type: official-doc
+        claim: 벡터 필드 하나에 최대 4,096차원까지 쓸 수 있습니다.
+        quotes:
+        - Maximum dimensions per vector field | 4096 | 4096 | 4096 | 4096 | 4096 | 4096
+    postgresql-flexible:
+      status: not-supported
+      how: 문서상 pgvector의 HNSW와 IVFFlat은 2,000차원까지입니다. pg_diskann은 차원 수 16,000까지 지원하지만, Product Quantization(Preview)을 켜는 경우에 한합니다. 3,072차원을 원본 float32 정밀도로 인덱싱하는 경로는 문서에 없습니다.
+      constraints:
+      - 실측에서 PQ를 쓰지 않은 pg_diskann 인덱스는 `vector(3072)` 열에 만들어지지 않았고, 차원 한도 오류가 났습니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: vector 인덱스는 2,000차원까지입니다.
+        quotes:
+        - '- `vector` - up to 2,000 dimensions'
+      - source: P2
+        type: official-doc
+        claim: pg_diskann은 v0.6 이상에서 최대 16,000차원을 지원하지만, PQ를 켜야 하고 PQ 기본값은 false입니다.
+        quotes:
+        - traditional indexing methods like HNSW in pgvector are limited to vectors with up to 2,000 dimensions
+        - Starting in pg_diskann v0.6 and later, DiskANN supports indexing vectors with up to 16,000 dimensions
+        - Turn on Product Quantization to leverage high-dimensional support.
+        - 'product_quantized: Enables product quantization for more efficient search. The default value is false.'
+        - To use the pg_diskann extension on your Azure Database for PostgreSQL flexible server, you need to allow the extension at the server level.
+      - source: P10
+        type: official-doc
+        claim: vector 타입의 ivfflat 인덱스와 hnsw 인덱스는 2,000차원 이하 열만 인덱싱할 수 있습니다.
+        quotes:
+        - You can only index a column that has up to 2000 dimensions.
+    horizondb:
+      status: not-supported
+      how: 문서에 나온 고차원 DiskANN은 구면 양자화(SQ)를 켜야 쓸 수 있습니다. pgvector HNSW는 vector 열에서 2,000차원까지입니다. 따라서 3,072차원을 양자화 없이 원본 float32로 인덱싱하는 경로는 문서에 없습니다.
+      constraints:
+      - pgvector HNSW는 vector 열에서 2,000차원까지 인덱싱합니다.
+      - 고차원을 지원하려면 구면 양자화를 켜야 합니다.
+      - 문서의 3,072차원 예시도 SQ 인덱스(`sq_bits = 4`)로 만듭니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: DiskANN의 최대 차원은 sq_bits 설정에 따라 정해집니다.
+        quotes:
+        - DiskANN supports indexing vectors with up to 16,000 dimensions, significantly expanding the scope for high-accuracy AI workloads.
+        - 'The maximum supported dimensions depend on the sq_bits setting:'
+        - Spherical quantization must be enabled to use high-dimensional support.
+      - source: P9
+        type: official-doc
+        claim: pgvector의 vector 인덱스는 2,000차원까지입니다.
+        quotes:
+        - '- `vector` - up to 2,000 dimensions'
+      - source: H3
+        type: official-doc
+        claim: pgvector HNSW는 vector 열에서 2,000차원까지입니다. 고차원 DiskANN은 SQ를 켜야 하며, 3,072차원 예시도 SQ 인덱스입니다.
+        quotes:
+        - HNSW in pgvector supports indexing up to 2,000 dimensions for vector columns and 4,000 dimensions for halfvec columns.
+        - DiskANN uses spherical quantization (SQ) to reduce memory usage and improve performance.
+        - Spherical quantization must be enabled to use high-dimensional support.
+        - 'Create the DiskANN index with SQ enabled. Use sq_bits = 4 because 3,072 dimensions fit within the 4,000-dimension limit:'
+    cosmos-db-nosql:
+      status: out-of-scope
+      how: 주 검토 대상이 아닌 기존 DB 경로 서비스이며 이 칸은 조사하지 않았습니다(범위 밖). flat은 505차원까지이고 quantizedFlat·diskANN의 원본 정밀도 여부는 검증 자료에 없습니다.
+      evidence:
+      - source: C1
+        type: official-doc
+        claim: flat 최대 505차원
+        quotes:
+        - Vectors indexed with the flat index type can be at most 505 dimensions.
+        - The quantizedFlat index stores quantized (compressed) vectors on the index.
+    azure-sql-database:
+      status: not-supported
+      how: float32 vector는 최대 1,998차원입니다.
+      evidence:
+      - source: S1
+        type: official-doc
+        claim: float32 최대 1,998차원
+        quotes:
+        - By default, the base type is float32.
+        - float32 supports up to 1,998 dimensions.
+    documentdb:
+      status: not-supported
+      how: 무압축은 최대 2,000차원입니다.
+      evidence:
+      - source: D1
+        type: official-doc
+        claim: 무압축 2,000차원
+        quotes:
+        - Without any compression, the default maximum vector dimension for indexing is 2,000.
+- id: DIM-03
+  title: 임베딩 차원 축소(MRL) 사용
+  question: 저장량을 줄이기 위해 임베딩 차원을 줄이는 MRL 방식을 쓸 수 있나요?
+  stage: gate
+  tags:
+  - MRL
+  - truncation
+  - dimensions
+  - text-embedding-3
+  - 차원축소
+  poc:
+  - CAP
+  note: 모델이 출력 차원 변경을 지원하고 고객이 허용할 때만, 문서와 질의를 같은 설정으로 다시 임베딩합니다. 차원 수가 같더라도 다른 모델의 벡터는 섞지 않습니다.
+  services:
+    ai-search:
+      status: supported
+      how: MRL 차원 절단(truncation)을 양자화와 함께 설정합니다.
+      constraints:
+      - text-embedding-3 계열 모델에서만 쓸 수 있습니다.
+      evidence:
+      - source: CH-5
+        type: official-doc
+        claim: MRL 차원 절단은 text-embedding-3 모델에서만 쓸 수 있고, 다른 양자화 방식과 함께 설정합니다.
+        quotes:
+        - Exercise the ability to use fewer dimensions on text-embedding-3 models.
+        - A text-embedding-3 model, such as text-embedding-3-small or text-embedding-3-large.
+        - In Foundry IQ, MRL support is only offered together with another method of quantization.
+    postgresql-flexible:
+      status: supported
+      how: azure_openai.create_embeddings의 dimensions 인자로 출력 차원을 지정합니다.
+      evidence:
+      - source: CH-6
+        type: official-doc
+        claim: azure_openai.create_embeddings는 출력 차원을 정하는 dimensions 인자를 지원합니다.
+        quotes:
+        - integer DEFAULT NULL The number of dimensions the resulting output embeddings should have. Only supported in text-embedding-3 and later models.
+    horizondb:
+      status: partial
+      how: ai.embed()는 dimensions 인자로 원하는 차원을 지정할 수 있습니다. 이 값은 모델이 지원할 때만 적용되며, 문서에 나온 임베딩 모델은 3종입니다. MRL이라는 용어나 모델별 차원 축소 지원 여부는 문서에 없습니다.
+      constraints:
+      - 요청 차원은 모델이 지원할 때만 적용됩니다.
+      - ai.embed() 문서에 나온 임베딩 모델은 text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002입니다.
+      - 저장 임베딩과 질의 임베딩은 같은 모델과 차원을 써야 합니다.
+      evidence:
+      - source: N-HZ-01
+        type: official-doc
+        claim: ai.embed의 dimensions 값은 모델이 지원할 때만 적용됩니다. 지원 모델 목록과 함께, 저장과 질의에 같은 모델과 차원을 쓰라는 원칙도 나옵니다.
+        quotes:
+        - Requested embedding dimensions, when supported by the model.
+        - text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002.
+        - Use the same model and dimensions for stored embeddings and queries.

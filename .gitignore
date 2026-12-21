@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# 외부 평가 데이터셋 원본과 고객 데이터는 커밋하지 않습니다.
+datasets/
+*.local.*
+.cache/

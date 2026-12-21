@@ -1,0 +1,843 @@
+sources:
+- id: A1
+  title: Azure AI Search — Service limits
+  url: https://learn.microsoft.com/azure/search/search-limits-quotas-capacity
+  publisher: microsoft-learn
+  date: '2026-12-11'
+  date_kind: updated
+- id: A2
+  title: Azure AI Search — Vector quantization
+  url: https://learn.microsoft.com/azure/search/vector-search-how-to-quantization
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A3
+  title: Azure AI Search — Hybrid search ranking (RRF)
+  url: https://learn.microsoft.com/azure/search/hybrid-search-ranking
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A4
+  title: Azure AI Search — Semantic ranker
+  url: https://learn.microsoft.com/azure/search/semantic-search-overview
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A5
+  title: Azure AI Search — Language analyzers
+  url: https://learn.microsoft.com/azure/search/index-add-language-analyzers
+  publisher: microsoft-learn
+  date: '2026-12-11'
+  date_kind: updated
+- id: A6
+  title: Azure AI Search — Indexer overview
+  url: https://learn.microsoft.com/azure/search/search-indexer-overview
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A7
+  title: Azure AI Search — Document-level access control
+  url: https://learn.microsoft.com/azure/search/search-document-level-access-overview
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: updated
+- id: A9
+  title: Azure AI Search — Vector filters (benchmark testing 포함)
+  url: https://learn.microsoft.com/azure/search/vector-search-filters
+  publisher: microsoft-learn
+  date: '2026-11-19'
+  date_kind: updated
+- id: A10
+  title: Azure AI Search — Region support
+  url: https://learn.microsoft.com/azure/search/search-region-support
+  publisher: microsoft-learn
+  date: '2026-11-26'
+  date_kind: updated
+- id: A11
+  title: Azure AI Search — Vector ranking / vector query
+  url: https://learn.microsoft.com/azure/search/vector-search-how-to-query
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+  fetch_urls:
+  - https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-query
+  - https://learn.microsoft.com/en-us/azure/search/vector-search-ranking
+- id: A12
+  title: Azure AI Search — Analyzers와 Analyze API
+  url: https://learn.microsoft.com/azure/search/search-analyzers
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+  fetch_urls:
+  - https://learn.microsoft.com/en-us/azure/search/search-analyzers
+  - https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/analyze?view=rest-searchservice-2025-09-01
+- id: A13
+  title: Azure AI Search — Normalizers
+  url: https://learn.microsoft.com/azure/search/search-normalizers
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A14
+  title: Azure AI Search — Synonyms
+  url: https://learn.microsoft.com/azure/search/search-synonyms
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A15
+  title: Azure AI Search — Vector index size
+  url: https://learn.microsoft.com/azure/search/vector-search-index-size
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A16
+  title: Azure AI Search — Pricing tiers / manage costs
+  url: https://learn.microsoft.com/azure/search/search-sku-tier
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+  fetch_urls:
+  - https://learn.microsoft.com/en-us/azure/search/search-sku-tier
+  - https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs
+- id: A17
+  title: Reliability in Foundry IQ (Azure AI Search)
+  url: https://learn.microsoft.com/azure/reliability/reliability-foundry-iq
+  publisher: microsoft-learn
+  date: '2026-12-16'
+  date_kind: updated
+- id: A18
+  title: 'Azure AI Search — Vector storage options (stored: false)'
+  url: https://learn.microsoft.com/azure/search/vector-search-how-to-storage-options
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A-SEC
+  title: Azure AI Search — Security filters for trimming results
+  url: https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-ADLS
+  title: Azure AI Search — ADLS Gen2 ACL and RBAC indexing
+  url: https://learn.microsoft.com/azure/search/search-indexer-access-control-lists-and-role-based-access
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: A-SP
+  title: Azure AI Search — SharePoint ACL indexing
+  url: https://learn.microsoft.com/azure/search/search-indexer-sharepoint-access-control-lists
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-BLOBRBAC
+  title: Azure AI Search — Blob indexer RBAC
+  url: https://learn.microsoft.com/azure/search/search-blob-indexer-role-based-access
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-REST
+  title: Azure AI Search — REST API versions
+  url: https://learn.microsoft.com/rest/api/searchservice/search-service-api-versions
+  publisher: microsoft-learn
+  date: '2026-12-01'
+  date_kind: updated
+- id: A-SCHUNK
+  title: Azure AI Search — Semantic chunking (Document Layout)
+  url: https://learn.microsoft.com/azure/search/search-how-to-semantic-chunking
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-LAYOUT
+  title: Azure AI Search — Document Layout skill
+  url: https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-BLOBDEL
+  title: Azure AI Search — Changed and deleted blobs
+  url: https://learn.microsoft.com/azure/search/search-how-to-index-azure-blob-changed-deleted
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-ERRWARN
+  title: Azure AI Search — Troubleshooting common indexer errors and warnings
+  url: https://learn.microsoft.com/azure/search/cognitive-search-common-errors-warnings
+  publisher: microsoft-learn
+  date: '2026-11-25'
+  date_kind: updated
+- id: A-SECBUILTIN
+  title: Azure AI Search — Built-in security protections (data residency)
+  url: https://learn.microsoft.com/azure/search/search-security-built-in
+  publisher: microsoft-learn
+  date: '2026-02-24'
+  date_kind: updated
+- id: A-SPL
+  title: Azure AI Search — Make outbound connections through a shared private link
+  url: https://learn.microsoft.com/azure/search/search-indexer-howto-access-private
+  publisher: microsoft-learn
+  date: '2026-12-10'
+  date_kind: updated
+- id: A-PROJ
+  title: Azure AI Search — Index projections
+  url: https://learn.microsoft.com/azure/search/search-how-to-define-index-projections
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-DEL
+  title: Azure AI Search — Delete documents
+  url: https://learn.microsoft.com/azure/search/search-how-to-delete-documents
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-LARGE
+  title: Azure AI Search — Index large data sets (HTTP 207)
+  url: https://learn.microsoft.com/azure/search/search-how-to-large-index
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: A-CU
+  title: Content Understanding — Language and region support
+  url: https://learn.microsoft.com/azure/ai-services/content-understanding/language-region-support
+  publisher: microsoft-learn
+  date: '2026-12-04'
+  date_kind: updated
+- id: CH-1
+  title: Azure AI Search — Chunk large documents for vector search
+  url: https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: CH-2
+  title: 'Azure Cognitive Search: Outperforming vector search with hybrid retrieval and ranking (2023-09)'
+  url: https://techcommunity.microsoft.com/blog/azure-ai-services-blog/azure-cognitive-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167
+  publisher: microsoft-techcommunity
+  date: 2023-09
+  date_kind: published
+- id: CH-3
+  title: Azure AI Search — Text Split skill
+  url: https://learn.microsoft.com/azure/search/cognitive-search-skill-textsplit
+  publisher: microsoft-learn
+  date: '2026-01-07'
+  date_kind: updated
+- id: CH-4
+  title: Azure AI Search — Azure OpenAI Embedding skill
+  url: https://learn.microsoft.com/azure/search/cognitive-search-skill-azure-openai-embedding
+  publisher: microsoft-learn
+  date: '2026-11-23'
+  date_kind: updated
+- id: CH-5
+  title: Azure AI Search — Truncate dimensions (MRL)
+  url: https://learn.microsoft.com/azure/search/vector-search-how-to-truncate-dimensions
+  publisher: microsoft-learn
+  date: '2026-01-31'
+  date_kind: updated
+- id: CH-6
+  title: Azure Database for PostgreSQL — azure_openai embeddings
+  url: https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-openai
+  publisher: microsoft-learn
+  date: '2026-01-20'
+  date_kind: updated
+- id: M1
+  title: Foundry Models sold directly by Azure — region availability
+  url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+  publisher: microsoft-learn
+  date: '2026-10-19'
+  date_kind: updated
+  note: v1 선택 가이드는 조회일 2026-12-17로 표기
+- id: M-PARTNERS
+  title: Foundry Models from partners and community
+  url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-from-partners
+  publisher: microsoft-learn
+  date: '2026-12-20'
+  date_kind: accessed
+- id: M-DIRECT
+  title: Foundry Models sold directly by Azure
+  url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+  publisher: microsoft-learn
+  date: '2026-12-20'
+  date_kind: accessed
+- id: M2
+  title: Foundry Models — Deployment types
+  url: https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types
+  publisher: microsoft-learn
+  date: '2026-08-12'
+  date_kind: updated
+- id: P1
+  title: Azure Database for PostgreSQL — Extensions by engine
+  url: https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-by-engine
+  publisher: microsoft-learn
+  date: '2026-11-20'
+  date_kind: updated
+- id: P2
+  title: Azure Database for PostgreSQL — pg_diskann
+  url: https://learn.microsoft.com/azure/postgresql/extensions/how-to-use-pgdiskann
+  publisher: microsoft-learn
+  date: '2026-07-13'
+  date_kind: updated
+- id: P3
+  title: DiskANN on Azure Database for PostgreSQL — now generally available
+  url: https://techcommunity.microsoft.com/blog/adforpostgresql/diskann-on-azure-database-for-postgresql-%E2%80%93-now-generally-available/4414723
+  publisher: microsoft-techcommunity
+  date: '2025-05-19'
+  date_kind: published
+- id: P6
+  title: Azure Database for PostgreSQL — High availability
+  url: https://learn.microsoft.com/azure/postgresql/high-availability/concepts-high-availability
+  publisher: microsoft-learn
+  date: '2026-11-30'
+  date_kind: updated
+- id: P7
+  title: Azure Database for PostgreSQL — azure_ai functions
+  url: https://learn.microsoft.com/azure/postgresql/azure-ai/generative-ai-azure-ai-functions
+  publisher: microsoft-learn
+  date: '2026-12-16'
+  date_kind: updated
+- id: P9
+  title: pgvector v0.8.7 README
+  url: https://github.com/pgvector/pgvector/tree/v0.8.7
+  publisher: upstream
+  date: '2026-12-17'
+  date_kind: accessed
+  fetch_urls:
+  - https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md
+- id: PG-TSCTL
+  title: PostgreSQL 17 — Controlling Text Search
+  url: https://www.postgresql.org/docs/17/textsearch-controls.html
+  publisher: upstream
+  date: '2026-12-19'
+  date_kind: accessed
+- id: PG-TRGM
+  title: PostgreSQL 17 — pg_trgm
+  url: https://www.postgresql.org/docs/17/pgtrgm.html
+  publisher: upstream
+  date: '2026-12-19'
+  date_kind: accessed
+- id: PG-XSYN
+  title: PostgreSQL 17 — dict_xsyn
+  url: https://www.postgresql.org/docs/17/dict-xsyn.html
+  publisher: upstream
+  date: '2026-12-19'
+  date_kind: accessed
+- id: P9-SRC
+  title: pgvector v0.8.7 source (src/hnsw.c)
+  url: https://github.com/pgvector/pgvector/blob/v0.8.7/src/hnsw.c
+  publisher: upstream
+  date: '2026-12-17'
+  date_kind: accessed
+  fetch_urls:
+  - https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/src/hnsw.c
+- id: P10
+  title: Azure Database for PostgreSQL — Optimize pgvector performance
+  url: https://learn.microsoft.com/azure/postgresql/extensions/how-to-optimize-performance-pgvector
+  publisher: microsoft-learn
+  date: '2026-07-13'
+  date_kind: updated
+- id: P11
+  title: Azure Database for PostgreSQL — Read replicas
+  url: https://learn.microsoft.com/azure/postgresql/read-replica/concepts-read-replicas
+  publisher: microsoft-learn
+  date: '2026-07-16'
+  date_kind: updated
+  fetch_urls:
+  - https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas
+  - https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql
+- id: P-STOP
+  title: Azure Database for PostgreSQL — Stop/start server
+  url: https://learn.microsoft.com/azure/postgresql/configure-maintain/how-to-stop-server
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: PG-RLS
+  title: PostgreSQL — Row Security Policies
+  url: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+  publisher: upstream
+  date: '2026-12-17'
+  date_kind: accessed
+- id: H1
+  title: Azure HorizonDB — Overview
+  url: https://learn.microsoft.com/azure/horizondb/overview/overview
+  publisher: microsoft-learn
+  date: '2026-11-30'
+  date_kind: updated
+- id: H2
+  title: 'HorizonDB: PostgreSQL for enterprises, developers and agents (GA 발표)'
+  url: https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498
+  publisher: microsoft-techcommunity
+  date: '2026-11-17'
+  date_kind: published
+- id: H3
+  title: Azure HorizonDB — DiskANN vector index
+  url: https://learn.microsoft.com/azure/horizondb/ai/vector-index-diskann
+  publisher: microsoft-learn
+  date: '2026-12-14'
+  date_kind: updated
+- id: H4
+  title: Azure HorizonDB — AI search overview
+  url: https://learn.microsoft.com/azure/horizondb/ai/ai-search-overview
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: H5
+  title: Azure HorizonDB — Full-text search
+  url: https://learn.microsoft.com/azure/horizondb/ai/full-text-search
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: H6
+  title: Azure HorizonDB — AI Model Management
+  url: https://learn.microsoft.com/azure/horizondb/ai/ai-model-management
+  publisher: microsoft-learn
+  date: '2026-11-18'
+  date_kind: updated
+- id: H7
+  title: Azure HorizonDB — Extension versions
+  url: https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-versions
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: H8
+  title: Azure HorizonDB pricing
+  url: https://azure.microsoft.com/pricing/details/horizondb/
+  publisher: azure-pricing
+  date: '2026-12-17'
+  date_kind: accessed
+- id: H-REL
+  title: Reliability in Azure HorizonDB
+  url: https://learn.microsoft.com/azure/reliability/reliability-horizondb
+  publisher: microsoft-learn
+  date: '2026-11-18'
+  date_kind: updated
+- id: H11
+  title: Azure HorizonDB — Hybrid search and ai.search
+  url: https://learn.microsoft.com/azure/horizondb/ai/ai-search
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+  fetch_urls:
+  - https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-search
+  - https://learn.microsoft.com/en-us/azure/horizondb/ai/hybrid-search
+- id: H12
+  title: Azure HorizonDB — Backup and restore
+  url: https://learn.microsoft.com/azure/horizondb/backup-restore/concepts-backup-restore
+  publisher: microsoft-learn
+  date: '2026-11-19'
+  date_kind: updated
+- id: H-EXTC
+  title: Azure HorizonDB — Extension considerations
+  url: https://learn.microsoft.com/azure/horizondb/extensions/concepts-extensions-considerations
+  publisher: microsoft-learn
+  date: '2026-11-19'
+  date_kind: updated
+- id: H-BENCH
+  title: 'Azure HorizonDB: data, transactions and AI in one Postgres database (벤치마크 방법)'
+  url: https://techcommunity.microsoft.com/blog/adforpostgresql/azure-horizondb-data-transactions-and-ai-in-one-postgres-database/4573614
+  publisher: microsoft-techcommunity
+  date: 2026-11
+  date_kind: published
+- id: G1
+  title: Choose an Azure service for vector search
+  url: https://learn.microsoft.com/azure/architecture/guide/technology-choices/vector-search
+  publisher: microsoft-learn
+  date: '2026-12-08'
+  date_kind: updated
+- id: C1
+  title: Azure Cosmos DB — Vector search
+  url: https://learn.microsoft.com/azure/cosmos-db/vector-search
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: C2
+  title: Azure Cosmos DB — Full-text search
+  url: https://learn.microsoft.com/azure/cosmos-db/gen-ai/full-text-search
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: C3
+  title: Azure Cosmos DB — Hybrid search
+  url: https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: C-SD
+  title: Azure Cosmos DB — Sharded DiskANN
+  url: https://learn.microsoft.com/azure/cosmos-db/gen-ai/sharded-diskann
+  publisher: microsoft-learn
+  date: '2026-04-27'
+  date_kind: updated
+- id: C-RR
+  title: Azure Cosmos DB — Semantic reranking and BM25 score projection
+  url: https://devblogs.microsoft.com/cosmosdb/improve-search-relevance-with-semantic-reranking-and-bm25-score-projection-in-azure-cosmos-db/
+  publisher: microsoft-blog
+  date: '2026-11-17'
+  date_kind: published
+- id: C-SL
+  title: Azure Cosmos DB — Serverless
+  url: https://learn.microsoft.com/azure/cosmos-db/serverless
+  publisher: microsoft-learn
+  date: '2026-12-17'
+  date_kind: accessed
+- id: D1
+  title: Azure DocumentDB — Vector search
+  url: https://learn.microsoft.com/azure/documentdb/vector-search
+  publisher: microsoft-learn
+  date: '2026-12-03'
+  date_kind: updated
+- id: S1
+  title: SQL — vector data type
+  url: https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type
+  publisher: microsoft-learn
+  date: '2026-10-19'
+  date_kind: updated
+- id: S2
+  title: DiskANN vector index and search are now generally available in Azure SQL
+  url: https://devblogs.microsoft.com/azure-sql/diskann-vector-index-search-are-now-generally-available-in-azure-sql/
+  publisher: microsoft-blog
+  date: '2026-09-29'
+  date_kind: published
+- id: S3
+  title: SQL — Full-text word breakers and stemmers
+  url: https://learn.microsoft.com/sql/relational-databases/search/full-text-word-breaker-and-stemmer-binaries
+  publisher: microsoft-learn
+  date: '2026-10-19'
+  date_kind: updated
+- id: PRICE
+  title: Azure Retail Prices API (Korea Central, USD 정가, 예약·절약 플랜 미반영)
+  url: https://prices.azure.com/api/retail/prices
+  publisher: azure-pricing
+  date: '2026-12-17'
+  date_kind: accessed
+  fetch_urls:
+  - https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27koreacentral%27%20and%20serviceName%20eq%20%27Azure%20Cognitive%20Search%27%20and%20priceType%20eq%20%27Consumption%27
+- id: B-COMP
+  title: 'Azure AI Search: cut vector costs up to 92.5% with new compression techniques'
+  url: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-cut-vector-costs-up-to-92-5-with-new-compression-techniques/4404866
+  publisher: microsoft-techcommunity
+  date: '2025-04-17'
+  date_kind: published
+- id: B-RANK
+  title: 'Raising the bar for RAG excellence: query rewriting and new semantic ranker'
+  url: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/raising-the-bar-for-rag-excellence-query-rewriting-and-new-semantic-ranker/4302729
+  publisher: microsoft-techcommunity
+  date: '2024-11-19'
+  date_kind: published
+- id: Q-NORI
+  title: Microsoft Q&A — Nori 대체 분석기 질문
+  url: https://learn.microsoft.com/en-sg/answers/questions/2338173/can-i-use-a-custom-analyzer-like-elasticsearch-s-n
+  publisher: microsoft-qna
+  date: '2026-12-17'
+  date_kind: accessed
+- id: Q-DUP
+  title: Microsoft Q&A — 벡터 인덱스 결과 중복(삭제 감지 미설정)
+  url: https://learn.microsoft.com/en-ie/answers/questions/2259924/azure-ai-search-vector-index-showing-search-answers-are-in-triplicate
+  publisher: microsoft-qna
+  date: 2025-04
+  date_kind: published
+- id: TC-SELFRAG
+  title: Self-Updating RAG (Tech Community)
+  url: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-a-self-updating-rag-system-handling-document-uploads-updates-and-deleti/4564036
+  publisher: microsoft-techcommunity
+  date: '2026-10-22'
+  date_kind: published
+- id: U-KOANALYZER
+  title: Azure Engineering Notes — 한국어 분석기 비교(비공식)
+  url: https://caldova-kr.github.io/devguidesample/services/azure-ai-search/korean-analyzer-comparison/
+  publisher: community-unofficial
+  date: '2026-12-17'
+  date_kind: accessed
+- id: U-STOREDFALSE
+  title: Keep vector index up to date — Azure AI Search(비공식)
+  url: https://m365.fm/community/u/mirko-p/blog/keep-vector-index-up-to-date-azure-ai-search/
+  publisher: community-unofficial
+  date: '2026-12-15'
+  date_kind: published
+- id: U-PGV-UNDER1
+  title: pgvector HNSW filtered query under-return(비공식)
+  url: https://hasanyahsi.com/notes/pgvector-hnsw-filtered-query-underreturn/
+  publisher: community-unofficial
+  date: '2026-09-28'
+  date_kind: published
+- id: U-PGV-UNDER2
+  title: pgvector WHERE filter returns fewer rows(비공식)
+  url: https://ehsan.tatasadi.com/en/articles/pgvector-where-filter-fewer-rows
+  publisher: community-unofficial
+  date: '2026-12-04'
+  date_kind: published
+- id: CS-LICNAV
+  title: Microsoft Licensing Navigator (customer story, 내부 사례)
+  url: https://www.microsoft.com/en/customers/story/27634-microsoft-azure-ai-search
+  publisher: microsoft-customer-story
+  date: '2026-11-11'
+  date_kind: published
+- id: CS-BILH
+  title: Beth Israel Lahey Health (customer story)
+  url: https://www.microsoft.com/en/customers/story/22488-beth-israel-lahey-health-azure-open-ai-service
+  publisher: microsoft-customer-story
+  date: 2025-02
+  date_kind: updated
+- id: PRESS-INFOQ
+  title: InfoQ — Azure HorizonDB PostgreSQL GA
+  url: https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/
+  publisher: press
+  date: '2026-12-04'
+  date_kind: published
+- id: DS-MIRACL
+  title: MIRACL (MIRACL-ko 포함)
+  url: https://github.com/project-miracl/miracl
+  publisher: dataset
+  date: '2026-12-17'
+  date_kind: accessed
+  note: 원본 재배포 금지. 데이터 카드·원문 권리 별도 검토
+- id: DS-ALLGANIZE
+  title: Allganize RAG-Evaluation-Dataset-KO
+  url: https://huggingface.co/datasets/allganize/RAG-Evaluation-Dataset-KO
+  publisher: dataset
+  date: '2026-12-17'
+  date_kind: accessed
+  note: 원본 재배포 금지. PDF 원본 조건 확인 후 사용
+- id: N-HZ-05
+  title: Secure your Azure HorizonDB - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/security/security-overview
+  publisher: microsoft-learn
+  date: '2026-11-19'
+  date_kind: updated
+- id: N-HZ-04
+  title: Data encryption at rest in Azure HorizonDB - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/security/security-data-encryption
+  publisher: microsoft-learn
+  date: '2026-11-19'
+  date_kind: updated
+- id: N-HZ-01
+  title: AI Functions in the azure_ai Extension in Azure HorizonDB - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/ai/ai-functions
+  publisher: microsoft-learn
+  date: '2026-12-08'
+  date_kind: updated
+- id: N-HZ-02
+  title: Implement AI Pipelines in Azure HorizonDB - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/ai/ai-pipelines
+  publisher: microsoft-learn
+  date: '2026-11-11'
+  date_kind: updated
+- id: N-HZ-06
+  title: Compute Nodes in Azure HorizonDB - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/configure-maintain/concepts-compute-replicas
+  publisher: microsoft-learn
+  date: '2026-10-30'
+  date_kind: updated
+- id: N-HZ-11
+  title: Azure HorizonDB version policy - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/overview/version-policy
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: N-HZ-10
+  title: Dump and Restore - Azure HorizonDB | Microsoft Learn
+  url: https://learn.microsoft.com/azure/horizondb/migrate/how-to-migrate-dump-restore
+  publisher: microsoft-learn
+  date: '2026-11-11'
+  date_kind: updated
+- id: N-PG-07
+  title: 'PostgreSQL: Documentation: 19: 12.6. Dictionaries'
+  url: https://www.postgresql.org/docs/current/textsearch-dictionaries.html
+  publisher: upstream
+  date: '2026-12-18'
+  date_kind: accessed
+- id: N-PG-02
+  title: Azure Confidential Computing in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/security/security-confidential-computing
+  publisher: microsoft-learn
+  date: '2026-07-14'
+  date_kind: updated
+- id: N-PG-08
+  title: 'PostgreSQL: Documentation: 19: F.37. pg_trgm — support for similarity of text using trigram matching'
+  url: https://www.postgresql.org/docs/current/pgtrgm.html
+  publisher: upstream
+  date: '2026-12-18'
+  date_kind: accessed
+- id: N-PG-06
+  title: What Is Azure Database for PostgreSQL flexible server? - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/overview
+  publisher: microsoft-learn
+  date: '2026-01-09'
+  date_kind: updated
+- id: N-PG-01
+  title: Configure Data Encryption in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/security/security-configure-data-encryption
+  publisher: microsoft-learn
+  date: '2026-07-14'
+  date_kind: updated
+- id: N-PG-03
+  title: Major Version Upgrades - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-major-version-upgrade
+  publisher: microsoft-learn
+  date: '2026-12-15'
+  date_kind: updated
+- id: N-PG-04
+  title: Network with Private Access (Virtual Network Integration) in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/network/concepts-networking-private
+  publisher: microsoft-learn
+  date: '2026-07-13'
+  date_kind: updated
+- id: N-PG-05
+  title: PgBouncer in Azure Database for PostgreSQL Flexible Server - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/connectivity/concepts-pgbouncer
+  publisher: microsoft-learn
+  date: '2026-11-11'
+  date_kind: updated
+- id: N-AS-02
+  title: Simple Query Syntax - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/azure/search/query-simple-syntax
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: N-AS-01
+  title: Lucene Query Syntax - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/azure/search/query-lucene-syntax
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: N-AS-06
+  title: Document Processing Models - Document Intelligence - Foundry Tools | Microsoft Learn
+  url: https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview
+  publisher: microsoft-learn
+  date: '2026-06-05'
+  date_kind: updated
+- id: N-AS-05
+  title: Data, Privacy, and Built-in Protections - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/azure/search/search-security-overview
+  publisher: microsoft-learn
+  date: '2026-02-24'
+  date_kind: updated
+- id: N-AS-03
+  title: Configure Customer-Managed Keys for Foundry IQ (Azure AI Search) - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/azure/search/search-security-manage-encryption-keys
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: N-AS-04
+  title: Create a Private Endpoint for a Secure Connection - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/azure/search/service-create-private-endpoint
+  publisher: microsoft-learn
+  date: '2026-08-05'
+  date_kind: updated
+- id: N-IN-01
+  title: 'PostgreSQL: Documentation: 17: 11.2. Index Types'
+  url: https://www.postgresql.org/docs/17/indexes-types.html
+  publisher: upstream
+  date: '2026-12-18'
+  date_kind: accessed
+- id: N-IN-04
+  title: What Is Azure Database for PostgreSQL flexible server? - Azure Database for PostgreSQL | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/postgresql/overview
+  publisher: microsoft-learn
+  date: '2026-01-09'
+  date_kind: updated
+- id: N-IN-02
+  title: 'PostgreSQL: Documentation: 17: 3.4. Transactions'
+  url: https://www.postgresql.org/docs/17/tutorial-transactions.html
+  publisher: upstream
+  date: '2026-12-18'
+  date_kind: accessed
+- id: N-IN-03
+  title: Introduction to Foundry IQ (Azure AI Search) - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: N-IN-05
+  title: 'PostgreSQL: Documentation: 17: 1. What Is PostgreSQL?'
+  url: https://www.postgresql.org/docs/17/intro-whatis.html
+  publisher: upstream
+  date: '2026-12-18'
+  date_kind: accessed
+- id: N-IN-08
+  title: Transact-SQL Reference (Database Engine) - SQL Server | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/sql/t-sql/language-reference
+  publisher: microsoft-learn
+  date: '2026-01-26'
+  date_kind: updated
+- id: N-IN-06
+  title: Query Types - Foundry IQ (Azure AI Search) | Microsoft Learn
+  url: https://learn.microsoft.com/en-us/azure/search/search-query-overview
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: A-DIPRIV
+  title: Document Intelligence — Data, privacy, and security
+  url: https://learn.microsoft.com/azure/foundry/responsible-ai/document-intelligence/data-privacy-security
+  publisher: microsoft-learn
+  date: '2026-07-22'
+  date_kind: updated
+- id: A-ATTACH
+  title: Azure AI Search — Attach a Foundry resource to a skillset
+  url: https://learn.microsoft.com/azure/search/cognitive-search-attach-cognitive-services
+  publisher: microsoft-learn
+  date: '2026-11-18'
+  date_kind: updated
+- id: A-NSP
+  title: Azure AI Search — Network security perimeter
+  url: https://learn.microsoft.com/azure/search/search-security-network-security-perimeter
+  publisher: microsoft-learn
+  date: '2026-11-09'
+  date_kind: updated
+- id: PG-TOAST
+  title: PostgreSQL 17 — TOAST
+  url: https://www.postgresql.org/docs/17/storage-toast.html
+  publisher: upstream
+  date: '2026-12-20'
+  date_kind: accessed
+- id: P9-SQL
+  title: pgvector v0.8.7 source (sql/vector.sql)
+  url: https://github.com/pgvector/pgvector/blob/v0.8.7/sql/vector.sql
+  publisher: upstream
+  date: '2026-12-20'
+  date_kind: accessed
+  fetch_urls:
+  - https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/sql/vector.sql
+- id: PG-DICT
+  title: PostgreSQL 17 — Text search dictionaries
+  url: https://www.postgresql.org/docs/17/textsearch-dictionaries.html
+  publisher: upstream
+  date: '2026-12-20'
+  date_kind: accessed
+- id: P-SECAC
+  title: Azure Database for PostgreSQL — Security access control
+  url: https://learn.microsoft.com/azure/postgresql/security/security-access-control
+  publisher: microsoft-learn
+  date: '2026-07-14'
+  date_kind: updated
+- id: H-DATAPREP
+  title: Azure HorizonDB — Prepare data for AI apps
+  url: https://learn.microsoft.com/azure/horizondb/ai/ai-data-preparation
+  publisher: microsoft-learn
+  date: '2026-11-11'
+  date_kind: updated
+- id: H-WAF
+  title: Azure Well-Architected Framework — Azure HorizonDB service guide
+  url: https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-horizondb
+  publisher: microsoft-learn
+  date: '2026-11-17'
+  date_kind: updated
+- id: H-POOLSTOP
+  title: Azure HorizonDB REST API — Pools - Stop (2026-10-01-preview)
+  url: https://learn.microsoft.com/en-us/rest/api/horizondb/pools/stop?view=rest-horizondb-2026-10-01-preview
+  publisher: microsoft-learn
+  date: '2026-10-23'
+  date_kind: updated
+- id: H-POOLSTART
+  title: Azure HorizonDB REST API — Pools - Start (2026-10-01-preview)
+  url: https://learn.microsoft.com/en-us/rest/api/horizondb/pools/start?view=rest-horizondb-2026-10-01-preview
+  publisher: microsoft-learn
+  date: '2026-10-23'
+  date_kind: updated
+- id: F-HZ-COMPUTE
+  title: Microsoft Fabric HorizonDB (Preview) — Control compute usage
+  url: https://learn.microsoft.com/fabric/database/horizondb/control-compute-usage
+  publisher: microsoft-learn
+  date: '2026-11-06'
+  date_kind: updated
+- id: P-IGN26
+  title: 'More power, more resilience, better value: Azure Database for PostgreSQL at Ignite 2026'
+  url: https://techcommunity.microsoft.com/blog/adforpostgresql/more-power-more-resilience-better-value-azure-database-for-postgresql-at-ignite-/4573613
+  publisher: microsoft-techcommunity
+  date: '2026-11-17'
+  date_kind: published

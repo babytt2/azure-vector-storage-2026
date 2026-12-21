@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/service.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "short",
+    "vendor",
+    "role",
+    "order",
+    "kind",
+    "summary",
+    "facts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "short": {
+      "type": "string"
+    },
+    "vendor": {
+      "enum": [
+        "azure"
+      ]
+    },
+    "role": {
+      "enum": [
+        "core",
+        "existing-db-exception",
+        "separate-role"
+      ]
+    },
+    "order": {
+      "type": "integer"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "sources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "role_note": {
+      "type": "string"
+    },
+    "recent_ga": {
+      "type": "boolean",
+      "description": "GA 직후라 공식 문서 공백에 '추가 확인 필요(needs-confirmation)' 상태를 쓸 수 있는 서비스"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+name: validate-and-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 스키마·상호 참조·사전 정답 검산
+        run: python scripts/build.py validate
+      - name: 생성물 일치·내부 링크·공개본 금지어 확인
+        run: python scripts/build.py check
+      - name: 선택 규칙과 공개본 검사
+        run: python -m unittest discover -s tests

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/adoption-checks.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_team"
+  ],
+  "properties": {
+    "product_team": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "topic",
+          "why",
+          "ask",
+          "requirements"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PT-\\d+$"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "ask": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]+-\\d{2}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

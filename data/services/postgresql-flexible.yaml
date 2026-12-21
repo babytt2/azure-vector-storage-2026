@@ -1,0 +1,20 @@
+id: postgresql-flexible
+name: Azure Database for PostgreSQL Flexible Server
+short: PG Flexible
+vendor: azure
+role: core
+role_note: 신규 비정형 문서 RAG의 비교·결정 트리·PoC 대상입니다.
+order: 2
+kind: 관계형 DB(PostgreSQL)
+summary: pgvector(HNSW, IVFFlat)와 pg_diskann을 같은 DB의 트랜잭션, RLS와 함께 씁니다.
+facts:
+- text: PostgreSQL 17과 18 기준 공식 확장 목록의 버전은 vector 0.8.7, pg_diskann 0.6.6, azure_ai 2.5.6입니다.
+  sources:
+  - P1
+- text: pg_diskann은 2025-05-19에 GA로 발표됐습니다. PQ는 Preview입니다.
+  sources:
+  - P2
+  - P3
+- text: 주 서버에 직접 연결하는 읽기 복제본은 최대 5개입니다. PostgreSQL 14 이상에서는 계단식 복제로 총 30개까지 둘 수 있습니다.
+  sources:
+  - P11

@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/requirements.schema.json",
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "type",
+        "claim"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "official-doc",
+            "public-measurement",
+            "vendor-claim",
+            "poc-measured",
+            "project-calculation",
+            "design-interpretation",
+            "community-unofficial"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 8
+          },
+          "minItems": 1
+        },
+        "finding": {
+          "type": "string",
+          "pattern": "^OBS-[0-9]{2}$",
+          "description": "poc-measured 근거가 가리키는 Azure 실측 관측(data/azure-runs.yaml findings)"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "official-doc",
+                  "public-measurement",
+                  "vendor-claim",
+                  "community-unofficial"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source",
+              "quotes"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "poc-measured"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "finding"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "quotes"
+                  ]
+                },
+                {
+                  "required": [
+                    "source"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "design-interpretation",
+                  "project-calculation"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "quotes"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "type": "object",
+      "required": [
+        "status",
+        "how",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "supported",
+            "partial",
+            "workaround",
+            "not-supported",
+            "unverified",
+            "needs-confirmation",
+            "out-of-scope"
+          ]
+        },
+        "preview": {
+          "type": "boolean"
+        },
+        "how": {
+          "type": "string",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "supported",
+                  "partial",
+                  "workaround",
+                  "not-supported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "required": [
+    "category",
+    "requirements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "question",
+          "stage",
+          "tags",
+          "poc",
+          "services"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]{2}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "gate",
+              "sizing"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "poc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string"
+          },
+          "services": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/status"
+            },
+            "required": [
+              "ai-search",
+              "postgresql-flexible",
+              "horizondb"
+            ]
+          },
+          "note_evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/evidence"
+            },
+            "description": "note 문장의 근거(공식 문서 인용)"
+          }
+        }
+      }
+    }
+  }
+}

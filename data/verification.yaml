@@ -1,0 +1,372 @@
+cells:
+- requirement: KO-01
+  service: ai-search
+  findings:
+  - OBS-02
+  - OBS-03
+  - OBS-19
+  shows: 한국어 분석기 필드와 searchMode any에서 띄어쓰기·조사가 다른 질의의 정답 1위
+- requirement: KO-03
+  service: ai-search
+  findings:
+  - OBS-22
+  shows: 동의어 맵 연결 뒤 '국내여비'로 '출장비' 문서를 찾음. 인덱스 재생성 없이 연결
+- requirement: ID-01
+  service: ai-search
+  findings:
+  - OBS-06
+  shows: normalizer 필드의 eq 비교로 식별자 질의 5개 모두 정답
+- requirement: SEC-04
+  service: ai-search
+  findings:
+  - OBS-07
+  - OBS-20
+  - OBS-35
+  shows: 서버 측 권한 필터를 넣은 모든 검색에서 권한 밖 문서 0건
+- requirement: SYNC-01
+  service: ai-search
+  findings:
+  - OBS-30
+  shows: 푸시 응답 뒤 검색 반영까지 중앙값 0.85~0.87초로 원본 커밋과 동시에 반영되지 않음
+- requirement: SYNC-03
+  service: ai-search
+  findings:
+  - OBS-09
+  - OBS-29
+  shows: 앱의 버전 비교와 삭제 계산을 거친 동기화는 6단계 모두 정상. 서비스 자체는 버전을 비교하지 않음
+- requirement: SYNC-04
+  service: ai-search
+  findings:
+  - OBS-10
+  shows: stored:false 필드는 부분 갱신 뒤 벡터 검색에서 빠지고, stored:true 필드는 유지
+- requirement: HYB-01
+  service: ai-search
+  findings:
+  - OBS-19
+  shows: 같은 인덱스에서 키워드와 벡터 하이브리드 검색 실행
+- requirement: HYB-05
+  service: ai-search
+  findings:
+  - OBS-19
+  shows: 같은 인덱스에서 한국어 분석기 키워드와 벡터 하이브리드 검색 실행. 질의 6개 중 5개 정답 1위
+- requirement: HYB-05
+  service: postgresql-flexible
+  findings:
+  - OBS-19
+  shows: pg_trgm 글자 유사도와 벡터 순위를 SQL RRF로 결합. PG17과 PG18에서 질의 6개 모두 정답 1위
+- requirement: HYB-05
+  service: horizondb
+  findings:
+  - OBS-19
+  shows: BM25와 벡터, pg_trgm과 벡터 순위를 각각 SQL RRF로 결합. 각각 질의 6개 중 5개, 6개 모두 정답 1위
+- requirement: HYB-03
+  service: ai-search
+  findings:
+  - OBS-04
+  - OBS-05
+  - OBS-19
+  shows: semantic ranker 적용 뒤 질의 6개 모두 정답 1위
+- requirement: ALG-01
+  service: ai-search
+  findings:
+  - OBS-08
+  - OBS-35
+  shows: exhaustive와 preFilter 조합이 정확한 상위 10건과 같음
+- requirement: ALG-02
+  service: ai-search
+  findings:
+  - OBS-31
+  - OBS-35
+  shows: HNSW 인덱스를 정의해 검색, 결과가 정확 검색과 같음
+- requirement: ALG-05
+  service: ai-search
+  findings:
+  - OBS-35
+  shows: 조건에 맞는 문서 0.1%와 1%에서 preFilter가 7회 모두 10건 반환
+- requirement: DIM-01
+  service: ai-search
+  findings:
+  - OBS-31
+  shows: 3,072차원 float32 필드에 HNSW 인덱스 생성
+- requirement: DIM-02
+  service: ai-search
+  findings:
+  - OBS-31
+  shows: 3,072차원 float32 HNSW 결과가 정확 검색과 같음
+- requirement: CHK-04
+  service: ai-search
+  findings:
+  - OBS-32
+  - OBS-36
+  shows: Document Layout 스킬이 병합 머리글 보존. 구역 단위 청크에서만 머리글이 모든 행과 함께 남음
+- requirement: REG-04
+  service: ai-search
+  findings:
+  - OBS-36
+  shows: Korea Central에 검색 서비스를 만들어 인덱서와 스킬 실행
+- requirement: CAP-02
+  service: ai-search
+  findings:
+  - OBS-44
+  shows: Serverless 서비스에 작은 인덱스를 두고 유휴 뒤 질의 응답
+- requirement: CAP-03
+  service: ai-search
+  findings:
+  - OBS-11
+  - OBS-25
+  shows: int8과 이진 압축으로 벡터 인덱스가 24.8 MB에서 6.4 MB, 1.0 MB로 감소
+- requirement: KO-01
+  service: postgresql-flexible
+  findings:
+  - OBS-03
+  - OBS-19
+  - OBS-40
+  shows: 키워드 검색용 한국어 분석 설정은 없음. 미리 나눈 토큰은 공백과 문장부호로만 나누는 simple 구성에서 다시 나뉘지 않음. pg_trgm과 벡터 결합은 정답 1위
+- requirement: KO-02
+  service: postgresql-flexible
+  findings:
+  - OBS-40
+  shows: 외부에서 나눈 토큰열을 simple 구성으로 색인하자 ts_debug에서 다시 나뉘지 않음
+- requirement: ID-01
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  shows: 정규화 열의 '=' 비교로 식별자 질의 5개 모두 정답
+- requirement: SEC-03
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  - OBS-38
+  shows: 앱 계정에서 RLS 조건 5개 정답, 커밋과 롤백 결과 정상
+- requirement: SEC-04
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  - OBS-20
+  - OBS-38
+  shows: 권한 필터를 넣은 모든 검색에서 권한 밖 문서 0건
+- requirement: SYNC-01
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  - OBS-28
+  shows: 커밋한 변경이 같은 트랜잭션 경계로 보이고, 읽기 복제본도 30회 모두 바로 새 값
+- requirement: SYNC-02
+  service: postgresql-flexible
+  findings:
+  - OBS-28
+  shows: 권한 회수를 포함한 동기화 6단계가 커밋 직후 바로 반영
+- requirement: SYNC-03
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  shows: 트랜잭션으로 반영하는 동기화에서 구버전 청크 잔존 0건
+- requirement: HYB-04
+  service: postgresql-flexible
+  findings:
+  - OBS-41
+  shows: 구절 질의가 어순을 지켜 동작하고, 한 글자 오타는 pg_trgm으로 검색
+- requirement: ALG-01
+  service: postgresql-flexible
+  findings:
+  - OBS-19
+  shows: 정확 검색으로 질의 6개 정답 1위
+- requirement: ALG-02
+  service: postgresql-flexible
+  findings:
+  - OBS-19
+  - OBS-24
+  shows: HNSW 인덱스로 검색하고 반복 탐색 설정별 결과 확인
+- requirement: ALG-04
+  service: postgresql-flexible
+  findings:
+  - OBS-14
+  - OBS-25
+  - OBS-26
+  shows: pg_diskann DiskANN 인덱스를 만들어 권한 조건 5개 정답
+- requirement: ALG-05
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  - OBS-24
+  shows: 반복 탐색을 켜면 조건에 맞는 문서가 1%여도 10건을 채움
+- requirement: ALG-06
+  service: postgresql-flexible
+  findings:
+  - OBS-14
+  - OBS-24
+  shows: RLS 조건이 실행 계획에 Filter로만 표시되고, 조인 조건은 HNSW strict_order에서 같은 테이블 조건과 같은 결과
+- requirement: DIM-01
+  service: postgresql-flexible
+  findings:
+  - OBS-15
+  - OBS-25
+  shows: 3,072차원은 halfvec HNSW와 DiskANN PQ로만 인덱스 생성
+- requirement: DIM-02
+  service: postgresql-flexible
+  findings:
+  - OBS-15
+  shows: 3,072차원 vector 열의 HNSW와 압축 없는 DiskANN이 2,000차원 한도 오류
+- requirement: CAP-03
+  service: postgresql-flexible
+  findings:
+  - OBS-25
+  shows: halfvec HNSW 16.4 MB, DiskANN PQ 13.5 MB로 감소
+- requirement: REG-04
+  service: postgresql-flexible
+  findings:
+  - OBS-13
+  shows: Korea Central에 서버를 만들어 확장과 설정 확인
+- requirement: OPS-04
+  service: postgresql-flexible
+  findings:
+  - OBS-28
+  shows: 읽기 복제본을 추가해 조회
+- requirement: DB-04
+  service: postgresql-flexible
+  findings:
+  - OBS-12
+  shows: 업스트림 PostgreSQL과 pgvector의 같은 SQL 검사가 같은 결과
+- requirement: ID-01
+  service: horizondb
+  findings:
+  - OBS-12
+  shows: 정규화 열의 '=' 비교로 식별자 질의 5개 모두 정답
+- requirement: SEC-03
+  service: horizondb
+  findings:
+  - OBS-12
+  - OBS-14
+  - OBS-38
+  shows: 앱 계정에서 RLS 조건 5개 정답, RLS와 DiskANN을 함께 써도 정답. 규모 있는 데이터는 미측정
+- requirement: SEC-04
+  service: horizondb
+  findings:
+  - OBS-12
+  - OBS-20
+  - OBS-38
+  shows: 권한 필터를 넣은 모든 검색에서 권한 밖 문서 0건
+- requirement: SYNC-01
+  service: horizondb
+  findings:
+  - OBS-12
+  - OBS-28
+  shows: 쓰기 노드에서는 커밋 즉시 반영, 읽기 노드는 중앙값 0.14초 뒤 반영
+- requirement: SYNC-02
+  service: horizondb
+  findings:
+  - OBS-28
+  shows: 쓰기 엔드포인트 조회는 즉시 반영, 읽기 노드는 커밋 직후 이전 값
+- requirement: SYNC-03
+  service: horizondb
+  findings:
+  - OBS-12
+  shows: 트랜잭션으로 반영하는 동기화에서 구버전 청크 잔존 0건
+- requirement: HYB-01
+  service: horizondb
+  findings:
+  - OBS-16
+  - OBS-19
+  shows: pg_textsearch BM25와 벡터 순위를 SQL RRF로 결합
+- requirement: ALG-01
+  service: horizondb
+  findings:
+  - OBS-19
+  shows: 정확 검색으로 질의 6개 정답 1위
+- requirement: ALG-02
+  service: horizondb
+  findings:
+  - OBS-19
+  - OBS-24
+  shows: HNSW 인덱스로 검색하고 반복 탐색 설정별 결과 확인
+- requirement: ALG-04
+  service: horizondb
+  findings:
+  - OBS-14
+  - OBS-25
+  - OBS-26
+  shows: pg_diskann DiskANN 인덱스를 만들어 권한 조건 5개 정답
+- requirement: ALG-05
+  service: horizondb
+  findings:
+  - OBS-24
+  shows: DiskANN filter hook 기본값에서 1% 조건의 정확 검색과 겹친 비율 0.72
+- requirement: ALG-06
+  service: horizondb
+  findings:
+  - OBS-14
+  - OBS-24
+  shows: RLS 조건은 실행 계획에 Filter로만 표시, 조인 조건은 탐색 뒤 평가
+- requirement: DIM-01
+  service: horizondb
+  findings:
+  - OBS-15
+  - OBS-25
+  shows: 3,072차원을 DiskANN SQ와 halfvec HNSW로 인덱싱
+- requirement: DIM-02
+  service: horizondb
+  findings:
+  - OBS-15
+  shows: 3,072차원 vector 열의 HNSW와 압축 없는 DiskANN이 2,000차원 한도 오류
+- requirement: CAP-03
+  service: horizondb
+  findings:
+  - OBS-25
+  shows: DiskANN SQ 4비트 16.1 MB, 정확 검색과 겹친 비율 1.0
+- requirement: REG-04
+  service: horizondb
+  findings:
+  - OBS-13
+  shows: Korea Central에 클러스터를 만들어 확장과 설정 확인
+- requirement: OPS-04
+  service: horizondb
+  findings:
+  - OBS-28
+  shows: 읽기 노드를 추가해 조회
+- requirement: OPS-06
+  service: horizondb
+  findings:
+  - OBS-43
+  shows: ARM의 풀 정지와 시작 작업으로 약 3분 40초 뒤 정지, 약 4분 20초 뒤 준비 상태
+- requirement: DB-04
+  service: horizondb
+  findings:
+  - OBS-12
+  shows: 업스트림 PostgreSQL과 pgvector의 같은 SQL 검사가 같은 결과
+doc_notes:
+- requirement: HYB-03
+  service: postgresql-flexible
+  note: 관련 실측은 있으나 재정렬은 시험하지 않음
+- requirement: HYB-03
+  service: horizondb
+  note: 관련 실측은 있으나 재정렬은 시험하지 않음
+- requirement: REG-01
+  service: ai-search
+  note: Korea Central 임베딩 배포를 호출했지만 처리 위치는 측정으로 보일 수 없음
+- requirement: REG-02
+  service: ai-search
+  note: semantic ranker를 호출했지만 처리 위치는 측정으로 보일 수 없음
+- requirement: REG-03
+  service: ai-search
+  note: 레이아웃 추출을 호출했지만 처리 위치는 측정으로 보일 수 없음
+- requirement: CHK-01
+  service: ai-search
+  note: Text Split은 400자 분할만 실행했고 토큰 기준과 overlap은 시험하지 않음
+- requirement: CHK-01
+  service: horizondb
+  note: ai.chunk_step은 단계 정의만 반환했고 파이프라인은 실행하지 않음
+- requirement: CHK-03
+  service: ai-search
+  note: 장문 문서의 추출 상한은 시험하지 않음
+- requirement: SEC-02
+  service: postgresql-flexible
+  note: RLS는 시험했지만 제외 규칙은 시험하지 않음
+- requirement: SEC-02
+  service: horizondb
+  note: RLS는 시험했지만 제외 규칙은 시험하지 않음
+- requirement: SYNC-02
+  service: ai-search
+  note: 권한 회수 반영 지연은 쟀지만 원장 재인가 구성은 시험하지 않음
+- requirement: OPS-06
+  service: ai-search
+  note: 유휴 뒤 첫 질의는 쟀지만 비용은 측정으로 보일 수 없음

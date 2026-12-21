@@ -1,0 +1,1055 @@
+{
+ "comparison": {
+  "table-merged.pdf": {
+   "rest": {
+    "rows": 5,
+    "columns": 5,
+    "header_cells": 7,
+    "merged_cells": [
+     {
+      "text": "구분",
+      "rowSpan": 2,
+      "colSpan": 1
+     },
+     {
+      "text": "국내 출장",
+      "rowSpan": 1,
+      "colSpan": 2
+     },
+     {
+      "text": "해외 출장",
+      "rowSpan": 1,
+      "colSpan": 2
+     },
+     {
+      "text": "일반 직원",
+      "rowSpan": 2,
+      "colSpan": 1
+     },
+     {
+      "text": "복귀 후 7일",
+      "rowSpan": 2,
+      "colSpan": 1
+     },
+     {
+      "text": "영수증",
+      "rowSpan": 2,
+      "colSpan": 1
+     },
+     {
+      "text": "복귀 후 14일",
+      "rowSpan": 2,
+      "colSpan": 1
+     }
+    ],
+    "body_row_labels": 2
+   },
+   "sec": {
+    "chunks": 1,
+    "boundaries": 0,
+    "boundaries_inside_a_row": 0,
+    "same_table_html_as_rest": true,
+    "rest_table_html_contained_in_concatenation": true,
+    "tr_total": 5,
+    "body_rows_found": 2,
+    "chunks_with_body_rows": 1,
+    "chunks_with_body_rows_and_header_rows": 1,
+    "per_chunk": [
+     {
+      "chars": 470,
+      "tr": 5,
+      "tr_close": 5,
+      "th": 7,
+      "td_rowspan": 4,
+      "table_start": true,
+      "table_end": true,
+      "body_rows": 2,
+      "body_row_range": [
+       "일반 직원",
+       "임원"
+      ],
+      "headers_in_chunk": true,
+      "header_1": "가상 출장비 정산 기준표(합성 문서)"
+     }
+    ]
+   },
+   "split": {
+    "chunks": 2,
+    "boundaries": 1,
+    "boundaries_inside_a_row": 1,
+    "same_table_html_as_rest": null,
+    "rest_table_html_contained_in_concatenation": true,
+    "tr_total": 5,
+    "body_rows_found": 2,
+    "chunks_with_body_rows": 1,
+    "chunks_with_body_rows_and_header_rows": 1,
+    "per_chunk": [
+     {
+      "chars": 363,
+      "tr": 5,
+      "tr_close": 4,
+      "th": 7,
+      "td_rowspan": 4,
+      "table_start": true,
+      "table_end": false,
+      "body_rows": 2,
+      "body_row_range": [
+       "일반 직원",
+       "임원"
+      ],
+      "headers_in_chunk": true,
+      "header_1": "가상 출장비 정산 기준표(합성 문서)"
+     },
+     {
+      "chars": 107,
+      "tr": 0,
+      "tr_close": 1,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": true,
+      "body_rows": 0,
+      "body_row_range": null,
+      "headers_in_chunk": false,
+      "header_1": "가상 출장비 정산 기준표(합성 문서)"
+     }
+    ]
+   }
+  },
+  "table-long.pdf": {
+   "rest": {
+    "rows": 32,
+    "columns": 5,
+    "header_cells": 7,
+    "merged_cells": [
+     {
+      "text": "구분",
+      "rowSpan": 2,
+      "colSpan": 1
+     },
+     {
+      "text": "국내 출장",
+      "rowSpan": 1,
+      "colSpan": 2
+     },
+     {
+      "text": "해외 출장",
+      "rowSpan": 1,
+      "colSpan": 2
+     },
+     {
+      "text": "직군 10·11",
+      "rowSpan": 2,
+      "colSpan": 1
+     }
+    ],
+    "body_row_labels": 29
+   },
+   "sec": {
+    "chunks": 1,
+    "boundaries": 0,
+    "boundaries_inside_a_row": 0,
+    "same_table_html_as_rest": true,
+    "rest_table_html_contained_in_concatenation": true,
+    "tr_total": 32,
+    "body_rows_found": 29,
+    "chunks_with_body_rows": 1,
+    "chunks_with_body_rows_and_header_rows": 1,
+    "per_chunk": [
+     {
+      "chars": 3147,
+      "tr": 32,
+      "tr_close": 32,
+      "th": 7,
+      "td_rowspan": 1,
+      "table_start": true,
+      "table_end": true,
+      "body_rows": 29,
+      "body_row_range": [
+       "직군 01",
+       "직군 30"
+      ],
+      "headers_in_chunk": true,
+      "header_1": null
+     }
+    ]
+   },
+   "split": {
+    "chunks": 9,
+    "boundaries": 8,
+    "boundaries_inside_a_row": 8,
+    "same_table_html_as_rest": null,
+    "rest_table_html_contained_in_concatenation": true,
+    "tr_total": 32,
+    "body_rows_found": 29,
+    "chunks_with_body_rows": 9,
+    "chunks_with_body_rows_and_header_rows": 1,
+    "per_chunk": [
+     {
+      "chars": 360,
+      "tr": 4,
+      "tr_close": 3,
+      "th": 7,
+      "td_rowspan": 0,
+      "table_start": true,
+      "table_end": false,
+      "body_rows": 2,
+      "body_row_range": [
+       "직군 01",
+       "직군 02"
+      ],
+      "headers_in_chunk": true,
+      "header_1": null
+     },
+     {
+      "chars": 363,
+      "tr": 4,
+      "tr_close": 4,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 4,
+      "body_row_range": [
+       "직군 03",
+       "직군 06"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 351,
+      "tr": 4,
+      "tr_close": 4,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 3,
+      "body_row_range": [
+       "직군 07",
+       "직군 09"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 373,
+      "tr": 3,
+      "tr_close": 3,
+      "th": 0,
+      "td_rowspan": 1,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 3,
+      "body_row_range": [
+       "직군 10·11",
+       "직군 13"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 367,
+      "tr": 4,
+      "tr_close": 4,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 4,
+      "body_row_range": [
+       "직군 14",
+       "직군 17"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 366,
+      "tr": 4,
+      "tr_close": 4,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 4,
+      "body_row_range": [
+       "직군 18",
+       "직군 21"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 367,
+      "tr": 4,
+      "tr_close": 4,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 4,
+      "body_row_range": [
+       "직군 22",
+       "직군 25"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 366,
+      "tr": 4,
+      "tr_close": 4,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": false,
+      "body_rows": 4,
+      "body_row_range": [
+       "직군 26",
+       "직군 29"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     },
+     {
+      "chars": 234,
+      "tr": 1,
+      "tr_close": 2,
+      "th": 0,
+      "td_rowspan": 0,
+      "table_start": false,
+      "table_end": true,
+      "body_rows": 1,
+      "body_row_range": [
+       "직군 30",
+       "직군 30"
+      ],
+      "headers_in_chunk": false,
+      "header_1": null
+     }
+    ]
+   }
+  }
+ },
+ "split": {
+  "split": {
+   "maximumPageLength": 400
+  }
+ },
+ "rest": {
+  "table-merged.pdf": {
+   "tables": [
+    {
+     "cells": [
+      {
+       "kind": "columnHeader",
+       "r": 0
+      },
+      {
+       "kind": "columnHeader",
+       "r": 0
+      },
+      {
+       "kind": "columnHeader",
+       "r": 0
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 3
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      }
+     ]
+    }
+   ]
+  },
+  "table-long.pdf": {
+   "tables": [
+    {
+     "cells": [
+      {
+       "kind": "columnHeader",
+       "r": 0
+      },
+      {
+       "kind": "columnHeader",
+       "r": 0
+      },
+      {
+       "kind": "columnHeader",
+       "r": 0
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "columnHeader",
+       "r": 1
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 2
+      },
+      {
+       "kind": "content",
+       "r": 3
+      },
+      {
+       "kind": "content",
+       "r": 3
+      },
+      {
+       "kind": "content",
+       "r": 3
+      },
+      {
+       "kind": "content",
+       "r": 3
+      },
+      {
+       "kind": "content",
+       "r": 3
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 4
+      },
+      {
+       "kind": "content",
+       "r": 5
+      },
+      {
+       "kind": "content",
+       "r": 5
+      },
+      {
+       "kind": "content",
+       "r": 5
+      },
+      {
+       "kind": "content",
+       "r": 5
+      },
+      {
+       "kind": "content",
+       "r": 5
+      },
+      {
+       "kind": "content",
+       "r": 6
+      },
+      {
+       "kind": "content",
+       "r": 6
+      },
+      {
+       "kind": "content",
+       "r": 6
+      },
+      {
+       "kind": "content",
+       "r": 6
+      },
+      {
+       "kind": "content",
+       "r": 6
+      },
+      {
+       "kind": "content",
+       "r": 7
+      },
+      {
+       "kind": "content",
+       "r": 7
+      },
+      {
+       "kind": "content",
+       "r": 7
+      },
+      {
+       "kind": "content",
+       "r": 7
+      },
+      {
+       "kind": "content",
+       "r": 7
+      },
+      {
+       "kind": "content",
+       "r": 8
+      },
+      {
+       "kind": "content",
+       "r": 8
+      },
+      {
+       "kind": "content",
+       "r": 8
+      },
+      {
+       "kind": "content",
+       "r": 8
+      },
+      {
+       "kind": "content",
+       "r": 8
+      },
+      {
+       "kind": "content",
+       "r": 9
+      },
+      {
+       "kind": "content",
+       "r": 9
+      },
+      {
+       "kind": "content",
+       "r": 9
+      },
+      {
+       "kind": "content",
+       "r": 9
+      },
+      {
+       "kind": "content",
+       "r": 9
+      },
+      {
+       "kind": "content",
+       "r": 10
+      },
+      {
+       "kind": "content",
+       "r": 10
+      },
+      {
+       "kind": "content",
+       "r": 10
+      },
+      {
+       "kind": "content",
+       "r": 10
+      },
+      {
+       "kind": "content",
+       "r": 10
+      },
+      {
+       "kind": "content",
+       "r": 11
+      },
+      {
+       "kind": "content",
+       "r": 11
+      },
+      {
+       "kind": "content",
+       "r": 11
+      },
+      {
+       "kind": "content",
+       "r": 11
+      },
+      {
+       "kind": "content",
+       "r": 11
+      },
+      {
+       "kind": "content",
+       "r": 12
+      },
+      {
+       "kind": "content",
+       "r": 12
+      },
+      {
+       "kind": "content",
+       "r": 12
+      },
+      {
+       "kind": "content",
+       "r": 12
+      },
+      {
+       "kind": "content",
+       "r": 13
+      },
+      {
+       "kind": "content",
+       "r": 13
+      },
+      {
+       "kind": "content",
+       "r": 13
+      },
+      {
+       "kind": "content",
+       "r": 13
+      },
+      {
+       "kind": "content",
+       "r": 13
+      },
+      {
+       "kind": "content",
+       "r": 14
+      },
+      {
+       "kind": "content",
+       "r": 14
+      },
+      {
+       "kind": "content",
+       "r": 14
+      },
+      {
+       "kind": "content",
+       "r": 14
+      },
+      {
+       "kind": "content",
+       "r": 14
+      },
+      {
+       "kind": "content",
+       "r": 15
+      },
+      {
+       "kind": "content",
+       "r": 15
+      },
+      {
+       "kind": "content",
+       "r": 15
+      },
+      {
+       "kind": "content",
+       "r": 15
+      },
+      {
+       "kind": "content",
+       "r": 15
+      },
+      {
+       "kind": "content",
+       "r": 16
+      },
+      {
+       "kind": "content",
+       "r": 16
+      },
+      {
+       "kind": "content",
+       "r": 16
+      },
+      {
+       "kind": "content",
+       "r": 16
+      },
+      {
+       "kind": "content",
+       "r": 16
+      },
+      {
+       "kind": "content",
+       "r": 17
+      },
+      {
+       "kind": "content",
+       "r": 17
+      },
+      {
+       "kind": "content",
+       "r": 17
+      },
+      {
+       "kind": "content",
+       "r": 17
+      },
+      {
+       "kind": "content",
+       "r": 17
+      },
+      {
+       "kind": "content",
+       "r": 18
+      },
+      {
+       "kind": "content",
+       "r": 18
+      },
+      {
+       "kind": "content",
+       "r": 18
+      },
+      {
+       "kind": "content",
+       "r": 18
+      },
+      {
+       "kind": "content",
+       "r": 18
+      },
+      {
+       "kind": "content",
+       "r": 19
+      },
+      {
+       "kind": "content",
+       "r": 19
+      },
+      {
+       "kind": "content",
+       "r": 19
+      },
+      {
+       "kind": "content",
+       "r": 19
+      },
+      {
+       "kind": "content",
+       "r": 19
+      },
+      {
+       "kind": "content",
+       "r": 20
+      },
+      {
+       "kind": "content",
+       "r": 20
+      },
+      {
+       "kind": "content",
+       "r": 20
+      },
+      {
+       "kind": "content",
+       "r": 20
+      },
+      {
+       "kind": "content",
+       "r": 20
+      },
+      {
+       "kind": "content",
+       "r": 21
+      },
+      {
+       "kind": "content",
+       "r": 21
+      },
+      {
+       "kind": "content",
+       "r": 21
+      },
+      {
+       "kind": "content",
+       "r": 21
+      },
+      {
+       "kind": "content",
+       "r": 21
+      },
+      {
+       "kind": "content",
+       "r": 22
+      },
+      {
+       "kind": "content",
+       "r": 22
+      },
+      {
+       "kind": "content",
+       "r": 22
+      },
+      {
+       "kind": "content",
+       "r": 22
+      },
+      {
+       "kind": "content",
+       "r": 22
+      },
+      {
+       "kind": "content",
+       "r": 23
+      },
+      {
+       "kind": "content",
+       "r": 23
+      },
+      {
+       "kind": "content",
+       "r": 23
+      },
+      {
+       "kind": "content",
+       "r": 23
+      },
+      {
+       "kind": "content",
+       "r": 23
+      },
+      {
+       "kind": "content",
+       "r": 24
+      },
+      {
+       "kind": "content",
+       "r": 24
+      },
+      {
+       "kind": "content",
+       "r": 24
+      },
+      {
+       "kind": "content",
+       "r": 24
+      },
+      {
+       "kind": "content",
+       "r": 24
+      },
+      {
+       "kind": "content",
+       "r": 25
+      },
+      {
+       "kind": "content",
+       "r": 25
+      },
+      {
+       "kind": "content",
+       "r": 25
+      },
+      {
+       "kind": "content",
+       "r": 25
+      },
+      {
+       "kind": "content",
+       "r": 25
+      },
+      {
+       "kind": "content",
+       "r": 26
+      },
+      {
+       "kind": "content",
+       "r": 26
+      },
+      {
+       "kind": "content",
+       "r": 26
+      },
+      {
+       "kind": "content",
+       "r": 26
+      },
+      {
+       "kind": "content",
+       "r": 26
+      },
+      {
+       "kind": "content",
+       "r": 27
+      },
+      {
+       "kind": "content",
+       "r": 27
+      },
+      {
+       "kind": "content",
+       "r": 27
+      },
+      {
+       "kind": "content",
+       "r": 27
+      },
+      {
+       "kind": "content",
+       "r": 27
+      },
+      {
+       "kind": "content",
+       "r": 28
+      },
+      {
+       "kind": "content",
+       "r": 28
+      },
+      {
+       "kind": "content",
+       "r": 28
+      },
+      {
+       "kind": "content",
+       "r": 28
+      },
+      {
+       "kind": "content",
+       "r": 28
+      },
+      {
+       "kind": "content",
+       "r": 29
+      },
+      {
+       "kind": "content",
+       "r": 29
+      },
+      {
+       "kind": "content",
+       "r": 29
+      },
+      {
+       "kind": "content",
+       "r": 29
+      },
+      {
+       "kind": "content",
+       "r": 29
+      },
+      {
+       "kind": "content",
+       "r": 30
+      },
+      {
+       "kind": "content",
+       "r": 30
+      },
+      {
+       "kind": "content",
+       "r": 30
+      },
+      {
+       "kind": "content",
+       "r": 30
+      },
+      {
+       "kind": "content",
+       "r": 30
+      },
+      {
+       "kind": "content",
+       "r": 31
+      },
+      {
+       "kind": "content",
+       "r": 31
+      },
+      {
+       "kind": "content",
+       "r": 31
+      },
+      {
+       "kind": "content",
+       "r": 31
+      },
+      {
+       "kind": "content",
+       "r": 31
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,386 @@
+category: data-residency-region
+requirements:
+- id: REG-01
+  title: 임베딩 생성을 Korea Central 리전 배포로 제한
+  question: 문서 임베딩을 한국 리전 배포에서만 처리해야 합니다. 어떤 모델과 배포 구성이 가능한가요?
+  stage: gate
+  tags:
+  - Korea-Central
+  - Standard
+  - DataZoneStandard
+  - GlobalStandard
+  - text-embedding-3-large
+  - 데이터상주
+  poc:
+  - KC-1
+  note: 계약상 요건이 리전 단위인지 geography 단위인지 먼저 확인합니다. Standard 배포라도 Korea Central 안에서만 처리된다고 단정하지 않습니다. 다른 리전 배포나 글로벌 배포로 자동 전환하지 않습니다.
+  services:
+    ai-search:
+      status: partial
+      how: 통합 벡터화에 Korea Central의 Standard(Regional) text-embedding-3-large 배포를 연결합니다.
+      constraints:
+      - Korea Central에서 Standard로 배포할 수 있는 OpenAI 임베딩 모델은 text-embedding-3-large뿐입니다. text-embedding-3-small과 ada-002는 DataZoneStandard와 GlobalStandard로만 제공됩니다.
+      - Standard 배포의 처리 위치는 문서마다 서술이 다릅니다. 리전 표는 배포 리전에서 처리한다고 쓰고, 배포 유형 문서는 같은 geography 안의 다른 리전에서도 처리될 수 있다고 씁니다.
+      - GlobalStandard는 모든 Azure 리전에서, DataZoneStandard는 APAC 데이터 존 안에서 처리될 수 있습니다. 저장 데이터는 지정한 geography에 남습니다.
+      - 시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다.
+      evidence:
+      - source: M1
+        type: official-doc
+        claim: Korea Central의 Standard 임베딩 배포는 text-embedding-3-large만 가능합니다.
+        quotes:
+        - For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment.
+        - Model | Version | australiaeast | japaneast | koreacentral | southeastasia | southindia
+        - text-embedding-3-large | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | text-embedding-3-small | 1 | ✅ | ✅ | - | - | - | text-embedding-ada-002 | 2 | ✅ | ✅ | - | - | ✅
+      - source: M2
+        type: official-doc
+        claim: Global, DataZone, Standard 배포 유형마다 처리 위치가 다릅니다.
+        quotes:
+        - 'Global types: May be processed in any Azure region'
+        - 'Data Zone types: The service processes data only within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC)).'
+        - 'Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography'
+    postgresql-flexible:
+      status: partial
+      how: azure_openai 확장으로 Korea Central의 Standard text-embedding-3-large 배포를 호출합니다.
+      constraints:
+      - 모델 배포 유형의 제약은 AI Search와 같습니다.
+      - 시험에서 Korea Central 배포를 만들어 호출에 성공했지만, 호출 성공으로 처리 위치를 알 수는 없습니다. 처리 위치는 배포 유형 문서의 설명에 따릅니다.
+      evidence:
+      - source: CH-6
+        type: official-doc
+        claim: azure_openai 확장은 지정한 Azure OpenAI 배포를 호출합니다.
+        quotes:
+        - text name of the deployment in Azure OpenAI studio that contains the model.
+        - Invokes the Azure OpenAI API to create embeddings using the provided deployment over the given input.
+      - source: M1
+        type: official-doc
+        claim: Korea Central의 Standard 임베딩 배포는 text-embedding-3-large만 가능합니다.
+        quotes:
+        - For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment.
+        - Model | Version | australiaeast | japaneast | koreacentral | southeastasia | southindia
+        - text-embedding-3-large | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | text-embedding-3-small | 1 | ✅ | ✅ | - | - | - | text-embedding-ada-002 | 2 | ✅ | ✅ | - | - | ✅
+    horizondb:
+      status: workaround
+      how: 기본 임베딩 모델인 text-embedding-3-small을 BYOM 등으로 text-embedding-3-large Standard 배포로 바꿉니다.
+      constraints:
+      - text-embedding-3-small은 Korea Central에서 Standard 배포를 제공하지 않습니다.
+      - 모델 배포 유형 문서는 Standard와 Regional Provisioned를 지정한 geography 안에서 처리하며 같은 geography의 리전 사이에서 처리될 수 있다고 쓰고, 모델 리전 표 문서는 배포 리전에서 처리한다고 씁니다. 두 문서의 표현이 다르므로 한 리전 처리가 계약 조건이면 제품팀에 확인합니다.
+      evidence:
+      - source: H6
+        type: official-doc
+        claim: AI Model Management의 기본 임베딩 모델은 text-embedding-3-small이며, BYOM으로 다른 모델을 등록할 수 있습니다.
+        quotes:
+        - 'AI Model Management provisions three default AI models, one for each core AI task:'
+        - default-embedding | text-embedding-3-small | Embedding
+        - In addition to Managed Models, you can register your own Microsoft Foundry models.
+      - source: M1
+        type: official-doc
+        claim: text-embedding-3-small은 DataZoneStandard와 GlobalStandard로만 제공됩니다.
+        quotes:
+        - Data Zone Standard
+        - text-embedding-3-small | 1 | ✅ | ✅ | ✅ | ✅ | ✅
+        - text-embedding-3-small | 1 | ✅ | ✅ | - | - | -
+- id: REG-02
+  title: 재정렬(reranker)을 Korea Central에서 처리
+  question: 재정렬 모델 호출도 한국 리전에서만 처리되도록 제한해야 합니다.
+  stage: gate
+  tags:
+  - 재정렬
+  - Cohere
+  - GlobalStandard
+  - semantic-ranker
+  - Korea-Central
+  poc:
+  - KC-1
+  services:
+    ai-search:
+      status: partial
+      how: 리전 지원 문서에 따르면 Korea Central에서 semantic ranker(의미 기반 재정렬)를 쓸 수 있습니다. 데이터 상주 문서에 따라 질의와 결과는 서비스를 만든 geography 안에서 처리되고, semantic ranking 요청은 서비스 내부 트래픽으로 분류됩니다. 처리 범위 요건이 국내라면 충족합니다. Korea Central 한 리전 안에서 처리해야 한다면 이를 적은 문서가 없어 제품팀 확인이 필요합니다.
+      constraints:
+      - Confidential Compute를 켜면 semantic ranker를 사용할 수 없습니다.
+      - 재정렬 모델이 호스팅되는 리전을 적은 문서는 없고, 데이터는 같은 geography의 다른 리전으로 복제될 수 있습니다.
+      evidence:
+      - source: A10
+        type: official-doc
+        claim: Korea Central에서 semantic ranker를 제공하며, Confidential Compute를 켜면 제한됩니다.
+        quotes:
+        - Region | AI enrichment | Agentic retrieval | Microsoft Retriever 1 | Auto initial pass | Semantic ranker | Serverless | Availability zones | Query rewrite
+        - Korea Central | ✅ | ✅ | | ✅ | ✅ | ✅ | ✅ | ✅
+        - Confidential computing disables or restricts certain features, including agentic retrieval, semantic ranker, query rewrite, and skillset execution.
+      - source: A-SECBUILTIN
+        type: official-doc
+        claim: 데이터는 선택한 지역이 속한 geography 안에서 저장하고 처리하며, semantic ranking 요청은 서비스 내부 트래픽 목록에 있습니다.
+        quotes:
+        - Foundry IQ stores and processes your data within that geography, but Microsoft might replicate data to other regions within the same geography for high availability.
+        - 'Semantic ranking: Requests made to the models that support semantic ranking.'
+      - source: A4
+        type: official-doc
+        claim: semantic ranker는 질의와 결과를 Microsoft가 호스팅하는 언어 이해 모델에 보냅니다. 모델의 호스팅 리전은 적혀 있지 않습니다.
+        quotes:
+        - Semantic ranker takes a query and results, then sends them to language understanding models hosted by Microsoft.
+      - type: design-interpretation
+        claim: semantic ranking은 내부 트래픽이고 데이터 상주 문서의 예외(다른 리전의 스토리지 기능, 개체 이름)에 들지 않으므로, 같은 geography 안에서 처리된다고 해석합니다. Korea Central 한 리전으로 한정하는 문장은 없습니다.
+    postgresql-flexible:
+      status: workaround
+      preview: true
+      how: '`azure_ai.rank`는 기본 cross-encoder 외에 GPT 같은 채팅 모델로도 재정렬할 수 있습니다. Korea Central에 Regional Provisioned 방식으로 배포한 채팅 모델을 연결하면 배포 유형 문서에 따라 국내 geography 안에서 처리됩니다.'
+      constraints:
+      - '`azure_ai`의 AI 함수는 Preview 기능이므로 GA 후 재확인합니다.'
+      - 기본 모델 Cohere-rerank-v3.5의 Korea Central 가용성은 문서에 없고, Cohere-rerank-v4.0은 Korea Central에서 Global Standard로만 제공됩니다.
+      - 모델 리전 표에서 Korea Central의 Regional Provisioned 제공 모델을 배포 전에 확인합니다. Provisioned 배포는 예약 용량 비용이 듭니다.
+      - 모델 배포 유형 문서는 Standard와 Regional Provisioned를 지정한 geography 안에서 처리하며 같은 geography의 리전 사이에서 처리될 수 있다고 쓰고, 모델 리전 표 문서는 배포 리전에서 처리한다고 씁니다. 두 문서의 표현이 다르므로 한 리전 처리가 계약 조건이면 제품팀에 확인합니다.
+      - 채팅 모델 재정렬의 품질은 측정하지 않았습니다.
+      evidence:
+      - source: P7
+        type: official-doc
+        claim: azure_ai.rank는 cross-encoder와 GPT 모델을 지원하고 기본값은 Cohere-rerank-v3.5입니다. 채팅 모델을 쓰려면 Azure OpenAI에 배포한 모델의 엔드포인트를 설정하고 모델 이름을 지정합니다.
+        quotes:
+        - It supports cross-encoder and GPT models.
+        - It defaults to the cross encoder Cohere-rerank-v3.5.
+        - To use the .rank() function with chat completion models like gpt-4.1, deploy the desired model on Azure OpenAI, configure the azure_ai extension with the model's endpoint details, and specify the model name when invoking the function.
+      - source: M2
+        type: official-doc
+        claim: 배포 유형 문서는 Standard와 Regional Provisioned를 지정한 geography 안에서 처리하고, Global 유형은 어느 리전에서든 처리될 수 있다고 설명합니다.
+        quotes:
+        - 'Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography and might be processed between regions within that geography for operational purposes.'
+        - 'Global types: May be processed in any Azure region'
+      - source: M1
+        type: official-doc
+        claim: 모델 리전 표 문서는 Standard와 Regional 배포의 프롬프트와 응답을 배포 리전에서 처리한다고 설명합니다.
+        quotes:
+        - For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment.
+      - source: M1
+        type: official-doc
+        claim: 리전 표의 Global Standard 항목 중 Asia Pacific 표에는 Cohere-rerank-v4.0 fast와 pro가 koreacentral 열에 표시됩니다. 그러나 Global 유형은 어느 리전에서든 처리될 수 있다고 명시되어 있어 Korea Central 처리를 보장하지 않습니다. cohere-rerank-v3.5는 이 표에 없습니다.
+        quotes:
+        - 'Global types: Might be processed in any Azure region where the model is deployed'
+        - 'Standard/Regional types: Processed in the region associated with your deployment (not available for batch deployments)'
+        - Model Version australiaeast japaneast japanwest koreacentral southeastasia southindia
+    horizondb:
+      status: workaround
+      preview: true
+      how: '`ai.rank`는 채팅 모델로도 재정렬할 수 있습니다. 관리형 기본 모델 대신 Korea Central에 Regional Provisioned로 배포한 채팅 모델을 직접 등록해 쓰면, 배포 유형 문서에 따라 국내 geography 안에서 처리됩니다.'
+      constraints:
+      - Cohere-rerank-v4.0-fast와 pro는 APAC에 Standard와 DataZoneStandard 배포가 없고, Korea Central에서는 GlobalStandard로만 제공됩니다.
+      - Cohere 모델을 Azure가 직접 판매하는지(direct from Azure) Marketplace로 판매하는지는 문서마다 서술이 다릅니다.
+      - AI Model Management와 AI 함수는 Preview 기능이므로 GA 후 재확인합니다.
+      - 관리형 기본 재정렬 모델의 배포 유형과 처리 리전은 문서에 없습니다.
+      - 모델 리전 표에서 Korea Central의 Regional Provisioned 제공 모델을 배포 전에 확인합니다. Provisioned 배포는 예약 용량 비용이 듭니다.
+      - 모델 배포 유형 문서는 Standard와 Regional Provisioned를 지정한 geography 안에서 처리하며 같은 geography의 리전 사이에서 처리될 수 있다고 쓰고, 모델 리전 표 문서는 배포 리전에서 처리한다고 씁니다. 두 문서의 표현이 다르므로 한 리전 처리가 계약 조건이면 제품팀에 확인합니다.
+      - 채팅 모델 재정렬의 품질은 측정하지 않았습니다.
+      evidence:
+      - source: H6
+        type: official-doc
+        claim: 기본 재정렬 모델은 Cohere-rerank-v4.0-fast입니다.
+        quotes:
+        - 'AI Model Management provisions three default AI models, one for each core AI task:'
+        - default-reranker | Cohere-rerank-v4.0-fast | Reranking
+      - source: M1
+        type: official-doc
+        claim: Korea Central에서는 GlobalStandard로만 제공됩니다.
+        quotes:
+        - Model | Version | australiaeast | japaneast | japanwest | koreacentral | southeastasia | southindia
+        - Cohere-rerank-v4.0-fast | 1 | ✅ | ✅ | ✅ | ✅ | | ✅
+        - Availability for other Foundry Models sold by Azure
+      - source: H6
+        type: official-doc
+        claim: AI Model Management는 Public Preview이며, 관리형 모델 외에 직접 배포한 Foundry 모델을 등록해 쓸 수 있습니다.
+        quotes:
+        - AI Model Management is currently in public preview.
+        - In addition to Managed Models, you can register your own Microsoft Foundry models.
+      - source: N-HZ-01
+        type: official-doc
+        claim: ai.rank는 LLM 기반 재정렬을 위한 채팅 모델과 전용 재정렬 모델을 받으며, 이름에 cohere가 들어간 모델은 Cohere 서버리스 재정렬 API를 씁니다.
+        quotes:
+        - Ranking accepts chat models for LLM-based ranking as well as supported dedicated rerankers.
+        - Model names containing cohere use the Cohere serverless rerank API.
+      - source: M2
+        type: official-doc
+        claim: 배포 유형 문서는 Standard와 Regional Provisioned를 지정한 geography 안에서 처리하고, Global 유형은 어느 리전에서든 처리될 수 있다고 설명합니다.
+        quotes:
+        - 'Standard and Regional Provisioned types: Prompts and responses are processed within the customer-specified Azure geography and might be processed between regions within that geography for operational purposes.'
+        - 'Global types: May be processed in any Azure region'
+      - source: M1
+        type: official-doc
+        claim: 모델 리전 표 문서는 Standard와 Regional 배포의 프롬프트와 응답을 배포 리전에서 처리한다고 설명합니다.
+        quotes:
+        - For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment.
+      - source: M-DIRECT
+        type: official-doc
+        claim: Azure가 직접 판매하는 모델 문서의 Cohere 표에 Cohere-rerank-v4.0-fast가 있습니다.
+        quotes:
+        - Cohere models sold by Azure
+        - Cohere-rerank-v4.0-fast | text classification (rerank) |
+      - source: M-PARTNERS
+        type: official-doc
+        claim: 파트너 모델 문서는 Cohere 모델 같은 파트너 모델의 배포에 Azure Marketplace가 필요하다고 씁니다.
+        quotes:
+        - Foundry Models from partners and community available for deployment (for example, Cohere models) require Azure Marketplace.
+- id: REG-03
+  title: 문서 레이아웃 추출을 Korea Central에서 처리
+  question: PDF의 표와 레이아웃 추출도 한국 리전에서 처리해야 합니다.
+  stage: gate
+  tags:
+  - Content-Understanding
+  - Document-Intelligence
+  - prebuilt-layout
+  - Korea-Central
+  poc:
+  - KC-1
+  services:
+    ai-search:
+      status: supported
+      how: 검색 서비스와 Foundry 리소스를 모두 Korea Central에 두고, Document Layout 스킬은 키 기반 연결로 같은 리전 조건을 지킵니다. 내장 스킬 처리는 같은 리전의 내부 리소스로 보내지고, 연결한 리소스에서 처리되는 경우에도 Document Intelligence는 리소스를 만든 리전에서 처리합니다. 보강 캐시, 디버그 세션, 지식 저장소에 쓰는 스토리지도 Korea Central에 둡니다.
+      constraints:
+      - Korea Central을 적은 Document Intelligence 정적 리전 표는 찾지 못했습니다. Content Understanding의 지원 리전에는 Korea Central이 없습니다.
+      - Entra ID로 과금하면 같은 리전 조건이 없으므로, 리소스를 다른 리전에 두지 않도록 배포 기준을 정합니다.
+      - 인덱스, 필드, 인덱서 이름은 선택한 리전 밖에서 처리될 수 있으므로 이름에 민감한 정보를 넣지 않습니다.
+      - 이 가이드의 측정에서 Korea Central의 Document Layout 스킬 실행을 확인했지만, 처리 위치는 측정으로 증명할 수 없습니다.
+      evidence:
+      - source: A-CU
+        type: official-doc
+        claim: Content Understanding 지원 리전 목록에 Korea Central이 없습니다.
+        quotes:
+        - Content Understanding is available in the following regions. All data at rest is stored in the selected region.
+        - Identifier | Region | australiaeast | Australia East | canadacentral | Canada Central | eastus | East US | eastus2 | East US 2 | japaneast | Japan East
+        - northeurope | North Europe | southcentralus | South Central US | southeastasia | Southeast Asia | swedencentral | Sweden Central | uksouth | UK South | westeurope | West Europe | westus | West US
+      - source: N-AS-06
+        type: official-doc
+        claim: Document Intelligence는 60개 이상의 Azure 리전 가운데 다수에서 GA로 제공되며, 개별 리전 목록은 제시하지 않습니다.
+        quotes:
+        - Document Intelligence is generally available in many of the 60+ Azure global infrastructure regions.
+      - source: A-LAYOUT
+        type: official-doc
+        claim: Document Layout 스킬의 지원 리전은 모달리티와 연결 방식에 따라 다릅니다.
+        quotes:
+        - Supported regions vary by modality and how the skill connects to the Azure Document Intelligence layout model.
+      - source: A-LAYOUT
+        type: official-doc
+        claim: Document Layout 스킬을 쓰려면 Foundry IQ와 Document Intelligence가 모두 지원되는 리전이어야 합니다.
+        quotes:
+        - The region must support both Foundry IQ and Azure Document Intelligence.
+      - source: A-LAYOUT
+        type: official-doc
+        claim: 키 기반 과금을 쓰는 경우 Foundry IQ 서비스와 Foundry 리소스를 같은 리전에 만들어야 합니다.
+        quotes:
+        - Create a Foundry IQ service and Microsoft Foundry resource in the same region.
+      - source: A-LAYOUT
+        type: official-doc
+        claim: Document Layout 스킬은 Document Intelligence REST API v4.0(2024-11-30)을 호출합니다.
+        quotes:
+        - The Document Layout skill calls v4.0 (2024-11-30) of the Azure Document Intelligence REST API.
+      - source: A-SECBUILTIN
+        type: official-doc
+        claim: 내장 스킬 처리는 같은 리전의 내부 Foundry 리소스로 보내며, 다른 리전의 스토리지에 쓰는 기능을 설정하지 않으면 데이터는 geography 안에 남습니다. 인덱스, 필드, 인덱서 이름은 리전 밖에서 처리될 수 있습니다.
+        quotes:
+        - 'Built-in skills processing: Same-region requests directed to an internally hosted Microsoft Foundry resource used exclusively for built-in skills processing by Foundry IQ.'
+        - Data stays in your geography unless you configure features that write to Azure Storage (enrichment cache, debug sessions, knowledge stores) in a different region.
+        - Object names (indexes, fields, indexers) might also be processed outside your selected region.
+      - source: A-ATTACH
+        type: official-doc
+        claim: 내부 리소스에서 실행되는 스킬은 연결한 Foundry 리소스가 과금만 담당하고 처리는 하지 않습니다.
+        quotes:
+        - For skills whose enrichment operations run on Foundry IQ's internally provisioned resources, keyless and key-based connections to the attached Foundry resource handle billing, not enrichment processing.
+      - source: A-LAYOUT
+        type: official-doc
+        claim: Document Layout 스킬은 키 기반 과금이면 검색 서비스와 Foundry 리소스를 같은 리전에 만들어야 하고, Entra ID 과금이면 같은 리전 조건이 없습니다.
+        quotes:
+        - Create a Foundry IQ service and Microsoft Foundry resource in the same region.
+        - No same-region requirement.
+      - source: A-DIPRIV
+        type: official-doc
+        claim: Document Intelligence는 입력 데이터를 리소스를 만든 리전에서 처리하고, 비동기 분석을 위해 같은 리전의 Azure Storage에 임시 저장하며, 분석이 끝난 뒤 24시간 동안 보관합니다.
+        quotes:
+        - The incoming data is processed in the same region where the Document Intelligence resource was created.
+        - the data and extracted results are stored temporarily in Azure Storage in the same region.
+        - The service stores submitted input data and analyze results for 24 hours after an analysis operation completes.
+      - type: design-interpretation
+        claim: Document Layout이 내부 리소스에서 처리되든(같은 리전) 연결한 Document Intelligence 리소스에서 처리되든(리소스 리전), 검색 서비스와 Foundry 리소스가 모두 Korea Central이면 Korea Central에서 처리된다고 해석합니다.
+    postgresql-flexible:
+      status: workaround
+      how: DB에는 레이아웃 추출 기능이 없으므로 앱이 Korea Central에 만든 Document Intelligence 리소스를 호출합니다. 문서에 따르면 입력 데이터는 리소스를 만든 리전에서 처리되고, 임시 저장도 같은 리전의 스토리지에서 이뤄집니다.
+      constraints:
+      - 분석 입력과 결과는 분석이 끝난 뒤 24시간 동안 보관되며, 더 일찍 지우려면 삭제 API를 호출합니다.
+      - Korea Central을 적은 Document Intelligence 정적 리전 표는 찾지 못했으므로 리소스 생성 가능 여부를 배포 전에 확인합니다.
+      evidence:
+      - source: A-DIPRIV
+        type: official-doc
+        claim: Document Intelligence는 입력 데이터를 리소스를 만든 리전에서 처리하고, 비동기 분석을 위해 같은 리전의 Azure Storage에 임시 저장하며, 분석이 끝난 뒤 24시간 동안 보관합니다.
+        quotes:
+        - The incoming data is processed in the same region where the Document Intelligence resource was created.
+        - the data and extracted results are stored temporarily in Azure Storage in the same region.
+        - The service stores submitted input data and analyze results for 24 hours after an analysis operation completes.
+    horizondb:
+      status: workaround
+      how: HorizonDB에는 레이아웃 추출 기능이 없고 파이프라인 소스는 테이블입니다. 앱이 Korea Central에 만든 Document Intelligence 리소스로 추출한 결과를 스테이징 테이블에 적재합니다. 문서에 따르면 입력 데이터는 리소스를 만든 리전에서 처리됩니다.
+      constraints:
+      - 파이프라인 소스는 HorizonDB 테이블이며, 외부 원본은 스테이징 테이블에 먼저 적재해야 합니다.
+      - 분석 입력과 결과는 분석이 끝난 뒤 24시간 동안 보관됩니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: Azure HorizonDB의 제공 리전 목록에 Korea Central이 포함됩니다. 이 목록은 서비스 제공 여부만 보여 주며 레이아웃 추출의 처리 위치를 보장하지 않습니다.
+        quotes:
+        - Australia East, India South Central, Indonesia Central, Japan East, Korea Central
+      - source: N-HZ-02
+        type: official-doc
+        claim: 파이프라인은 HorizonDB 테이블을 소스로 하며, 외부 콘텐츠는 스테이징 테이블에 먼저 적재해야 합니다. 문서 레이아웃 추출 단계는 없습니다.
+        quotes:
+        - Sources are HorizonDB tables.
+        - To ingest from blob storage or external systems, land the content in a staging table first
+      - source: A-DIPRIV
+        type: official-doc
+        claim: Document Intelligence는 입력 데이터를 리소스를 만든 리전에서 처리하고, 비동기 분석을 위해 같은 리전의 Azure Storage에 임시 저장하며, 분석이 끝난 뒤 24시간 동안 보관합니다.
+        quotes:
+        - The incoming data is processed in the same region where the Document Intelligence resource was created.
+        - the data and extracted results are stored temporarily in Azure Storage in the same region.
+        - The service stores submitted input data and analyze results for 24 hours after an analysis operation completes.
+- id: REG-04
+  title: 서비스 자체를 Korea Central에 배포
+  question: 저장소 서비스가 Korea Central에 있어야 합니다.
+  stage: gate
+  tags:
+  - Korea-Central
+  - Korea-South
+  - 리전가용성
+  poc:
+  - KC-2
+  note: 후보 서비스들의 Korea South 지원 범위는 확인이 필요합니다. pg_diskann과 azure_ai 확장은 Korea Central에 만든 PG Flexible 시험 서버에서 제공되었지만, 다른 리전에 예외가 있는지는 알 수 없습니다.
+  services:
+    ai-search:
+      status: supported
+      how: Korea Central에 배포합니다. 리전마다 제공 기능이 다르므로 리전 지원 표를 함께 확인합니다.
+      evidence:
+      - source: A10
+        type: official-doc
+        claim: 리전 지원 표에 Korea Central이 있습니다.
+        quotes:
+        - You can create a Foundry IQ service in any of the following Azure public regions.
+        - Region | AI enrichment | Agentic retrieval | Microsoft Retriever 1 | Auto initial pass | Semantic ranker | Serverless | Availability zones | Query rewrite
+        - Korea Central | ✅ | ✅ | | ✅ | ✅ | ✅ | ✅ | ✅
+      - source: PRICE
+        type: official-doc
+        claim: Korea Central 가격 항목이 있습니다.
+        quotes:
+        - '"armRegionName":"koreacentral","location":"KR Central"'
+        - '"productName":"Azure AI Search","skuName":"Serverless Storage","serviceName":"Azure Cognitive Search"'
+    postgresql-flexible:
+      status: supported
+      how: Korea Central에 배포합니다.
+      constraints:
+      - Korea Central 시험 서버에서는 pg_diskann과 azure_ai 확장이 제공되었습니다. 다른 리전에 예외가 있는지는 알 수 없습니다.
+      evidence:
+      - source: N-IN-04
+        type: official-doc
+        claim: Flexible Server 지원 리전 표에 Korea Central이 컴퓨트 세대 표기와 함께 올라 있습니다.
+        quotes:
+        - Korea Central | ✅ (v3/v4/v5/v6) |
+    horizondb:
+      status: supported
+      how: Korea Central에 배포합니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: 제공 리전 목록에 Korea Central이 있습니다.
+        quotes:
+        - 'Azure HorizonDB is currently available in the following Azure regions:'
+        - Australia East, India South Central, Indonesia Central, Japan East, Korea Central

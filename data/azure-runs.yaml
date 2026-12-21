@@ -1,0 +1,278 @@
+period:
+  from: '2026-12-18'
+  to: '2026-12-20'
+findings:
+- id: OBS-01
+  services:
+  - ai-search
+  requirements: []
+- id: OBS-02
+  services:
+  - ai-search
+  requirements:
+  - KO-01
+  - KO-02
+- id: OBS-03
+  services:
+  - ai-search
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - KO-01
+- id: OBS-04
+  services:
+  - ai-search
+  - horizondb
+  requirements:
+  - KO-01
+  - HYB-03
+- id: OBS-05
+  services:
+  - ai-search
+  requirements:
+  - HYB-03
+- id: OBS-06
+  services:
+  - ai-search
+  requirements:
+  - ID-01
+- id: OBS-07
+  services:
+  - ai-search
+  requirements:
+  - SEC-04
+- id: OBS-08
+  services:
+  - ai-search
+  requirements:
+  - ALG-01
+  - ALG-05
+- id: OBS-09
+  services:
+  - ai-search
+  requirements:
+  - SYNC-03
+  - SYNC-02
+- id: OBS-10
+  services:
+  - ai-search
+  requirements:
+  - SYNC-04
+- id: OBS-11
+  services:
+  - ai-search
+  requirements:
+  - CAP-03
+  - ALG-01
+- id: OBS-12
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - SEC-03
+  - SEC-04
+  - SYNC-01
+  - SYNC-03
+  - ALG-05
+  - ID-01
+  - DB-04
+- id: OBS-13
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - ALG-05
+  - HYB-01
+  - KO-01
+  - REG-04
+- id: OBS-14
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - ALG-04
+  - ALG-06
+  - SEC-02
+  - SEC-03
+- id: OBS-15
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - DIM-01
+  - DIM-02
+- id: OBS-16
+  services:
+  - horizondb
+  requirements:
+  - HYB-01
+- id: OBS-17
+  services:
+  - horizondb
+  requirements: []
+- id: OBS-19
+  services:
+  - ai-search
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - KO-01
+  - HYB-01
+  - HYB-05
+  - HYB-03
+  - ALG-01
+  - ALG-02
+- id: OBS-20
+  services:
+  - ai-search
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - SEC-04
+- id: OBS-21
+  services:
+  - ai-search
+  requirements:
+  - KO-01
+- id: OBS-22
+  services:
+  - ai-search
+  requirements:
+  - KO-03
+- id: OBS-24
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - ALG-05
+  - ALG-06
+  - ALG-02
+- id: OBS-25
+  services:
+  - ai-search
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - CAP-03
+  - ALG-04
+  - DIM-01
+- id: OBS-26
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - ALG-04
+- id: OBS-27
+  services:
+  - postgresql-flexible
+  requirements:
+  - HYB-01
+  - REG-04
+- id: OBS-28
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - SYNC-01
+  - SYNC-02
+  - OPS-04
+- id: OBS-29
+  services:
+  - ai-search
+  requirements:
+  - SYNC-03
+- id: OBS-30
+  services:
+  - ai-search
+  requirements:
+  - SYNC-01
+  - SYNC-02
+- id: OBS-31
+  services:
+  - ai-search
+  requirements:
+  - DIM-02
+  - DIM-01
+  - ALG-02
+- id: OBS-32
+  services:
+  - ai-search
+  requirements:
+  - REG-03
+  - CHK-04
+- id: OBS-34
+  services:
+  - ai-search
+  requirements:
+  - REG-01
+- id: OBS-35
+  services:
+  - ai-search
+  requirements:
+  - ALG-05
+  - SEC-04
+  - ALG-01
+  - ALG-02
+- id: OBS-36
+  services:
+  - ai-search
+  requirements:
+  - CHK-04
+  - REG-03
+  - REG-04
+- id: OBS-37
+  services:
+  - ai-search
+  requirements: []
+- id: OBS-38
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - SEC-03
+  - SEC-04
+- id: OBS-39
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - CHK-01
+  - CHK-02
+- id: OBS-40
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - KO-01
+  - KO-02
+  - KO-03
+- id: OBS-41
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - HYB-04
+- id: OBS-42
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - SYNC-04
+- id: OBS-43
+  services:
+  - horizondb
+  requirements:
+  - OPS-05
+  - OPS-06
+- id: OBS-44
+  services:
+  - ai-search
+  requirements:
+  - OPS-07
+  - CAP-02
+- id: OBS-45
+  services:
+  - postgresql-flexible
+  - horizondb
+  requirements:
+  - CHK-04

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vector-store-guide/poc-fixtures.schema.json",
+  "type": "object",
+  "required": [
+    "version",
+    "kind",
+    "access_rule",
+    "korean_search",
+    "filtered_neighbors",
+    "sync_replay"
+  ],
+  "properties": {
+    "kind": {
+      "const": "synthetic_inputs_and_expected_results"
+    },
+    "korean_search": {
+      "type": "object",
+      "required": [
+        "principal",
+        "chunks",
+        "relevance_queries",
+        "identifier_queries",
+        "forbidden_ids_for_principal"
+      ]
+    },
+    "filtered_neighbors": {
+      "type": "object",
+      "required": [
+        "metric",
+        "query_vector",
+        "k",
+        "rows",
+        "queries"
+      ]
+    },
+    "sync_replay": {
+      "type": "object",
+      "required": [
+        "parent_id",
+        "tenant_id",
+        "events"
+      ]
+    }
+  }
+}

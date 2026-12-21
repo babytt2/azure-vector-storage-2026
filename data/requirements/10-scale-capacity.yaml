@@ -1,0 +1,229 @@
+category: scale-capacity
+requirements:
+- id: CAP-01
+  title: 1,536차원 float32 100만 청크(원시 6.144 GB)를 상시 온라인 검색
+  question: 1,536차원 청크 100만 개를 압축 없이 HNSW로 상시 검색하려면 어떤 구성이 필요한가요?
+  stage: sizing
+  tags:
+  - 용량
+  - 티어
+  - 파티션
+  - 6.144GB
+  - HNSW메모리
+  poc:
+  - CAP
+  - S-1
+  note: 산술 예시일 뿐 처리 가능량을 뜻하지 않습니다. 본문, 메타데이터, 그래프, 삭제 여유분, 압축 전 원본은 계산에서 뺐습니다. 측정하지 않은 규모의 QPS와 지연은 추정하지 않습니다.
+  services:
+    ai-search:
+      status: partial
+      how: Dedicated 티어의 파티션당 벡터 인덱스 한도로 계산합니다. S1은 35 GB, S2는 150 GB, S3와 L2는 300 GB입니다. Serverless 단일 인덱스는 계산에서 제외합니다.
+      constraints:
+      - Serverless는 인덱스당 벡터 3 GB, 저장 10 GB가 한도라서 1,536차원 벡터 100만 개를 압축 없이 단일 인덱스에 담을 수 없습니다.
+      - 500만 개(30.72 GB)가 S1 한도 35 GB보다 작아 보여도 실제로 들어간다는 뜻은 아닙니다.
+      - 이 한도는 신규 서비스의 파티션당 값이며, 생성 시기와 리전에 따라 다릅니다.
+      evidence:
+      - source: A1
+        type: official-doc
+        claim: 티어별로 파티션당 벡터 인덱스 한도와 저장 한도가 있고, Serverless는 인덱스당 벡터 3 GB와 저장 10 GB가 한도입니다.
+        quotes:
+        - After May 17, 2024 4 | 5 | 35 | 150 | 300 | 150 | 300
+        - After February 10, 2025 3 | 15 | 160 | 512 | 1,024 | 2,048 | 4,096 | N/A
+        - 'Maximum vector index size per index (Serverless): 3 GB'
+        - Maximum index size 5 | N/A | N/A | N/A | 1.88 TB | 2.34 TB | 100 GB | N/A | N/A | 10 GB
+      - source: A15
+        type: official-doc
+        claim: 벡터 인덱스 크기를 산정하는 방법입니다.
+        quotes:
+        - raw size = (number of documents) * (dimensions of vector field) * (size of data type)
+        - one document would consume 1,536 Edm.Single (floats), or 6,144 bytes since each Edm.Single is 4 bytes.
+        - To obtain the vector index size, multiply this raw_size by the algorithm overhead and deleted document ratio.
+      - type: project-calculation
+        claim: 1,536차원 float32 벡터 하나는 6,144바이트이므로 100만 개는 6.144 GB, 500만 개는 30.72 GB입니다(십진 GB 기준).
+    postgresql-flexible:
+      status: partial
+      how: pgvector 0.8.7 README와 Azure pgvector 최적화 문서에서 HNSW 차원 한도와 메모리 관련 설명을 확인했습니다. 1,536차원은 HNSW 한도 안에 있지만, 100만 행 규모의 메모리와 지연은 문서만으로 확정할 수 없습니다.
+      constraints:
+      - HNSW 인덱스는 2,000차원 이하 열에만 만들 수 있으므로 1,536차원은 한도 안에 있습니다.
+      - HNSW 그래프가 maintenance_work_mem에 들어가면 인덱스 빌드가 크게 빨라집니다.
+      - 인덱스가 메모리에 다 들어가야 하는 것은 아니지만, 들어가면 성능이 좋아질 가능성이 큽니다.
+      evidence:
+      - source: P10
+        type: official-doc
+        claim: ivfflat과 hnsw 인덱스는 2,000차원 이하 열만 인덱싱할 수 있습니다.
+        quotes:
+        - You can only index a column that has up to 2000 dimensions.
+      - source: P9
+        type: official-doc
+        claim: HNSW 인덱스 빌드는 그래프가 maintenance_work_mem에 들어갈 때 빨라지며, 인덱스가 메모리에 맞으면 성능이 좋아질 가능성이 큽니다.
+        quotes:
+        - Indexes build significantly faster when the graph fits into maintenance_work_mem
+        - No, but like other index types, you'll likely see better performance if they do.
+    horizondb:
+      status: partial
+      how: pgvector HNSW의 한도는 2,000차원이므로 1,536차원을 인덱싱할 수 있고, DiskANN 문서는 수백만 벡터 규모를 설명합니다. 그러나 노드 메모리는 vCore당 8 GB라는 것만 명시되어 있습니다. 청크 100만 개를 압축 없이 HNSW로 둘 때의 메모리와 처리량은 실측이 필요합니다.
+      constraints:
+      - HNSW는 vector 열 기준 2,000차원까지 인덱싱합니다.
+      - 컴퓨트 노드는 vCore당 메모리 8 GB와 로컬 NVMe SSD 캐시 32 GB를 제공합니다.
+      - DiskANN은 수백만 벡터까지 확장된다고 설명합니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: DiskANN은 수백만 벡터 규모까지 확장된다고 설명합니다. pgvector HNSW는 vector 열 기준 2,000차원까지 인덱싱합니다.
+        quotes:
+        - It accepts in-place inserts and updates, scales to millions of vectors
+        - HNSW in pgvector supports indexing up to 2,000 dimensions for vector columns and 4,000 dimensions for halfvec columns.
+      - source: N-HZ-06
+        type: official-doc
+        claim: 컴퓨트 노드의 메모리와 로컬 SSD 캐시는 vCore에 비례하며, vCore당 각각 8 GB와 32 GB입니다.
+        quotes:
+        - Compute nodes are provisioned with 8 GB of memory and 32 GB of local NVMe SSD cache per vCore.
+- id: CAP-02
+  title: 테넌트별 작은 인덱스에 간헐적 질의(서버리스)
+  question: 테넌트별로 작은 인덱스를 많이 두고 가끔 질의합니다. 사용량 기반 과금으로 운영할 수 있나요?
+  stage: sizing
+  tags:
+  - serverless
+  - 멀티테넌트
+  - 간헐사용
+  - CU
+  poc:
+  - CAP
+  - OPS
+  services:
+    ai-search:
+      status: supported
+      how: Serverless를 검토합니다. 인덱스당 벡터 3 GB와 저장 10 GB까지, 인덱스는 최대 10,000개까지 둘 수 있습니다.
+      constraints:
+      - 저장 비용은 계속 발생하고, 인덱서 실행에도 비용이 들 수 있습니다.
+      - 인덱서가 아웃바운드 공유 프라이빗 링크로 원본에 접근해야 한다면, Serverless는 이를 지원하지 않으므로 Dedicated를 검토합니다.
+      evidence:
+      - source: A1
+        type: official-doc
+        claim: Serverless의 인덱스 수와 크기 한도입니다.
+        quotes:
+        - Maximum indexes | 3 | 5 or 15 1 | 50 | 200 | 200 | 1,000 per partition or 3,000 per service | 10 | 10 | 10,000
+        - 'Maximum vector index size per index (Serverless): 3 GB'
+        - Maximum index size 5 | N/A | N/A | N/A | 1.88 TB | 2.34 TB | 100 GB | N/A | N/A | 10 GB
+      - source: A16
+        type: official-doc
+        claim: Serverless 요금은 CU 시간과 저장량으로 구성되며, 사설 인덱서 실행과 아웃바운드 공유 프라이빗 링크는 지원하지 않습니다.
+        quotes:
+        - 'Compute usage: Measured in Compute Units per hour (CU/h) and charged based on the work performed (queries, indexing, and other operations).'
+        - 'Indexed storage: Charged per GB per month based on the size of your indexes.'
+        - Serverless doesn't support private indexer execution or outbound shared private links.
+    postgresql-flexible:
+      status: partial
+      how: Azure 개요 문서와 서버 중지 문서에서 서버를 중지하고 시작하는 기능과 과금이 멈추는 조건을 확인했습니다. 서버리스나 테넌트별 사용량 과금을 명시한 문구는 찾지 못했습니다.
+      constraints:
+      - 서버를 중지하면 컴퓨팅 계층 과금이 즉시 멈춥니다.
+      - 중지된 서버는 수동으로 시작하지 않으면 7일 후 자동으로 시작됩니다.
+      evidence:
+      - source: N-PG-06
+        type: official-doc
+        claim: 서버를 필요할 때 중지하고 시작해 TCO를 낮출 수 있으며, 중지하면 컴퓨팅 과금이 멈춥니다.
+        quotes:
+        - Azure Database for PostgreSQL allows you to stop and start the server on demand to lower your TCO.
+        - The compute tier billing stops immediately when you stop the server.
+      - source: P-STOP
+        type: official-doc
+        claim: 서버 중지는 서버 단위로 동작하며, 수동으로 시작하지 않으면 7일 후 자동으로 시작됩니다.
+        quotes:
+        - Server will be automatically started after 7 days if you do not perform a manual start operation
+    horizondb:
+      status: partial
+      how: 스토리지는 사용한 만큼만 과금되지만 컴퓨트는 Provisioned Compute(코어 시간) 기준으로 과금됩니다. 테넌트별 소형 인덱스를 사용량 기반 컴퓨트로 운영하는 방식은 문서에 없으므로, 저장 비용 측면만 부분적으로 충족합니다.
+      constraints:
+      - 컴퓨트는 Provisioned Compute(코어 시간) 기준으로 과금됩니다.
+      - 스토리지는 사용한 만큼만 과금됩니다.
+      evidence:
+      - source: H1
+        type: official-doc
+        claim: 과금 항목은 Provisioned Compute(코어 시간), 사용한 데이터베이스 스토리지, 단기 백업 스토리지입니다. 스토리지는 사용량 기준으로 과금된다고 설명합니다.
+        quotes:
+        - Provisioned Compute in core hours
+        - you pay only for the storage that you use.
+    cosmos-db-nosql:
+      status: partial
+      how: 단일 리전이 허용될 때 Cosmos DB 서버리스를 검토하고 대상 계정에서 벡터 정책·필터·RU를 확인합니다.
+      evidence:
+      - source: C-SL
+        type: official-doc
+        claim: Cosmos DB 서버리스(단일 리전 조건)
+        quotes:
+        - A serverless account can run only in a single Azure region. It isn't possible to add more Azure regions to a serverless account after you create the account.
+        - The Azure Cosmos DB serverless option best fits scenarios in which you expect intermittent and unpredictable traffic and long idle times.
+- id: CAP-03
+  title: 벡터 압축(양자화)으로 저장량 절감
+  question: 벡터 인덱스 크기를 줄이려고 압축을 허용합니다. 어떤 방식이 있나요?
+  stage: sizing
+  tags:
+  - 양자화
+  - int8
+  - binary-quantization
+  - PQ
+  - SQ
+  - halfvec
+  - discardOriginals
+  poc:
+  - CAP
+  - F-2
+  - S-1
+  note: 벡터 인덱스가 줄어든 비율을 전체 디스크 사용량이나 월 비용이 줄어든 비율로 보지 않습니다.
+  services:
+    ai-search:
+      status: supported
+      how: 압축 없음, int8, 이진 양자화(BQ) 순으로 원본 보존, 재채점, oversampling 설정을 하나씩 바꿔 가며 측정합니다.
+      constraints:
+      - discardOriginals와 재채점을 함께 쓰는 조합에 대한 설명이 같은 문서 안에서 서로 맞지 않습니다. 스칼라 양자화(SQ)는 원본을 버리면 재채점할 수 없고, 이진 양자화(BQ)는 원본을 버려도 재채점할 수 있다고 해석합니다. 실제 인덱스 생성에서도 SQ에 원본 버리기와 재채점을 함께 설정하면 거부되었고, BQ의 같은 조합은 생성되었습니다.
+      evidence:
+      - source: A2
+        type: official-doc
+        claim: 스칼라 양자화와 이진 양자화, 재채점, MRL truncation을 지원합니다.
+        quotes:
+        - Foundry IQ (Azure AI Search) supports scalar and binary quantization for reducing the size of vectors in a search index.
+        - Rescoring is an optional technique used to offset information loss due to vector quantization.
+        - truncationDimension taps inherent capabilities of the text-embedding-3 models
+      - source: A18
+        type: official-doc
+        claim: SQ를 재채점하려면 원본 벡터가 필요하고, BQ는 원본 없이 이진 임베딩의 dot product로 재채점할 수 있습니다.
+        quotes:
+        - Rescoring of scalar quantized vectors requires retention of the original full-precision vectors.
+        - Rescoring of binary quantized vectors can use either the original full-precision vectors, or the dot product of the binary embedding
+      - source: B-COMP
+        type: public-measurement
+        claim: MS MARCO의 3,072차원 벡터 880만 개에서 BQ에 원본 보존과 재채점(oversampling 10)을 적용하자 벡터 인덱스가 109.13 GB에서 3.88 GB로 줄었습니다. nDCG@10은 0.40219에서 0.40259가 되었고, 지연은 p50이 1.22배, p99가 2.59배였습니다.
+        quotes:
+        - Configurations with rescoring use oversampling=10. The dataset used is mteb/msmarco with 8.8M vectors.
+        - 'Embeddings: Generated using OpenAI text-embedding-3-large with 3072 dimensions'
+        - No Compression | 109.13 | 112.29 | $1,000 | - | S1 | 4 | SQ (wo/rescoring) | 27.65 | 139.45 | $250 | 75% | S1 | 1 | SQ (w/ rescoring) | 27.65 | 139.45 | $250 | 75% | S1 | 1 | BQ (w/ rescoring) | 3.88
+        - No Compression | 0.40219 | 1.00 | SQ (w/rescoring) + preserveOriginals | 0.40249 | 1.00 | SQ (wo/rescoring) + preserveOriginals | 0.40188 | 1.00 | SQ (wo/rescoring) + discardOriginals | 0.39999 | 0.99 | BQ (w/rescoring) + preserveOriginals | 0.40259
+        - BQ (w/rescoring) + preserveOriginals | 1.22 | 2.23 | 2.59
+    postgresql-flexible:
+      status: supported
+      how: halfvec 타입, bit 타입, pg_diskann의 PQ(Preview)를 비교합니다.
+      constraints:
+      - PQ는 Preview입니다.
+      evidence:
+      - source: P9
+        type: official-doc
+        claim: halfvec 타입과 bit 타입을 제공합니다.
+        quotes:
+        - Use the `halfvec` type to store half-precision vectors
+        - Use the `bit` type to store binary vectors
+      - source: P2
+        type: official-doc
+        claim: PQ(Preview)
+        quotes:
+        - Scale efficiently with Quantization (Preview)
+        - DiskANN uses product quantization (PQ) to dramatically reduce the memory footprint of the vectors.
+    horizondb:
+      status: supported
+      how: DiskANN의 spherical quantization(sq_bits)을 비교합니다.
+      evidence:
+      - source: H3
+        type: official-doc
+        claim: sq_bits로 spherical quantization의 차원당 비트 수를 정합니다.
+        quotes:
+        - DiskANN uses spherical quantization (SQ) to reduce memory usage and improve performance.
+        - 'sq_bits: Number of bits per dimension for spherical quantization. The default value is 4. Lower values yield higher compression.'

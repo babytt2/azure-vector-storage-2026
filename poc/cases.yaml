@@ -1,0 +1,141 @@
+fixture: poc/fixtures/azure-vector-poc-fixtures-v1.json
+datasets:
+- DS-MIRACL
+- DS-ALLGANIZE
+record_fields:
+- 실행 날짜·ID
+- 리전
+- SKU·노드·복제본
+- API·확장·모델 버전
+- 데이터 버전
+- 설정
+- 요청 수
+- 기대값·관측값
+- 증거 위치
+- 판정 사유
+cases:
+- id: KO
+  group: functional
+  title: 한국어 검색 품질에 영향을 주는 단계 분리
+  fixture_section: korean_search
+  purpose: 한국어 질의에서 정답을 놓치거나 의도가 다른 문서가 정답보다 앞서는 원인이 분석기, 동의어, 벡터, 재정렬 중 어디에 있는지 나누어 봅니다.
+  method: 같은 본문을 기본 분석기, `ko.microsoft`, `ko.lucene` 필드에 각각 넣고 질의마다 한 필드만 검색합니다. 이어서 동의어 적용 여부와 키워드, 벡터, 하이브리드, 재정렬을 차례로 비교합니다. PostgreSQL 계열은 `pg_ts_config`와 `ts_debug` 결과를 확인합니다. HorizonDB는 BM25 단독 검색과 벡터 결합 검색을 나누어 봅니다.
+  pass_criteria: 질의별 정답 순위와, 정답보다 앞선 의도가 다른 문서를 기록합니다. 요청자 A/staff에게는 권한 밖 금지 문서가 한 건도 보이지 않아야 합니다. 질의 6개만으로 분석기 우열을 판단하지 않습니다.
+- id: ID
+  group: functional
+  title: 품번·조항 정확 일치
+  fixture_section: korean_search.identifier_queries
+  purpose: 품번과 조항 번호를 비슷한 번호와 섞지 않고 정확히 찾는지 확인합니다.
+  method: 앞뒤 공백 제거와 영문 대문자 변환만 한 별도 필드에서 값이 정확히 같은지 비교합니다. 공백 정리를 앱과 수집기 중 어디에서 할지 정해 둡니다.
+  pass_criteria: 질의 5개의 결과가 모두 사전 정답과 같아야 합니다. 없는 코드를 찾을 때 비슷한 코드를 반환하면 실패입니다.
+- id: ANN
+  group: functional
+  title: 정확 검색 정답과 근사 검색 재현율
+  fixture_section: filtered_neighbors
+  purpose: HNSW, DiskANN 같은 근사 인덱스가 정확 검색 정답을 얼마나 재현하는지 확인합니다.
+  method: 원본 float32 벡터에 같은 권한 조건을 걸어 정답을 계산합니다. 재현율은 근사 검색 결과 중 정답과 겹친 문서 수를 min(k, 허용 건수)로 나눈 값입니다. 실행 계획에서 인덱스를 썼는지도 확인합니다.
+  pass_criteria: 정확 검색 결과가 사전 정답 5개와 모두 같아야 합니다. 근사 검색 재현율은 별도 수치로 보고합니다. 인덱스가 작아 순차 스캔으로 실행된 결과는 인덱스 성능으로 보지 않습니다.
+- id: FLT
+  group: functional
+  title: 권한을 먼저 적용했을 때의 정답(필터 순서)
+  fixture_section: filtered_neighbors.queries
+  purpose: 권한 필터를 검색 전에 적용하는지 후에 적용하는지에 따라 결과가 모자라거나 권한 밖 문서가 섞이는지 확인합니다.
+  method: AI Search는 압축하지 않은 필드에서 `exhaustive:true`와 preFilter(검색 전 필터)를 씁니다. PG Flexible은 정확 검색과 근사 검색을 나누어 봅니다. HorizonDB는 같은 테이블의 조건과 조인 조건을 나누어 봅니다. 요청자가 그룹 값을 위조하는 경우도 넣습니다.
+  pass_criteria: 권한 위반이 0건이어야 합니다. 결과 수 부족, 중복, 재현율은 각각 보고합니다.
+- id: TX
+  group: functional
+  title: 커밋·롤백과 행 수준 보안
+  purpose: 업무 DB 안에서 권한과 버전이 커밋 단위로 정확히 보이는지 확인합니다.
+  method: 테이블 소유자가 아닌 앱 역할로 커밋 전, 커밋 후, 롤백 후의 청크와 권한을 조회합니다. 쓰기 노드와 읽기 노드에서 각각 확인합니다.
+  pass_criteria: 커밋된 상태만 보여야 하고, 롤백된 청크와 권한은 보이지 않아야 합니다.
+- id: SYNC
+  group: functional
+  title: 청크 축소, 늦은 재전송, 권한 회수, 삭제 재현
+  fixture_section: sync_replay
+  purpose: 원본이 바뀌거나 삭제됐을 때 검색 결과에 구버전 청크나 권한 밖 청크가 남거나 되살아나지 않는지 확인합니다.
+  method: 이벤트 6개를 도착 순서대로 재생합니다. 원장 변경 확정, 전송 성공, 첫 정상 검색, 구버전이 마지막으로 보인 시점을 각각 기록합니다. 중복, 순서 역전, 부분 실패(HTTP 207), 원본 접근 불가도 넣어 봅니다.
+  pass_criteria: 6단계의 최종 상태가 기대와 같아야 합니다. 권한 회수 뒤 노출과 구버전 부활은 0건이어야 합니다.
+- id: CAP
+  group: scale
+  title: 인덱스·압축과 실제 크기
+  purpose: 같은 데이터가 서비스별로 실제로 얼마의 저장 공간을 쓰는지 측정합니다.
+  method: 같은 벡터, 거리, 질의, 필터로 서비스별 인덱스를 비교합니다. AI Search는 압축 없음, int8, 이진 양자화를 차례로 비교합니다. PG Flexible은 HNSW, IVFFlat, `pg_diskann`을, HorizonDB는 HNSW와 DiskANN(SQ)을 비교합니다.
+  pass_criteria: 벡터 인덱스 크기, 전체 디스크 사용량, 적재와 재구축 시간, 재현율, p99 지연을 기록합니다.
+- id: OPS
+  group: scale
+  title: 요구 서비스 수준에서의 운영비
+  purpose: 품질·지연·가용성 조건을 만족하는 구성끼리 월 비용을 비교합니다.
+  method: 개발용 단일 노드 구성과 운영 HA 구성을 나눕니다. 복제본, 대기 서버, 백업, 동기화, 재임베딩, 재정렬 비용을 포함해 초기 적재 비용, 월 고정비, 사용량 비용으로 나누어 계산합니다. 운영 구성의 기준은 각 서비스의 안정성 문서를 따릅니다. AI Search Dedicated에서 SLA를 받으려면 읽기 전용은 복제본 2개, 읽기와 쓰기는 3개 이상이 필요합니다. HorizonDB는 풀마다 쓰기 노드 1개와 장애 조치 후보가 되는 읽기 노드를 둡니다. 리전 장애에 대비해서는 지역 중복 백업으로 복구하는 조건을 확인합니다.
+  pass_criteria: 고객이 정한 품질, 지연, 가용성, 예산 기준을 통과한 구성끼리만 비교합니다.
+- id: PORT
+  group: functional
+  title: 기존 검색 환경의 필수 동작 이식
+  purpose: 기존 검색 환경에서 쓰던 필수 동작을 Azure 대안이 같은 입력으로 재현하는지 확인합니다.
+  method: 기존 환경의 기준 요청·응답·토큰·정답 문서를 확보한 뒤 같은 입력으로 Azure 대안을 비교합니다.
+  pass_criteria: 필수 동작마다 일치, 변경, 미충족으로 나눕니다. 기준 로그가 없으면 호환성을 판정하지 않습니다.
+- id: KC-1
+  group: smoke
+  title: Korea Central 모델 배포 유형 확인
+  purpose: 처리 리전을 제한해야 할 때 Korea Central에서 임베딩과 레이아웃 추출을 쓸 수 있는지 확인합니다.
+  method: Korea Central에서 `text-embedding-3-large`를 Standard(Regional)로 배포하고 할당 TPM을 확인합니다. Document Intelligence `prebuilt-layout` v4.0 호출도 확인합니다. 계약상 처리 위치 요건이 리전 단위인지 geography 단위인지 함께 기록합니다.
+  pass_criteria: Standard 배포가 안 되거나 `prebuilt-layout`을 쓸 수 없으면, 처리 리전을 제한하는 고객에게는 수집 파이프라인을 바꿉니다.
+- id: KC-2
+  group: smoke
+  title: DB·검색 버전과 기본 설정 확인
+  purpose: 설계 전제가 되는 확장 버전, 기본 설정, API 버전을 실제 서비스에서 확인합니다.
+  method: PG Flexible PG17·PG18과 HorizonDB에서 확장 버전과 `hnsw.iterative_scan`, `hnsw.max_scan_tuples` 값을 확인합니다. AI Search에서는 REST `api-version=2026-10-01` 호출을 확인합니다.
+  pass_criteria: 확장이 없거나 API 버전이 거부되면 스키마와 SDK 버전을 고정합니다.
+- id: F-1
+  group: functional
+  title: 청킹 전 원문 잘림과 표 보존
+  purpose: 장문 문서가 수집 단계에서 조용히 잘리거나 표 머리글이 사라지지 않는지 확인합니다.
+  method: 추출, 스킬, 재정렬 세 단계를 나누어 봅니다. ① 추출 단계에서는 티어 상한을 넘는 한글 문서를 인덱서에 넣고 'Truncated extracted text' 경고와 마지막 청크를 확인합니다. Basic 티어는 문서마다 상한 수치가 달라 64,000자와 512,000자 사이 길이로 시험합니다. ② 스킬 단계에서는 병합 셀이 있는 표 PDF를 Document Layout 스킬에 넣어 표 머리글이 청크에 남는지 확인합니다. 임베딩 스킬 입력 한도인 8,000토큰을 넘는 청크가 오류가 되는지도 봅니다. ③ 재정렬 단계에서는 semantic ranker 입력에서 정답 문장이 잘리는지 확인합니다.
+  pass_criteria: 추출 단계에서 잘리면 인덱서 단독 수집을 쓰지 않고 앱에서 미리 나눕니다. 스킬 단계에서 표 머리글이 사라지거나 오류가 나면 청크 크기를 줄이거나 레이아웃 추출을 바꿉니다. 재정렬 입력에서 정답 문장이 잘리면 청크를 줄입니다.
+- id: F-2
+  group: functional
+  title: '`stored:false` 부분 갱신과 압축 조합'
+  purpose: 저장 공간을 줄이는 설정이 메타데이터 갱신이나 정확 검색을 깨뜨리지 않는지 확인합니다.
+  method: '`stored:false` 벡터 필드에서 `mergeOrUpload`로 `acl`만 고친 뒤 벡터 검색을 합니다. 스칼라 양자화 또는 이진 양자화에 `discardOriginals`, `enableRescoring`을 조합해 인덱스를 만들 수 있는지 확인합니다. 그 필드에서 `exhaustive:true` 질의 결과도 확인합니다.'
+  pass_criteria: 부분 갱신 후 문서가 벡터 검색에서 사라지면 `stored:false`를 쓰지 않거나, 전체 필드를 다시 보내도록 강제합니다.
+- id: F-3
+  group: functional
+  title: 한국어 분절과 식별자 공백 정리
+  purpose: 분석기가 한국어와 식별자를 어떻게 나누는지 보고, 공백 정리를 누가 맡아야 하는지 정합니다.
+  method: Analyze API로 `ko.microsoft`와 `ko.lucene`의 토큰을 비교합니다. PostgreSQL 계열에서는 `ts_debug('simple', …)`와 `pg_ts_config`를 확인합니다. 식별자 ' ab-123/4 '는 공백 정리 전과 후를 비교합니다.
+  pass_criteria: 공백을 정리한 별도 식별자 필드에서 정확히 같은 값을 비교했을 때 5개 질의가 모두 정답과 같아야 합니다.
+- id: F-4
+  group: functional
+  title: RLS 실행 계획과 권한 제외 규칙, 원본 ACL은 미실측
+  purpose: 원본의 제외(Deny) 규칙이 검색에 반영되는지 확인합니다. RLS와 벡터 인덱스를 함께 쓸 때 결과가 맞는지도 확인합니다.
+  method: SharePoint와 ADLS에 '전체 허용 후 특정 사용자·그룹 제외' 규칙과 개인 Deny ACE를 설정합니다. 그런 다음 AI Search 원본 문서 권한 기능에서 차단 대상에게 문서가 보이는지 확인합니다. PG Flexible과 HorizonDB에서는 `FORCE ROW LEVEL SECURITY`를 건 테이블을 소유자가 아닌 역할로 조회해 실행 계획을 봅니다. `diskann.enable_filter_hook` 설정별 차이와 `relaxed_order`의 순서 역전도 확인합니다.
+  pass_criteria: 차단 대상자에게 1건이라도 보이면 원본 문서 권한 기능만으로 쓰지 않습니다.
+- id: F-5
+  group: functional
+  title: 고차원 DiskANN 한도와 ctid 조인
+  purpose: 3,072차원 임베딩을 원본 정밀도로 인덱싱할 수 있는지 확인합니다. `ai.search()` 결과를 안전하게 조인할 수 있는지도 확인합니다.
+  method: PG Flexible에서 PQ 없이 `vector(1536)` 열과 `vector(3072)` 열에 DiskANN 인덱스를 만듭니다. `l_value_ib`를 명시한 인덱스에서는 그 값이 `pg_class.reloptions`에 기록되는지 확인합니다. `reloptions`는 접근 방식별 옵션을 담는 열이므로, 명시하지 않았을 때의 실제 기본값은 이 방법으로 판정하지 않습니다. HorizonDB에서는 문서 권장대로 `ai.search()`가 반환한 ctid를 같은 SQL 문 안에서 원본 테이블과 조인하고 기본키를 반환합니다. 이때 동시 UPDATE 중에도 맞는 행이 나오는지 확인합니다.
+  pass_criteria: PQ 없이 3,072차원 인덱스를 만들 수 없으면, Preview를 허용하지 않는 고객은 1,536차원으로 줄이거나 halfvec HNSW를 씁니다.
+- id: F-6
+  group: functional
+  title: 청크 감소·삭제 동기화
+  purpose: 문서의 청크 수가 줄거나 원본이 삭제될 때 남는 청크가 없는지 수집 경로별로 확인합니다.
+  method: 청크가 2개에서 1개로 줄 때와 원본을 삭제할 때 남는 청크를 수집 경로별로 확인합니다. 인덱스 프로젝션 경로에서는 원문이 줄어든 경우와 부모 문서 전체가 삭제된 경우를 나눕니다. 문서에 따르면 부모 문서가 삭제될 때 자식 청크가 지워지려면 데이터 원본에 `dataDeletionDetectionPolicy`가 있어야 합니다. 부모 키 필드에는 필드 매핑을 만들지 않습니다. 앱 push 경로에서는 부분 실패 재시도와 버전 역전을 넣어 봅니다.
+  pass_criteria: 삭제되거나 줄어든 구버전 청크가 하나도 남지 않아야 합니다.
+- id: S-1
+  group: scale
+  title: 실제 용량 증폭 계수
+  purpose: 이론 계산(벡터 원시 크기)과 실제 저장량의 차이를 측정합니다.
+  method: 100만×1,536차원 벡터(원시 크기 6.144 GB)를 적재합니다. 그다음 AI Search는 압축 없음, int8, BQ 각각의 벡터 인덱스 크기와 저장 크기를 측정합니다. PG는 테이블, 인덱스, WAL 크기를, HorizonDB는 과금 스토리지를 측정합니다.
+  pass_criteria: 이론치 대비 실제로 담을 수 있는 청크 수의 보정 계수를 구합니다.
+- id: S-2
+  group: scale
+  title: 조건에 맞는 문서가 적은 필터(1%·0.1%)
+  purpose: 조건에 맞는 문서가 적은 필터에서 결과 부족과 지연이 서비스별로 어떻게 달라지는지 측정합니다.
+  method: 권한 그룹 배열, 테넌트, 기간을 결합한 필터에서 Recall@10(정확 검색 상위 10건과 겹친 비율), k건 미달 비율, p95·p99 지연을 측정합니다. 지연은 첫 요청과 예열 후를 나누어 잽니다.
+  pass_criteria: AI Search는 preFilter와 `exhaustive`, PG는 `hnsw.max_scan_tuples` 조정과 조건 인덱스, HorizonDB는 같은 테이블 조건과 조인으로 전환하는 기준을 정합니다.
+- id: S-3
+  group: scale
+  title: 동시 쓰기 중 읽기와 재해 복구 재색인
+  purpose: 갱신이 계속되는 동안의 검색 지연을 측정합니다. 검색 사본을 처음부터 다시 만드는 시간도 측정합니다.
+  method: 문서 갱신과 임베딩 적재가 진행되는 동안 검색 p95 지연, 503 제한, 복제 지연을 측정합니다. 100만 청크 전체를 재색인하는 시간도 잽니다.
+  pass_criteria: AI Search의 실질 복구 시간과 가용성 조건을 만족하는 HA 구성의 월 비용을 정합니다.

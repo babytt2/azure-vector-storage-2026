@@ -1,0 +1,13 @@
+id: documentdb
+name: Azure DocumentDB (구 Cosmos DB for MongoDB vCore)
+short: DocumentDB
+vendor: azure
+role: existing-db-exception
+role_note: 이미 쓰는 MongoDB 호환 DB를 유지해야 할 때의 예외 경로입니다. 해당 DB의 벡터 기능을 먼저 확인하며, 이 가이드는 비교·PoC를 제공하지 않습니다.
+order: 6
+kind: MongoDB 호환 문서 DB
+summary: MongoDB 호환 앱에서 IVF·HNSW·DiskANN 벡터 인덱스와 RRF 하이브리드를 사용합니다.
+facts:
+- text: DiskANN+PQ 16,000, HNSW·IVF half 4,000, 무압축 2,000차원.
+  sources:
+  - D1
